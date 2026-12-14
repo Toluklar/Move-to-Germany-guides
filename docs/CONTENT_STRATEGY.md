@@ -1,0 +1,119 @@
+# Content & Keyword Strategy (Initial)
+
+## Positioning
+- **Niche:** Non-EU people moving to Germany (practical visa routes)
+- **Angle:** Accurate, step-by-step, “what to do next” guides + trusted tool recommendations (courses, blocked account, insurance)
+- **Primary language:** English (expand to country-specific later: India, Sri Lanka, Nigeria, Philippines, etc.)
+- **Tone:** Clear, calm, trustworthy, practical. No hype, no guaranteed outcomes.
+
+## Top keyword clusters (15–20)
+
+### A. Ausbildung (high intent / monetizable)
+1. **ausbildung visa requirements** (2026/country modifiers) – pillar/support
+2. **ausbildung in germany for non eu** – pillar
+3. **ausbildung salary germany** – support (commercial adjacency)
+4. **ausbildung german language requirement b1/b2** – support
+5. **how to find ausbildung in germany from abroad** – support
+6. **ausbildung nursing germany for foreigners** – niche support
+7. **ausbildung vs university in germany** – TOFU/comparison
+
+### B. Study in Germany (high volume)
+8. **germany student visa requirements** (non-EU) – pillar
+9. **blocked account germany amount** / **sperrkonto germany** – support (high affiliate intent)
+10. **germany student visa checklist documents** – support
+11. **aps certificate germany** (country-specific later) – support
+12. **study in germany without ielts** (careful/accurate) – support
+
+### C. Au pair
+13. **au pair visa germany requirements** – pillar
+14. **au pair age limit germany** – support
+15. **au pair salary/pocket money germany** – support
+
+### D. Language course visa
+16. **german language course visa germany requirements** – pillar
+17. **german language course visa blocked account** – support
+18. **learn german a1 to b2 timeline** / **how long to learn german** – TOFU (feeds course affiliates)
+
+### E. Cross-cutting (high commercial intent)
+19. **best blocked account for germany visa (exptrio vs fintiba)** – comparison (affiliate)
+20. **health insurance for germany visa / travel insurance for german national visa** – comparison (affiliate)
+
+## Pillar pages (4)
+1. `/routes/studies` – Study in Germany (student visa hub)
+2. `/routes/ausbildung` – Ausbildung in Germany (vocational training hub)
+3. `/routes/au-pair` – Au pair in Germany hub
+4. `/routes/language-course` – German language course visa hub
+
+Each pillar should: explain who it’s for, requirements overview, costs, timeline, links to all supporting guides, and a “next steps” checklist + relevant affiliate boxes.
+
+## First 8–10 articles to write (priority order)
+
+1. **Ausbildung Visa Requirements 2026 – Complete Guide** (DONE)  
+   - Target: “ausbildung visa requirements 2026”, “germany vocational training visa documents”
+2. **Blocked Account Germany (Sperrkonto): Amount, Providers & How It Works (2026)** (DONE)  
+   - Target: “blocked account germany amount 2026”, “sperrkonto providers”
+   - Monetization: Expatrio/Fintiba
+3. **Germany Student Visa Requirements for Non-EU Applicants (2026 Checklist)** (DONE)  
+   - Target: “germany student visa requirements non eu”, “student visa germany documents”
+4. **Health Insurance for German Visa: What You Need (Travel vs Public vs Private)** (DONE)  
+   - Target: “health insurance for german national visa”, “incoming insurance germany”
+   - Monetization: DR-WALTER/Feather
+5. **German Language Course Visa Germany: Requirements, Costs & Steps (2026)** (DONE)  
+   - Target: “german language course visa requirements”
+6. **How to Find an Ausbildung in Germany from Abroad (Step-by-Step)** (DONE)  
+   - Target: “find ausbildung in germany from abroad”, “ausbildung search websites”
+7. **Au Pair Visa Germany Requirements (2026) + Checklist** (DONE)  
+   - Target: “au pair visa germany requirements”
+8. **Best German Language Courses Online for Visa Applicants (Lingoda vs Preply vs Others)** (DONE)  
+   - Target: “learn german online for visa”, “best online german course”
+   - Monetization: Lingoda/Preply (honest comparison)
+9. **Expatrio vs Fintiba vs Coracle: Which Blocked Account Is Best?** (DONE)  
+   - Target: “exptrio vs fintiba”, “best blocked account germany”
+10. **Study in Germany Without IELTS: Is It Possible? (Requirements & Alternatives)** (DONE)  
+    - Target: “study in germany without ielts” (be precise/nuanced)
+
+## Next high-converting priorities (from roadmap)
+
+11. **Best Blocked Account for German Student/Ausbildung Visa 2026** (DONE)  
+    - Target: “best blocked account for german student visa”, “best sperrkonto for ausbildung visa”
+    - Monetization: Expatrio/Fintiba/Coracle
+12. **How Much Does It Cost to Move to Germany for Ausbildung/Studies? (2026)** (DONE)  
+    - Target: “cost of moving to germany for ausbildung”, “cost of moving to germany for studies”
+13. **Ausbildung vs Student Visa vs Au Pair – Which Route Is Best for You?** (DONE)  
+    - Target: “ausbildung vs student visa”, “au pair vs ausbildung”
+14. **Ausbildung vs University in Germany: Which Is Better for You?** (DONE)  
+    - Target: “ausbildung vs university in germany”
+15. **Au Pair to Ausbildung Transition Guide** (DONE)  
+    - Target: “au pair to ausbildung germany”
+
+## On-page SEO template for every guide
+- Clear H1 with year where relevant
+- “Last reviewed” + author + disclaimer box near top
+- Short direct answer / summary
+- Requirements + documents checklist
+- Step-by-step process
+- Costs table
+- Common mistakes
+- FAQ (3–6 Qs) with schema
+- Official sources links
+- Relevant internal links (pillar + 2-3 related guides)
+- 1–2 contextual affiliate boxes (not intrusive)
+
+## Internal linking model
+- Home -> 4 route pillars
+- Each pillar -> all route guides
+- Each guide -> its pillar + 2 related guides + 1 money page (comparison) where relevant
+- Comparison pages link back to pillars/guides
+
+## Content expansion (phase 2)
+- Country-specific versions: `/in/`, `/lk/`, `/ng/` (or country subfolders) with localized requirements (APS for India, embassy specifics).
+- Tools: “Which Germany route fits you?” quiz, blocked-account amount calculator, document checklist generator.
+- Programmatic pages: profession-specific Ausbildung guides (nursing, IT, hotel). Only with real value, no thin pages.
+
+## E-E-A-T / trust checklist
+- Cite official sources on every visa page
+- Show last reviewed/updated dates
+- Real author/org page and contact
+- Clear affiliate disclosure
+- No legal-advice claims; encourage verification with embassy/official portals
+- Correct errors quickly when reported

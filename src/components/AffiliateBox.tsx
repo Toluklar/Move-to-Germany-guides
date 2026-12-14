@@ -1,0 +1,55 @@
+import { affiliatesByCategory, type AffiliatePartner } from "@/data/affiliates";
+
+type Props = {
+  category: AffiliatePartner["category"];
+  title?: string;
+  limit?: number;
+};
+
+const categoryTitles: Record<AffiliatePartner["category"], string> = {
+  language: "German courses & tutors",
+  "blocked-account": "Blocked account (Sperrkonto) providers",
+  insurance: "Health insurance for your visa",
+  visa: "Visa services",
+  housing: "Housing options",
+  money: "Money & banking",
+};
+
+export function AffiliateBox({ category, title, limit }: Props) {
+  const items = affiliatesByCategory(category).slice(0, limit ?? 3);
+  if (items.length === 0) return null;
+  return (
+    <aside className="not-prose my-8 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5">
+      <p className="text-xs font-semibold uppercase tracking-wide text-brand">Recommended resources</p>
+      <h3 className="mt-1 text-lg font-semibold text-foreground">{title || categoryTitles[category]}</h3>
+      <p className="mt-1 text-sm text-muted">
+        These services are commonly used by Germany visa applicants. Compare options and pick what fits your situation.
+      </p>
+      <div className="mt-4 space-y-4">
+        {items.map((p) => (
+          <div key={p.name} className="rounded-xl border border-border bg-white p-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="font-semibold text-foreground">{p.name}</p>
+              {p.badge && (
+                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">{p.badge}</span>
+              )}
+            </div>
+            <p className="mt-1 text-sm text-muted">{p.description}</p>
+            <a
+              href={p.href}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              className="mt-3 inline-flex items-center rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark transition-colors"
+            >
+              {p.cta} <span className="ml-1" aria-hidden="true">↗</span>
+            </a>
+            {p.note && <p className="mt-2 text-xs text-muted">{p.note}</p>}
+          </div>
+        ))}
+      </div>
+      <p className="mt-4 text-xs text-muted">
+        <strong>Disclosure:</strong> Some links are affiliate links. We may earn a commission at no extra cost to you. Recommendations are based on relevance, not payment.
+      </p>
+    </aside>
+  );
+}

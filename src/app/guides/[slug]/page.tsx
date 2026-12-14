@@ -1,0 +1,196 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import { getAllGuides, getGuideBySlug } from "@/lib/guides";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AffiliateBox } from "@/components/AffiliateBox";
+import { NewsletterForm } from "@/components/NewsletterForm";
+import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
+import { ROUTES } from "@/data/routes";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return getAllGuides().map((g) => ({ slug: g.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const guide = getGuideBySlug(slug);
+  if (!guide) return {};
+  const { meta } = guide;
+  return {
+    title: meta.title,
+    description: meta.description,
+    keywords: meta.keywords,
+    alternates: { canonical: `/guides/${meta.slug}` },
+    openGraph: {
+      type: "article",
+      title: meta.title,
+      description: meta.description,
+      url: absoluteUrl(`/guides/${meta.slug}`),
+      publishedTime: meta.publishedAt,
+      modifiedTime: meta.updatedAt,
+      authors: [meta.author],
+      siteName: SITE_NAME,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: meta.title,
+      description: meta.description,
+    },
+  };
+}
+
+const mdxComponents = {
+  AffiliateBox,
+};
+
+export default async function GuidePage({ params }: Props) {
+  const { slug } = await params;
+  const guide = getGuideBySlug(slug);
+  if (!guide) notFound();
+  const { meta, content } = guide;
+  const route = ROUTES.find((r) => r.slug === meta.route);
+
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: meta.title,
+    description: meta.description,
+    datePublished: meta.publishedAt,
+    dateModified: meta.updatedAt,
+    author: { "@type": "Organization", name: meta.author, url: SITE_URL },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    mainEntityOfPage: absoluteUrl(`/guides/${meta.slug}`),
+    inLanguage: "en",
+  };
+
+  const faqJsonLd = meta.faq && meta.faq.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: meta.faq.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  } : null;
+
+  const howToJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: meta.title,
+    description: meta.description,
+    step: [
+      { "@type": "HowToStep", name: "Confirm you meet the requirements", text: "Check the eligibility criteria for your route (age, language level, contract/admission, and funds)." },
+      { "@type": "HowToStep", name: "Prepare your documents", text: "Gather passport, application forms, contract/admission, proof of funds, insurance, and certified translations." },
+      { "@type": "HowToStep", name: "Book your visa appointment", text: "Book an appointment at your local German embassy/consulate and pay the visa fee." },
+      { "@type": "HowToStep", name: "Attend the appointment and wait for a decision", text: "Submit biometrics and documents, then track processing. Plan for several weeks." },
+      { "@type": "HowToStep", name: "Travel to Germany and register", text: "Enter Germany, register your address (Anmeldung), and convert your visa to a residence permit if required." },
+    ],
+  };
+
+  return (
+    <div className="bg-background">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <Breadcrumbs
+          items={[
+            { label: "Guides", href: "/guides" },
+            ...(route ? [{ label: route.shortTitle, href: route.href }] : []),
+            { label: meta.title },
+          ]}
+        />
+        <div className="mt-6 grid gap-10 lg:grid-cols-3">
+          <article className="lg:col-span-2">
+            <header className="max-w-3xl">
+              <p className="text-sm font-semibold uppercase tracking-wide text-brand">
+                {route ? route.shortTitle : "Guide"}
+              </p>
+              <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                {meta.title}
+              </h1>
+              <p className="mt-4 text-lg leading-8 text-muted">{meta.description}</p>
+              <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+                <span>By {meta.author}</span>
+                <span aria-hidden="true">·</span>
+                <span>Updated {meta.lastReviewed}</span>
+                <span aria-hidden="true">·</span>
+                <span>{meta.readingTime}</span>
+              </div>
+            </header>
+
+            <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+              <strong>Accuracy note:</strong> Immigration rules change. This guide is for general information only — always verify with the{" "}
+              <a className="underline" href="https://www.auswaertiges-amt.de/en" target="_blank" rel="noopener noreferrer">German Federal Foreign Office</a> or your local German embassy. Not legal advice.
+            </div>
+
+            <div className="prose prose-slate mt-8 max-w-none prose-headings:scroll-mt-24 prose-h2:text-2xl prose-h3:text-xl prose-a:text-brand">
+              <MDXRemote source={content} components={mdxComponents} />
+            </div>
+
+            {meta.faq && meta.faq.length > 0 && (
+              <section className="mt-12">
+                <h2 className="text-2xl font-bold text-foreground">Frequently asked questions</h2>
+                <div className="mt-4 space-y-4">
+                  {meta.faq.map((f) => (
+                    <details key={f.question} className="rounded-xl border border-border bg-white p-4 group">
+                      <summary className="cursor-pointer font-medium text-foreground list-none flex items-center justify-between gap-4">
+                        <span>{f.question}</span>
+                        <span className="text-muted group-open:rotate-180 transition-transform" aria-hidden="true">▾</span>
+                      </summary>
+                      <p className="mt-3 text-sm leading-6 text-muted">{f.answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <div className="mt-10 rounded-2xl border border-border bg-white p-5 text-sm text-muted">
+              <p><strong className="text-foreground">Sources &amp; official references:</strong></p>
+              <ul className="mt-2 list-disc pl-5 space-y-1">
+                <li><a className="text-brand underline" href="https://www.auswaertiges-amt.de/en" target="_blank" rel="noopener noreferrer">German Federal Foreign Office (Auswärtiges Amt)</a></li>
+                <li><a className="text-brand underline" href="https://www.make-it-in-germany.com/en/" target="_blank" rel="noopener noreferrer">Make it in Germany (official portal)</a></li>
+                <li><a className="text-brand underline" href="https://digital.diplo.de/visa" target="_blank" rel="noopener noreferrer">German Consular Services Portal (digital.diplo.de)</a></li>
+              </ul>
+              <p className="mt-3">Last reviewed: {meta.lastReviewed}. Found an error? <Link href="/contact" className="text-brand underline">Let us know</Link>.</p>
+            </div>
+          </article>
+
+          <aside className="space-y-6">
+            {route && (
+              <div className="rounded-2xl border border-border bg-white p-5">
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted">This guide is part of</p>
+                <Link href={route.href} className="mt-2 block text-base font-semibold text-foreground hover:text-brand">
+                  {route.icon} {route.title}
+                </Link>
+                <p className="mt-2 text-sm text-muted">{route.tagline}</p>
+              </div>
+            )}
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
+              <h2 className="text-base font-semibold text-foreground">Free move-to-Germany checklist</h2>
+              <p className="mt-2 text-sm text-muted">Documents, insurance, blocked account, and embassy prep — in one checklist.</p>
+              <div className="mt-4">
+                <NewsletterForm />
+              </div>
+            </div>
+            <div className="rounded-2xl border border-border bg-white p-5">
+              <h2 className="text-base font-semibold text-foreground">Related routes</h2>
+              <ul className="mt-3 space-y-2 text-sm">
+                {ROUTES.map((r) => (
+                  <li key={r.slug}>
+                    <Link href={r.href} className="text-muted hover:text-brand hover:underline underline-offset-2">{r.icon} {r.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }} />
+      {faqJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />}
+    </div>
+  );
+}
