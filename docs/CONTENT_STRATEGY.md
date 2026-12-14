@@ -85,6 +85,10 @@ Each pillar should: explain who it’s for, requirements overview, costs, timeli
     - Target: “ausbildung vs university in germany”
 15. **Au Pair to Ausbildung Transition Guide** (DONE)  
     - Target: “au pair to ausbildung germany”
+16. **How Much Does It Cost to Do an Ausbildung in Germany?** (DONE)  
+    - Target: “cost of ausbildung in germany”, “ausbildung budget germany”
+17. **Ausbildung vs Student Visa in Germany: Which Is Better?** (DONE)  
+    - Target: “ausbildung vs student visa germany”
 
 ## On-page SEO template for every guide
 - Clear H1 with year where relevant
