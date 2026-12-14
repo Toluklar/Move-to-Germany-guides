@@ -1,4 +1,4 @@
-import { affiliatesByCategory, type AffiliatePartner } from "@/data/affiliates";
+﻿import { affiliatesByCategory, type AffiliatePartner } from "@/data/affiliates";
 
 type Props = {
   category: AffiliatePartner["category"];
@@ -41,7 +41,7 @@ export function AffiliateBox({ category, title, limit }: Props) {
               rel="nofollow sponsored noopener noreferrer"
               className="mt-3 inline-flex items-center rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark transition-colors"
             >
-              {p.cta} <span className="ml-1" aria-hidden="true">↗</span>
+              {p.cta} <span className="ml-1" aria-hidden="true">â†—</span>
             </a>
             {p.note && <p className="mt-2 text-xs text-muted">{p.note}</p>}
           </div>
