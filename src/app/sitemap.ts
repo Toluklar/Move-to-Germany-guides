@@ -7,6 +7,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     "",
     "/guides",
+    "/tools",
+    "/tools/route-quiz",
+    "/tools/cost-calculator",
     "/checklist",
     "/resources",
     "/about",

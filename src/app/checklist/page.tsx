@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { NewsletterForm } from "@/components/NewsletterForm";
+import { PrintButton } from "@/components/PrintButton";
 
 export const metadata: Metadata = {
   title: "Move to Germany Checklist (Free)",
@@ -29,6 +30,9 @@ export default function ChecklistPage() {
         A practical checklist for non-EU nationals. Use it to plan your route, documents, visa appointment, and first weeks in Germany.
         Always confirm the exact requirements with your local German mission.
       </p>
+      <div className="mt-4">
+        <PrintButton />
+      </div>
 
       <div className="mt-8 space-y-8">
         <section className="rounded-2xl border border-border bg-white p-6">

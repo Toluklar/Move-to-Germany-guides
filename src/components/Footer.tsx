@@ -36,11 +36,11 @@ export function Footer() {
             <h3 className="text-sm font-semibold text-foreground">Resources</h3>
             <ul className="mt-3 space-y-2 text-sm">
               <li><Link href="/guides" className="text-muted hover:text-foreground">All guides</Link></li>
+              <li><Link href="/tools/route-quiz" className="text-muted hover:text-foreground">Route quiz</Link></li>
+              <li><Link href="/tools/cost-calculator" className="text-muted hover:text-foreground">Cost calculator</Link></li>
               <li><Link href="/checklist" className="text-muted hover:text-foreground">Free checklist</Link></li>
               <li><Link href="/resources" className="text-muted hover:text-foreground">Official resources</Link></li>
-              <li><Link href="/guides/ausbildung-visa-requirements-2026" className="text-muted hover:text-foreground">Ausbildung visa guide</Link></li>
               <li><Link href="/about" className="text-muted hover:text-foreground">About us</Link></li>
-              <li><Link href="/contact" className="text-muted hover:text-foreground">Contact</Link></li>
             </ul>
           </div>
           <div>
