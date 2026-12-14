@@ -7,11 +7,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     "",
     "/guides",
+    "/checklist",
+    "/resources",
     "/about",
     "/contact",
     "/disclaimer",
     "/privacy-policy",
     "/imprint",
+    "/editorial-policy",
   ].map((p) => ({
     url: `${SITE_URL}${p}`,
     lastModified: new Date(),

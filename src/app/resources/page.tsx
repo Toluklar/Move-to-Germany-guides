@@ -1,0 +1,75 @@
+import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+
+export const metadata: Metadata = {
+  title: "Official Resources & Useful Tools",
+  description:
+    "Trusted official resources for moving to Germany: visa portals, Make it in Germany, anabin, blocked account/insurance providers, and planning tools.",
+  alternates: { canonical: "/resources" },
+};
+
+const groups = [
+  {
+    title: "Official visa & immigration sources",
+    items: [
+      { name: "German Federal Foreign Office – Visa services", href: "https://www.auswaertiges-amt.de/en/visa-service", note: "Official visa information and mission links." },
+      { name: "Digital Consular Services Portal", href: "https://digital.diplo.de/visa", note: "Online visa applications (where available)." },
+      { name: "Make it in Germany", href: "https://www.make-it-in-germany.com/en/", note: "Official portal for skilled workers, study, and training." },
+      { name: "German missions worldwide (finder)", href: "https://www.auswaertiges-amt.de/en/about-us/auslandsvertretungen/deutsche-auslandsvertretungen", note: "Find the embassy/consulate responsible for you." },
+    ],
+  },
+  {
+    title: "Recognition & study",
+    items: [
+      { name: "anabin", href: "https://anabin.kmk.org/", note: "Check recognition of foreign qualifications (Germany)." },
+      { name: "DAAD", href: "https://www.daad.de/en/", note: "Study in Germany information and scholarships." },
+      { name: "uni-assist", href: "https://www.uni-assist.de/en/", note: "Application service used by many German universities." },
+    ],
+  },
+  {
+    title: "Work & vocational training",
+    items: [
+      { name: "Make it in Germany – Training", href: "https://www.make-it-in-germany.com/en/study-training/training-in-germany", note: "Official Ausbildung info." },
+      { name: "Bundesagentur für Arbeit (Jobbörse)", href: "https://www.arbeitsagentur.de/en", note: "Federal Employment Agency job portal." },
+    ],
+  },
+  {
+    title: "Practical planning (compare before using)",
+    items: [
+      { name: "Blocked account providers (compare)", href: "/guides/best-blocked-account-for-german-visa", note: "Our comparison guide (Expatrio/Fintiba/Coracle)." },
+      { name: "Health insurance for visa (guide)", href: "/guides/health-insurance-for-german-visa", note: "What kind of insurance you need and when." },
+      { name: "German courses (compare)", href: "/guides/best-german-language-courses-online", note: "Lingoda/Preply and how to choose." },
+    ],
+  },
+];
+
+export default function ResourcesPage() {
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <Breadcrumbs items={[{ label: "Resources", href: "/resources" }]} />
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">Official Resources &amp; Useful Tools</h1>
+      <p className="mt-4 text-muted">
+        A curated list of official sources and practical tools for planning a move to Germany. Always prioritize the
+        German mission responsible for your application.
+      </p>
+
+      <div className="mt-8 space-y-8">
+        {groups.map((g) => (
+          <section key={g.title}>
+            <h2 className="text-xl font-semibold text-foreground">{g.title}</h2>
+            <ul className="mt-4 space-y-3">
+              {g.items.map((item) => (
+                <li key={item.href} className="rounded-xl border border-border bg-white p-4">
+                  <a className="font-medium text-brand hover:underline" href={item.href} target={item.href.startsWith("http") ? "_blank" : undefined} rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}>
+                    {item.name}
+                  </a>
+                  <p className="mt-1 text-sm text-muted">{item.note}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}

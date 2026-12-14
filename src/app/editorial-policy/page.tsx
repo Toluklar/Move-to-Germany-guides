@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+
+export const metadata: Metadata = {
+  title: "Editorial Policy & How We Review",
+  description:
+    "How Germany Move Guides researches, reviews, and updates visa and relocation information for non-EU nationals moving to Germany.",
+  alternates: { canonical: "/editorial-policy" },
+};
+
+export default function EditorialPolicyPage() {
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <Breadcrumbs items={[{ label: "Editorial policy", href: "/editorial-policy" }]} />
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">Editorial Policy &amp; How We Review</h1>
+      <p className="mt-4 text-muted">
+        Germany Move Guides publishes practical information for non-EU nationals planning to move to Germany. Immigration
+        rules affect real lives, so accuracy and clarity matter more than speed or clicks.
+      </p>
+
+      <div className="mt-8 space-y-8 text-sm leading-7 text-muted">
+        <section>
+          <h2 className="text-xl font-semibold text-foreground">Our principles</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5">
+            <li><strong>Accuracy over speed.</strong> We prefer a hedged, verifiable answer over a confident but wrong one.</li>
+            <li><strong>Official sources first.</strong> We check requirements against official sources (German Federal Foreign Office, Make it in Germany, embassies/consulates, anabin, Digital Consular Services Portal).</li>
+            <li><strong>No guarantees.</strong> We never promise visa approval, jobs, or outcomes.</li>
+            <li><strong>Clear dates.</strong> Guides show published/updated/last-reviewed dates so you know how fresh the information is.</li>
+            <li><strong>Plain language.</strong> We explain terms like Sperrkonto, Anmeldung, Verpflichtungserklärung, and Ausländerbehörde.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold text-foreground">How we create and review guides</h2>
+          <ol className="mt-3 list-decimal space-y-2 pl-5">
+            <li><strong>Research:</strong> we map the question, required documents, process, costs, and common mistakes.</li>
+            <li><strong>Verify:</strong> we cross-check against official sources and note where rules vary by embassy/country.</li>
+            <li><strong>Hedge where needed:</strong> when amounts/rules change (e.g. blocked account amount, fees, processing times), we tell you how to confirm the current number instead of guessing.</li>
+            <li><strong>Review date:</strong> we set a “Last reviewed” date on each guide.</li>
+            <li><strong>Updates:</strong> we update guides when rules change or when we find an error.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold text-foreground">Corrections</h2>
+          <p className="mt-2">
+            If you spot an error or an outdated rule, please contact us at{" "}
+            <a className="underline hover:text-foreground" href="mailto:hello@germanymoveguides.com">hello@germanymoveguides.com</a>{" "}
+            with the page URL and the official source. We review correction requests and update the page when confirmed.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold text-foreground">Affiliate links &amp; independence</h2>
+          <p className="mt-2">
+            Some pages contain affiliate links (e.g. language courses, blocked accounts, insurance). If you use them, we may earn a commission at no extra cost to you.
+            This does not change our requirement to be accurate. We only recommend services that are relevant to the step you are taking and we label affiliate links as sponsored.
+          </p>
+        </section>
+
+        <section className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-900">
+          <p><strong>Important:</strong> We are not a law firm or immigration authority. Always confirm decisions with the German embassy/consulate responsible for you or a qualified legal professional.</p>
+        </section>
+      </div>
+    </div>
+  );
+}
