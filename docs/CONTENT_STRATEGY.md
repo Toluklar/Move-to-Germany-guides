@@ -89,6 +89,14 @@ Each pillar should: explain who it’s for, requirements overview, costs, timeli
     - Target: “cost of ausbildung in germany”, “ausbildung budget germany”
 17. **Ausbildung vs Student Visa in Germany: Which Is Better?** (DONE)  
     - Target: “ausbildung vs student visa germany”
+18. **Blocked Account Amount for Germany Visa (2026): How to Confirm the Current Number** (DONE)  
+    - Target: “blocked account germany amount 2026”
+19. **Move to Germany from India (2026)** (DONE)  
+    - Target: “move to germany from india”, “ausbildung in germany for indians”
+20. **Move to Germany from Nigeria (2026)** (DONE)  
+    - Target: “move to germany from nigeria”
+21. **Move to Germany from the Philippines (2026)** (DONE)  
+    - Target: “move to germany from philippines”, “ausbildung in germany for filipinos”
 
 ## On-page SEO template for every guide
 - Clear H1 with year where relevant
