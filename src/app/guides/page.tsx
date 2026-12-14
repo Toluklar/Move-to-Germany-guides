@@ -46,8 +46,8 @@ export default function GuidesPage() {
               </h2>
               <p className="mt-2 flex-1 text-sm leading-6 text-muted">{g.description}</p>
               <div className="mt-4 flex items-center gap-3 text-xs text-muted">
-                <span>Updated {g.lastReviewed}</span>
-                <span aria-hidden="true">·</span>
+                <span>Last reviewed {g.lastReviewed}</span>
+                <span aria-hidden="true">•</span>
                 <span>{g.readingTime}</span>
               </div>
             </article>

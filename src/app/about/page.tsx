@@ -33,6 +33,9 @@ export default function AboutPage() {
             <li><strong>Transparency:</strong> We clearly label affiliate links and never sell “guaranteed visa” promises.</li>
             <li><strong>Corrections:</strong> If you spot an error or an outdated rule, please <Link href="/contact">contact us</Link> so we can fix it.</li>
           </ul>
+          <p>
+            See our full <Link href="/editorial-policy">Editorial Policy &amp; How We Review</Link>.
+          </p>
           <h2>How we make money</h2>
           <p>
             Some of our links are affiliate links (for example to language courses, blocked account providers, or insurance). If you sign up through them, we may earn a commission at no extra cost to you. This keeps the guides free. We only recommend services that are relevant to the visa process and we disclose affiliate relationships clearly. See our <Link href="/disclaimer">Disclaimer &amp; Affiliate Disclosure</Link>.

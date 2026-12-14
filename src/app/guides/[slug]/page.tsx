@@ -114,10 +114,13 @@ export default async function GuidePage({ params }: Props) {
               <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
                 <span>By {meta.author}</span>
                 <span aria-hidden="true">·</span>
-                <span>Updated {meta.lastReviewed}</span>
+                <span>Last reviewed {meta.lastReviewed}</span>
                 <span aria-hidden="true">·</span>
                 <span>{meta.readingTime}</span>
               </div>
+              <p className="mt-2 text-xs text-muted">
+                <Link href="/editorial-policy" className="underline hover:text-foreground">How we review and update guides</Link>
+              </p>
             </header>
 
             <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
