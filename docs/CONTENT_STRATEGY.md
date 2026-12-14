@@ -128,4 +128,10 @@ Each pillar should: explain who it’s for, requirements overview, costs, timeli
 - Real author/org page and contact
 - Clear affiliate disclosure
 - No legal-advice claims; encourage verification with embassy/official portals
-- Correct errors quickly when reported
+- Correct errors quickly when reported22. **Move to Germany from Pakistan (2026)** (DONE)
+23. **Move to Germany from Sri Lanka (2026)** (DONE)
+24. **Move to Germany from Kenya (2026)** (DONE)
+25. **Move to Germany from Ghana (2026)** (DONE)
+26. **Move to Germany from China (2026)** (DONE)
+27. **Move to Germany from Japan (2026)** (DONE)
+28. **Move to Germany from South Korea (2026)** (DONE)
