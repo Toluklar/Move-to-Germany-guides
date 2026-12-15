@@ -47,6 +47,13 @@ const mdxComponents = {
   AffiliateBox,
 };
 
+const transitionGuides = [
+  { slug: "after-language-course-next-step", label: "After a language course" },
+  { slug: "student-to-job-seeker-germany", label: "Student to job-seeker permit" },
+  { slug: "ausbildung-to-skilled-worker-germany", label: "Ausbildung to skilled worker" },
+  { slug: "recognition-of-qualifications-in-germany", label: "Recognition of qualifications" },
+];
+
 export default async function GuidePage({ params }: Props) {
   const { slug } = await params;
   const guide = getGuideBySlug(slug);
@@ -186,6 +193,20 @@ export default async function GuidePage({ params }: Props) {
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/switching-health-insurance-after-arrival">Switching health insurance</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/phone-and-transport-in-germany-for-newcomers">Phone &amp; transport</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/housing-in-germany-for-students-and-ausbildung">Housing guide</Link></li>
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-border bg-white p-5">
+              <h2 className="text-base font-semibold text-foreground">Planning your next step?</h2>
+              <ul className="mt-3 space-y-2 text-sm">
+                {transitionGuides
+                  .filter((g) => g.slug !== meta.slug)
+                  .map((g) => (
+                    <li key={g.slug}>
+                      <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href={`/guides/${g.slug}`}>
+                        {g.label}
+                      </Link>
+                    </li>
+                  ))}
               </ul>
             </div>
             <div className="rounded-2xl border border-border bg-white p-5">
