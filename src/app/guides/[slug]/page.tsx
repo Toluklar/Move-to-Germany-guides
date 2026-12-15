@@ -64,6 +64,7 @@ const livingCostGuides = [
 ];
 
 const fundingGuides = [
+  { slug: "proof-of-financial-resources-germany-visa", label: "Proof of funds options" },
   { slug: "daad-scholarships-for-international-students", label: "DAAD scholarships" },
   { slug: "scholarships-and-grants-for-international-students-in-germany", label: "Scholarships & grants" },
   { slug: "funding-options-for-ausbildung-in-germany", label: "Funding an Ausbildung" },

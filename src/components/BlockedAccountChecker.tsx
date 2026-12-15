@@ -187,6 +187,7 @@ export function BlockedAccountChecker() {
               )}
               <li><a className="text-brand underline" href="https://www.auswaertiges-amt.de/en/visa-service" target="_blank" rel="noopener noreferrer">German Federal Foreign Office – Visa service</a></li>
               <li><a className="text-brand underline" href="https://digital.diplo.de/visa" target="_blank" rel="noopener noreferrer">Digital Consular Services Portal</a></li>
+              <li><Link className="text-brand underline" href="/guides/proof-of-financial-resources-germany-visa">Proof of financial resources: options overview</Link></li>
               <li><Link className="text-brand underline" href="/guides/blocked-account-amount-germany-2026">Blocked account amount: how to confirm the current number</Link></li>
               <li><Link className="text-brand underline" href="/guides/blocked-account-vs-sponsorship-germany">Blocked account vs. sponsorship</Link></li>
               <li><Link className="text-brand underline" href="/guides/best-blocked-account-for-german-visa">Best blocked account providers (comparison)</Link></li>
