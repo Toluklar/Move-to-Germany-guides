@@ -54,6 +54,15 @@ const transitionGuides = [
   { slug: "recognition-of-qualifications-in-germany", label: "Recognition of qualifications" },
 ];
 
+const livingCostGuides = [
+  { slug: "cost-of-living-in-germany-for-students-and-ausbildung", label: "Germany cost of living" },
+  { slug: "cost-of-living-in-berlin-for-students-and-ausbildung", label: "Berlin" },
+  { slug: "cost-of-living-in-munich-for-students-and-ausbildung", label: "Munich" },
+  { slug: "cost-of-living-in-hamburg-for-students-and-ausbildung", label: "Hamburg" },
+  { slug: "cost-of-living-in-cologne-for-students-and-ausbildung", label: "Cologne" },
+  { slug: "cost-of-living-in-frankfurt-for-students-and-ausbildung", label: "Frankfurt" },
+];
+
 export default async function GuidePage({ params }: Props) {
   const { slug } = await params;
   const guide = getGuideBySlug(slug);
@@ -199,6 +208,20 @@ export default async function GuidePage({ params }: Props) {
               <h2 className="text-base font-semibold text-foreground">Planning your next step?</h2>
               <ul className="mt-3 space-y-2 text-sm">
                 {transitionGuides
+                  .filter((g) => g.slug !== meta.slug)
+                  .map((g) => (
+                    <li key={g.slug}>
+                      <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href={`/guides/${g.slug}`}>
+                        {g.label}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-border bg-white p-5">
+              <h2 className="text-base font-semibold text-foreground">Living costs by city</h2>
+              <ul className="mt-3 space-y-2 text-sm">
+                {livingCostGuides
                   .filter((g) => g.slug !== meta.slug)
                   .map((g) => (
                     <li key={g.slug}>
