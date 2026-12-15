@@ -3,6 +3,7 @@
 type Props = {
   category: AffiliatePartner["category"];
   title?: string;
+  description?: string;
   limit?: number;
 };
 
@@ -15,7 +16,7 @@ const categoryTitles: Record<AffiliatePartner["category"], string> = {
   money: "Money & banking",
 };
 
-export function AffiliateBox({ category, title, limit }: Props) {
+export function AffiliateBox({ category, title, description, limit }: Props) {
   const items = affiliatesByCategory(category).slice(0, limit ?? 3);
   if (items.length === 0) return null;
   return (
@@ -23,7 +24,7 @@ export function AffiliateBox({ category, title, limit }: Props) {
       <p className="text-xs font-semibold uppercase tracking-wide text-brand">Recommended resources</p>
       <h3 className="mt-1 text-lg font-semibold text-foreground">{title || categoryTitles[category]}</h3>
       <p className="mt-1 text-sm text-muted">
-        These services are commonly used by Germany visa applicants. Compare options and pick what fits your situation.
+        {description || "These services are commonly used by Germany visa applicants. Compare options and pick what fits your situation."}
       </p>
       <div className="mt-4 space-y-4">
         {items.map((p) => (

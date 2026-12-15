@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ROUTES } from "@/data/routes";
@@ -6,6 +6,29 @@ import { getGuidesByRoute } from "@/lib/guides";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 type Props = { params: Promise<{ slug: string }> };
+
+const TRANSITION_GUIDE: Record<string, { href: string; label: string; note: string }> = {
+  studies: {
+    href: "/guides/student-to-job-seeker-germany",
+    label: "Student to job-seeker permit guide",
+    note: "Plan your post-graduation transition before you finish your degree.",
+  },
+  ausbildung: {
+    href: "/guides/ausbildung-to-skilled-worker-germany",
+    label: "Ausbildung to skilled worker guide",
+    note: "See how to move into qualified work after training.",
+  },
+  "au-pair": {
+    href: "/guides/au-pair-to-ausbildung-transition",
+    label: "Au pair to Ausbildung guide",
+    note: "Use your au pair stay as a bridge to vocational training.",
+  },
+  "language-course": {
+    href: "/guides/after-language-course-next-step",
+    label: "After a language course: next step guide",
+    note: "Compare what to prepare before your course ends.",
+  },
+};
 
 export function generateStaticParams() {
   return ROUTES.map((r) => ({ slug: r.slug }));
@@ -16,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const route = ROUTES.find((r) => r.slug === slug);
   if (!route) return {};
   return {
-    title: `${route.title} – Requirements, Visa Steps & Costs`,
+    title: `${route.title} - Requirements, Visa Steps & Costs`,
     description: route.description,
     alternates: { canonical: `/routes/${route.slug}` },
   };
@@ -27,6 +50,7 @@ export default async function RoutePage({ params }: Props) {
   const route = ROUTES.find((r) => r.slug === slug);
   if (!route) notFound();
   const guides = getGuidesByRoute(route.slug);
+  const transition = TRANSITION_GUIDE[route.slug];
 
   return (
     <div className="bg-background">
@@ -45,7 +69,7 @@ export default async function RoutePage({ params }: Props) {
               <h2 className="text-lg font-semibold text-foreground">Is this route right for you?</h2>
               <ul className="mt-3 space-y-2 text-sm text-muted">
                 {route.forWho.map((item) => (
-                  <li key={item} className="flex gap-2"><span className="text-brand font-bold" aria-hidden="true">✓</span><span>{item}</span></li>
+                  <li key={item} className="flex gap-2"><span className="text-brand font-bold" aria-hidden="true">&#10003;</span><span>{item}</span></li>
                 ))}
               </ul>
             </div>
@@ -108,6 +132,52 @@ export default async function RoutePage({ params }: Props) {
                 ))}
               </ul>
             </div>
+
+            <div className="rounded-2xl border border-border bg-white p-5">
+              <h2 className="text-base font-semibold text-foreground">Planning tools &amp; next steps</h2>
+              <p className="mt-2 text-sm text-muted">Use these tools and guides to plan your next move.</p>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li>
+                  <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/tools/route-quiz">
+                    Route quiz: compare your options
+                  </Link>
+                </li>
+                <li>
+                  <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/tools/document-checklist">
+                    Document checklist builder
+                  </Link>
+                </li>
+                <li>
+                  <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/tools/cost-calculator">
+                    Cost of living calculator
+                  </Link>
+                </li>
+                <li>
+                  <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/tools/timeline-estimator">
+                    Timeline estimator
+                  </Link>
+                </li>
+                <li>
+                  <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/cost-of-living-in-germany-for-students-and-ausbildung">
+                    Cost of living guide
+                  </Link>
+                </li>
+                <li>
+                  <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/recognition-of-qualifications-in-germany">
+                    Recognition of qualifications
+                  </Link>
+                </li>
+                {transition && (
+                  <li>
+                    <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href={transition.href}>
+                      {transition.label}
+                    </Link>
+                    <p className="mt-0.5 text-xs text-muted">{transition.note}</p>
+                  </li>
+                )}
+              </ul>
+            </div>
+
             <div className="rounded-2xl border border-border bg-white p-5">
               <h2 className="text-base font-semibold text-foreground">After you arrive</h2>
               <ul className="mt-3 space-y-2 text-sm">
@@ -119,10 +189,11 @@ export default async function RoutePage({ params }: Props) {
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/housing-in-germany-for-students-and-ausbildung">Housing</Link></li>
               </ul>
             </div>
+
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
               <h2 className="text-base font-semibold text-foreground">Free move-to-Germany checklist</h2>
               <p className="mt-2 text-sm text-muted">Get the document checklist and our best guides by email.</p>
-              <Link href="/#how-it-works" className="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">
+              <Link href="/#newsletter" className="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">
                 Get the free checklist
               </Link>
             </div>

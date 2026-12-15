@@ -41,6 +41,37 @@ export default function EditorialPolicyPage() {
           </ol>
         </section>
 
+        <section id="review-log">
+          <h2 className="text-xl font-semibold text-foreground">Review log</h2>
+          <p className="mt-2">
+            Recent review focus. This is a high-level log, not a claim that every page was rechecked on each date.
+          </p>
+          <ul className="mt-3 list-disc space-y-2 pl-5">
+            <li>
+              <strong>15 Dec 2026 — Cost-of-living cluster:</strong> checked DAAD finances and renting guidance; kept the
+              cost-of-living guides free of unsupported city rent averages; replaced generic ranges in older cost and
+              comparison guides with verification guidance.
+            </li>
+            <li>
+              <strong>15 Dec 2026 — Accuracy cleanup:</strong> removed hardcoded salary, duration and occupation-count
+              claims from route cards and comparison guides; retained one mission-attributed income figure only where the
+              source is named and a verification note is shown.
+            </li>
+            <li>
+              <strong>15 Dec 2026 — Trust and data copy:</strong> aligned privacy and disclaimer wording with the current
+              Netlify Forms fallback and optional custom newsletter endpoint; added a launch-inputs checklist and a site icon.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold text-foreground">Editorial identity</h2>
+          <p className="mt-2">
+            Current byline: Germany Move Guides Editorial Team. A named editor, short bio and review contact should be added
+            before launch. We will not publish unverified credentials or present this site as legal or immigration advice.
+          </p>
+        </section>
+
         <section>
           <h2 className="text-xl font-semibold text-foreground">Corrections</h2>
           <p className="mt-2">

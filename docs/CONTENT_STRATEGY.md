@@ -119,7 +119,7 @@ Each pillar should: explain who it’s for, requirements overview, costs, timeli
 
 ## Content expansion (phase 2)
 - Country-specific versions: `/in/`, `/lk/`, `/ng/` (or country subfolders) with localized requirements (APS for India, embassy specifics).
-- Tools: “Which Germany route fits you?” quiz, blocked-account amount calculator, document checklist generator.
+- Tools: “Which Germany route fits you?” quiz, move-cost calculator, document checklist generator, timeline estimator.
 - Programmatic pages: profession-specific Ausbildung guides (nursing, IT, hotel). Only with real value, no thin pages.
 
 ## E-E-A-T / trust checklist
@@ -147,3 +147,20 @@ Each pillar should: explain who it’s for, requirements overview, costs, timeli
 36. **Cost of Living in Hamburg for Students and Ausbildung Participants** (DONE)
 37. **Cost of Living in Cologne for Students and Ausbildung Participants** (DONE)
 38. **Cost of Living in Frankfurt for Students and Ausbildung Participants** (DONE)
+39. **DAAD Scholarships for International Students: How to Find and Apply** (DONE)
+40. **Scholarships and Grants for International Students in Germany** (DONE)
+41. **Funding Options for Ausbildung in Germany** (DONE)
+42. **Can Students Work to Fund Living Costs in Germany?** (DONE)
+43. **Blocked Account vs. Sponsorship for a German Visa** (DONE)
+44. **Ausbildung in Nursing in Germany** (DONE)
+45. **Ausbildung in IT in Germany** (DONE)
+46. **Ausbildung in Hospitality in Germany** (DONE)
+47. **Ausbildung in Logistics in Germany** (DONE)
+48. **Ausbildung in Mechatronics in Germany** (DONE)
+
+## Tools & UX shipped
+
+- Route quiz, move-cost calculator, document checklist generator, timeline estimator, printable checklist.
+- Guides hub filters by route and topic/stage.
+- Route-page planning/next-steps panels and homepage “Start here” entry points.
+- Public editorial review log and named editor placeholder in `src/app/editorial-policy/page.tsx`.

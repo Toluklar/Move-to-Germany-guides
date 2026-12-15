@@ -55,9 +55,10 @@ Open http://localhost:3000.
 │       ├── health-insurance-for-german-visa.mdx
 │       └── study-in-germany-without-ielts.mdx
 ├── docs/
-│   └── CONTENT_STRATEGY.md    # Keyword map, pillar pages, first 10 articles
+│   ├── CONTENT_STRATEGY.md    # Keyword map, pillar pages, article roadmap
+│   └── LAUNCH_INPUTS.md       # Owner inputs needed before launch
 ├── public/
-│   └── images/               # Static images (OG image, favicons – to be added before launch)
+│   └── og-default.png        # Fallback social-preview image
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx        # Root layout (fonts, globals, skip link, Header/Footer)
@@ -80,7 +81,9 @@ Open http://localhost:3000.
 │   │   ├── Breadcrumbs.tsx
 │   │   ├── Footer.tsx
 │   │   ├── Header.tsx
-│   │   └── NewsletterForm.tsx # Local placeholder (stores to localStorage; connect a provider before launch)
+│   │   ├── NewsletterForm.tsx # Netlify Forms fallback + optional NEXT_PUBLIC_NEWSLETTER_ENDPOINT
+│   │   ├── TimelineEstimator.tsx # Route-based planning sequence tool
+│   │   └── CostCalculator.tsx / RouteQuiz.tsx / DocumentChecklistGenerator.tsx
 │   ├── data/
 │   │   ├── routes.ts         # Route definitions (slug, title, href, icon, forWho, highlights)
 │   │   └── affiliates.ts     # Affiliate partner data (name, category, href, cta, note, badge)
@@ -107,9 +110,10 @@ Guide frontmatter `route` values: `"studies" | "ausbildung" | "au-pair" | "langu
 
 - **Home:** `/` – route cards, sections, lead magnet.
 - **Routes (pillars):** `/routes/studies`, `/routes/ausbildung`, `/routes/au-pair`, `/routes/language-course`.
-- **Guides index:** `/guides` – lists all MDX guides, grouped/filterable by route.
-- **Guide pages:** `/guides/<slug>` – one per MDX file; sidebar shows the parent route ("This guide is part of"), related routes, free checklist (newsletter), sources, and FAQ.
-- **Legal/trust:** `/about`, `/contact`, `/disclaimer`, `/privacy-policy`, `/imprint`.
+- **Guides index:** `/guides` – filterable guide browser by route and topic/stage.
+- **Guide pages:** `/guides/<slug>` – one per MDX file; sidebar shows the parent route ("This guide is part of"), living-cost links, related routes, free checklist (newsletter), sources, and FAQ.
+- **Tools:** `/tools/route-quiz`, `/tools/cost-calculator`, `/tools/document-checklist`, `/tools/timeline-estimator`, `/checklist`.
+- **Legal/trust:** `/about`, `/contact`, `/disclaimer`, `/privacy-policy`, `/imprint`, `/editorial-policy` (including the review log).
 - **Robots/sitemap:** `/robots.txt`, `/sitemap.xml`.
 
 ## Content workflow (add a new guide)
@@ -125,22 +129,25 @@ Guide frontmatter `route` values: `"studies" | "ausbildung" | "au-pair" | "langu
 - Metadata API (titles, descriptions, canonicals, OG/Twitter) per page.
 - `sitemap.ts` + `robots.ts`.
 - JSON-LD: Organization/WebSite (global), Article + FAQPage + HowTo + BreadcrumbList (guide pages).
-- Clear disclaimers, affiliate disclosure, last-reviewed dates.
+- Clear disclaimers, affiliate disclosure, last-reviewed dates, and a public review log.
 - Mobile-first, accessible UI (skip link, labels, focus styles, semantic nav).
 
 ## Monetization
 
 - Affiliate links (language schools, blocked accounts/Sperrkonto, health insurance, etc.)
-- Email lead magnet (free checklist) – connect `src/components/NewsletterForm.tsx` to your provider (ConvertKit/MailerLite/Beehiiv)
+- Email lead magnet (free checklist) – Netlify Forms fallback works; set `NEXT_PUBLIC_NEWSLETTER_ENDPOINT` to connect a real provider (ConvertKit/MailerLite/Beehiiv/custom API)
 
 ## Before launch checklist
+
+See `docs/LAUNCH_INPUTS.md` for the owner-supplied details behind these items.
 
 - [ ] Set real domain in `src/lib/site.ts` or `NEXT_PUBLIC_SITE_URL`
 - [ ] Replace placeholder imprint details in `src/app/imprint/page.tsx`
 - [ ] Connect newsletter form to an email provider + double opt-in as needed
 - [ ] Add real affiliate tracking URLs/IDs in `src/data/affiliates.ts`
-- [ ] Add OG image (`public/og-default.png`) and favicon/app icons
+- [ ] Replace the fallback OG image (`public/og-default.png`) with a branded version if desired; confirm `src/app/icon.svg` and `src/app/apple-icon.png` are correct
 - [ ] Review privacy/cookie compliance for your analytics + affiliate setup
+- [ ] Replace the editorial-team byline with a named editor and verifiable bio
 - [ ] Verify all visa facts against official sources
 
 ## Content strategy

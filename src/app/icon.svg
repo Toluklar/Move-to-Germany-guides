@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Germany Move Guides">
+  <rect width="64" height="64" rx="14" fill="#0f6a4f" />
+  <path d="M14 44V20h6l12 15 12-15h6v24h-6V29L32 43 20 29v15z" fill="#ffffff" />
+  <path d="M14 14h36v3H14z" fill="#ffffff" opacity="0.55" />
+</svg>

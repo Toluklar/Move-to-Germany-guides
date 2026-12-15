@@ -27,7 +27,7 @@ export const ROUTES: RouteInfo[] = [
       "You can fund living costs (blocked account)",
       "You meet academic & language requirements",
     ],
-    highlights: ["Low/zero tuition at public universities", "18-month post-study job seeker visa", "Work part-time while studying"],
+    highlights: ["Generally no tuition at most public universities", "Post-study job-seeking route (check current rules)", "Work part-time within visa conditions"],
   },
   {
     slug: "ausbildung",
@@ -44,7 +44,7 @@ export const ROUTES: RouteInfo[] = [
       "You want a monthly training salary",
       "You’re ready to learn German (usually B1/B2)",
     ],
-    highlights: ["Monthly salary (€900–€1,300+)", "350+ recognized occupations", "Strong path to permanent residence"],
+    highlights: ["Training salary under your contract", "Many recognized occupations", "Possible step toward long-term residence"],
   },
   {
     slug: "au-pair",
@@ -57,7 +57,7 @@ export const ROUTES: RouteInfo[] = [
     icon: "🤝",
     color: "bg-sky-50 border-sky-200",
     forWho: [
-      "You’re 18–26 and love working with children",
+      "You meet the current au pair age rules and enjoy working with children",
       "You want to immerse yourself in German life",
       "You have basic German (A1) and want to improve",
     ],
@@ -78,6 +78,6 @@ export const ROUTES: RouteInfo[] = [
       "You plan to study or train after the course",
       "You can show funds for the course & living costs",
     ],
-    highlights: ["Intensive courses (18–25 hrs/week)", "Pathway to student or Ausbildung visa", "Live in Germany while you learn"],
+    highlights: ["Intensive courses (hours vary by provider)", "Pathway to student or Ausbildung visa", "Live in Germany while you learn"],
   },
 ];

@@ -1,21 +1,13 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+﻿import type { Metadata } from "next";
 import { getAllGuides } from "@/lib/guides";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { GuidesBrowser } from "@/components/GuidesBrowser";
 
 export const metadata: Metadata = {
   title: "Guides to Moving to Germany",
   description:
     "Practical, step-by-step guides for non-EU nationals moving to Germany: student visa, Ausbildung, Au pair, language course visa, blocked account, insurance, and more.",
   alternates: { canonical: "/guides" },
-};
-
-const routeLabels: Record<string, string> = {
-  studies: "Studies",
-  ausbildung: "Ausbildung",
-  "au-pair": "Au pair",
-  "language-course": "Language course",
-  general: "General",
 };
 
 export default function GuidesPage() {
@@ -33,26 +25,7 @@ export default function GuidesPage() {
             Clear, honest answers on visas, requirements, costs, and paperwork — written for non-EU applicants.
           </p>
         </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {guides.map((g) => (
-            <article key={g.slug} className="flex flex-col rounded-2xl border border-border bg-white p-6">
-              <p className="text-xs font-semibold uppercase tracking-wide text-brand">
-                {routeLabels[g.route] || g.route}
-              </p>
-              <h2 className="mt-2 text-xl font-semibold text-foreground">
-                <Link href={`/guides/${g.slug}`} className="hover:text-brand hover:underline underline-offset-2">
-                  {g.title}
-                </Link>
-              </h2>
-              <p className="mt-2 flex-1 text-sm leading-6 text-muted">{g.description}</p>
-              <div className="mt-4 flex items-center gap-3 text-xs text-muted">
-                <span>Last reviewed {g.lastReviewed}</span>
-                <span aria-hidden="true">•</span>
-                <span>{g.readingTime}</span>
-              </div>
-            </article>
-          ))}
-        </div>
+        <GuidesBrowser guides={guides} />
       </div>
     </div>
   );

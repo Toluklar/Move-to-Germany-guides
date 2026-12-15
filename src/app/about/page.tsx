@@ -29,12 +29,19 @@ export default function AboutPage() {
           <h2>Our editorial standards (E-E-A-T)</h2>
           <ul>
             <li><strong>Accuracy first:</strong> We reference official sources (German Federal Foreign Office, Make it in Germany, embassies) and include “last reviewed” dates on guides.</li>
-            <li><strong>Practical focus:</strong> Checklists, timelines, document lists, and realistic cost ranges — not vague advice.</li>
+            <li><strong>Practical focus:</strong> Checklists, timelines, document lists, and cost-planning frameworks — not vague advice or unverified price claims.</li>
             <li><strong>Transparency:</strong> We clearly label affiliate links and never sell “guaranteed visa” promises.</li>
             <li><strong>Corrections:</strong> If you spot an error or an outdated rule, please <Link href="/contact">contact us</Link> so we can fix it.</li>
           </ul>
           <p>
             See our full <Link href="/editorial-policy">Editorial Policy &amp; How We Review</Link>.
+          </p>
+          <h2>Who reviews the guides</h2>
+          <p>
+            Guides are currently published under the <strong>Germany Move Guides Editorial Team</strong> byline. Before launch, this should be replaced with a named editor and a short, verifiable bio. We do not claim qualifications or personal immigration experience we cannot document.
+          </p>
+          <p>
+            You can see our latest review focus in the <Link href="/editorial-policy#review-log">review log</Link>.
           </p>
           <h2>How we make money</h2>
           <p>

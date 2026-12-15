@@ -130,27 +130,60 @@ export default function Home() {
         </div>
       </section>
 
-      {/* How it works */}
+      {/* Start here */}
       <section id="how-it-works" className="scroll-mt-20 border-b border-border bg-background">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-wide text-brand">How it works</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground">From idea to your visa appointment</h2>
-            <p className="mt-4 text-lg text-muted">Moving to Germany is a paperwork project. We make it manageable.</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-brand">Start here</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground">Plan your move with the right first step</h2>
+            <p className="mt-4 text-lg text-muted">
+              Not sure where to begin? Use a quick tool, then follow the guides for your route.
+            </p>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {[
-              { step: "1", title: "Choose your route", text: "Compare the 4 main pathways and pick the one that fits your age, education, budget, and German level." },
-              { step: "2", title: "Follow the checklist", text: "Use our step-by-step guides for documents, blocked account, insurance, language proof, and embassy appointments." },
-              { step: "3", title: "Arrive prepared", text: "Know what to expect in your first weeks: registration (Anmeldung), bank account, and settling in Germany." },
+              {
+                step: "1",
+                title: "Take the route quiz",
+                text: "Answer a few questions to see which Germany pathway may fit your goals and situation.",
+                href: "/tools/route-quiz",
+                cta: "Start the quiz",
+              },
+              {
+                step: "2",
+                title: "Build a document checklist",
+                text: "Create a route-based checklist so you know which documents to prepare and verify.",
+                href: "/tools/document-checklist",
+                cta: "Build your checklist",
+              },
+              {
+                step: "3",
+                title: "Estimate your costs",
+                text: "Plan your monthly budget and common setup costs before you apply or book travel.",
+                href: "/tools/cost-calculator",
+                cta: "Estimate costs",
+              },
             ].map((s) => (
-              <div key={s.step} className="rounded-2xl border border-border bg-white p-6">
+              <div key={s.step} className="flex flex-col rounded-2xl border border-border bg-white p-6">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white font-bold">{s.step}</div>
                 <h3 className="mt-4 text-lg font-semibold text-foreground">{s.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{s.text}</p>
+                <p className="mt-2 flex-1 text-sm leading-6 text-muted">{s.text}</p>
+                <Link
+                  href={s.href}
+                  className="mt-4 inline-flex items-center text-sm font-semibold text-brand hover:text-brand-dark hover:underline underline-offset-2"
+                >
+                  {s.cta} <span className="ml-1" aria-hidden="true">&rarr;</span>
+                </Link>
               </div>
             ))}
           </div>
+          <p className="mt-8 text-sm text-muted">
+            Prefer to read first?{" "}
+            <Link href="/guides" className="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">
+              Browse all guides
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

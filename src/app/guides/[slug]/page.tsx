@@ -63,6 +63,22 @@ const livingCostGuides = [
   { slug: "cost-of-living-in-frankfurt-for-students-and-ausbildung", label: "Frankfurt" },
 ];
 
+const fundingGuides = [
+  { slug: "daad-scholarships-for-international-students", label: "DAAD scholarships" },
+  { slug: "scholarships-and-grants-for-international-students-in-germany", label: "Scholarships & grants" },
+  { slug: "funding-options-for-ausbildung-in-germany", label: "Funding an Ausbildung" },
+  { slug: "can-students-work-to-fund-living-costs-in-germany", label: "Working while studying" },
+  { slug: "blocked-account-vs-sponsorship-germany", label: "Blocked account vs sponsorship" },
+];
+
+const professionGuides = [
+  { slug: "ausbildung-in-nursing-germany", label: "Nursing" },
+  { slug: "ausbildung-in-it-germany", label: "IT" },
+  { slug: "ausbildung-in-hospitality-germany", label: "Hospitality" },
+  { slug: "ausbildung-in-logistics-germany", label: "Logistics" },
+  { slug: "ausbildung-in-mechatronics-germany", label: "Mechatronics" },
+];
+
 export default async function GuidePage({ params }: Props) {
   const { slug } = await params;
   const guide = getGuideBySlug(slug);
@@ -230,6 +246,43 @@ export default async function GuidePage({ params }: Props) {
                       </Link>
                     </li>
                   ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-border bg-white p-5">
+              <h2 className="text-base font-semibold text-foreground">Funding &amp; support</h2>
+              <ul className="mt-3 space-y-2 text-sm">
+                {fundingGuides
+                  .filter((g) => g.slug !== meta.slug)
+                  .map((g) => (
+                    <li key={g.slug}>
+                      <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href={`/guides/${g.slug}`}>
+                        {g.label}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-border bg-white p-5">
+              <h2 className="text-base font-semibold text-foreground">Ausbildung by profession</h2>
+              <ul className="mt-3 space-y-2 text-sm">
+                {professionGuides
+                  .filter((g) => g.slug !== meta.slug)
+                  .map((g) => (
+                    <li key={g.slug}>
+                      <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href={`/guides/${g.slug}`}>
+                        {g.label}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-border bg-white p-5">
+              <h2 className="text-base font-semibold text-foreground">Planning tools</h2>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/tools/route-quiz">Which route fits you?</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/tools/document-checklist">Document checklist generator</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/tools/timeline-estimator">Timeline estimator</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/tools/cost-calculator">Cost calculator</Link></li>
               </ul>
             </div>
             <div className="rounded-2xl border border-border bg-white p-5">

@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Free Tools for Moving to Germany",
-  description: "Free planning tools for non-EU nationals: route quiz, move-cost calculator, and printable checklist.",
+  description: "Free planning tools for non-EU nationals: route quiz, move-cost calculator, document checklist, timeline estimator, and printable checklist.",
   alternates: { canonical: "/tools" },
 };
 
@@ -26,6 +26,12 @@ const tools = [
     title: "Document checklist generator",
     desc: "Build a route- and country-specific document checklist, then verify it against official mission sources.",
     tag: "Generator",
+  },
+  {
+    href: "/tools/timeline-estimator",
+    title: "Move-to-Germany timeline estimator",
+    desc: "Get a practical planning sequence for your route, from research and documents to arrival and next steps.",
+    tag: "Planner",
   },
   {
     href: "/checklist",
