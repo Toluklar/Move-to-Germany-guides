@@ -73,6 +73,16 @@ export default function ChecklistPage() {
             <Item>Apply for the residence permit at the local Ausländerbehörde before your entry visa expires.</Item>
           </ul>
         </section>
+
+        <section className="rounded-2xl border border-border bg-white p-6">
+          <h2 className="text-xl font-semibold text-foreground">5) Keep going after arrival</h2>
+          <ul className="mt-4 space-y-3 text-sm text-muted">
+            <Item>Work through the <Link className="text-brand underline" href="/guides/first-30-days-in-germany-checklist">first 30 days checklist</Link>.</Item>
+            <Item>Register your address: <Link className="text-brand underline" href="/guides/anmeldung-germany-step-by-step">Anmeldung guide</Link>.</Item>
+            <Item>Set up money and insurance: <Link className="text-brand underline" href="/guides/german-bank-account-for-newcomers">bank account</Link> and <Link className="text-brand underline" href="/guides/switching-health-insurance-after-arrival">insurance switch</Link>.</Item>
+            <Item>Get connected: <Link className="text-brand underline" href="/guides/phone-and-transport-in-germany-for-newcomers">phone &amp; transport</Link> and <Link className="text-brand underline" href="/guides/housing-in-germany-for-students-and-ausbildung">housing</Link>.</Item>
+          </ul>
+        </section>
       </div>
 
       <div className="mt-10 rounded-2xl border border-brand/15 bg-emerald-50/40 p-6">

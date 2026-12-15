@@ -22,6 +22,12 @@ const tools = [
     tag: "Calculator",
   },
   {
+    href: "/tools/document-checklist",
+    title: "Document checklist generator",
+    desc: "Build a route- and country-specific document checklist, then verify it against official mission sources.",
+    tag: "Generator",
+  },
+  {
     href: "/checklist",
     title: "Move to Germany checklist",
     desc: "A printable step-by-step checklist from route choice to arrival registration.",

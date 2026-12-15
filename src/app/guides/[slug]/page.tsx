@@ -178,6 +178,17 @@ export default async function GuidePage({ params }: Props) {
               </div>
             </div>
             <div className="rounded-2xl border border-border bg-white p-5">
+              <h2 className="text-base font-semibold text-foreground">After you arrive</h2>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/first-30-days-in-germany-checklist">First 30 days checklist</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/anmeldung-germany-step-by-step">Anmeldung (address registration)</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/german-bank-account-for-newcomers">German bank account</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/switching-health-insurance-after-arrival">Switching health insurance</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/phone-and-transport-in-germany-for-newcomers">Phone &amp; transport</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/housing-in-germany-for-students-and-ausbildung">Housing guide</Link></li>
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-border bg-white p-5">
               <h2 className="text-base font-semibold text-foreground">Related routes</h2>
               <ul className="mt-3 space-y-2 text-sm">
                 {ROUTES.map((r) => (

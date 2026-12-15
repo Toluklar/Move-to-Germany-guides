@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 
 function eur(n: number) {
@@ -10,7 +11,7 @@ export function CostCalculator() {
   const [route, setRoute] = useState("ausbildung");
   const [city, setCity] = useState("mid");
   const [flight, setFlight] = useState(700);
-  const [visaFee, setVisaFee] = useState(75);
+  const [visaFee, setVisaFee] = useState(0);
   const [insurance, setInsurance] = useState(100);
   const [docs, setDocs] = useState(150);
   const [rent, setRent] = useState(500);
@@ -57,7 +58,7 @@ export function CostCalculator() {
           </label>
           {[
             ["Flight (one-way)", flight, setFlight],
-            ["Visa fee (confirm locally)", visaFee, setVisaFee],
+            ["Visa fee (enter your confirmed amount)", visaFee, setVisaFee],
             ["Entry insurance / initial insurance", insurance, setInsurance],
             ["Translations/documents", docs, setDocs],
             ["Monthly rent (shared)", rent, setRent],
@@ -72,7 +73,21 @@ export function CostCalculator() {
             </label>
           ))}
         </div>
-        <p className="mt-4 text-xs text-muted">Tip: For Ausbildung, blocked account may be 0 if your salary is accepted as proof. For students/language courses it’s often required — confirm the current amount with your mission/provider.</p>
+        <p className="mt-4 text-xs text-muted">Tip: For Ausbildung, a blocked account may be 0 if your salary is accepted as proof. For students/language courses it is often required — confirm the current amount with your mission/provider.</p>
+        <div className="mt-4 rounded-xl border border-border bg-gray-50 p-4 text-sm text-muted">
+          <p className="font-medium text-foreground">Route-specific planning notes</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            {route === "ausbildung" && <li>You may receive a training salary. Compare it against local rent instead of assuming a fixed budget.</li>}
+            {route === "studies" && <li>Confirm tuition, semester fees, and proof-of-funds rules for your university and mission.</li>}
+            {route === "language-course" && <li>Course fees plus living costs are usually the biggest upfront items. Confirm what the provider includes.</li>}
+            {route === "au-pair" && <li>Room and board may be provided; check pocket money, insurance, and travel costs separately.</li>}
+            <li>
+              <Link className="text-brand underline" href="/guides/blocked-account-amount-germany-2026">Blocked-amount guide</Link>
+              {" · "}
+              <Link className="text-brand underline" href="/guides/how-much-does-it-cost-to-move-to-germany">Cost-of-moving guide</Link>
+            </li>
+          </ul>
+        </div>
       </div>
 
       <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-6">

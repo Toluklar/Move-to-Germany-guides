@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { COUNTRY_OPTIONS, COUNTRY_SOURCES, type ChecklistCountry } from "@/data/checklistSources";
 
 type RouteKey = "studies" | "ausbildung" | "au-pair" | "language-course";
 
@@ -76,6 +77,7 @@ const questions: Q[] = [
 
 export function RouteQuiz() {
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [country, setCountry] = useState<ChecklistCountry>("india");
   const [show, setShow] = useState(false);
 
   const score = useMemo(() => {
@@ -95,6 +97,19 @@ export function RouteQuiz() {
 
   return (
     <div className="space-y-6">
+      <div className="rounded-2xl border border-border bg-white p-5">
+        <label htmlFor="quiz-country" className="text-sm font-medium text-foreground">Where will you apply from?</label>
+        <select
+          id="quiz-country"
+          value={country}
+          onChange={(e) => setCountry(e.target.value as ChecklistCountry)}
+          className="mt-2 w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+        >
+          {COUNTRY_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+        </select>
+        <p className="mt-2 text-xs text-muted">Used to show the right official mission link in your result. Eligibility still depends on official rules.</p>
+      </div>
+
       {questions.map((q, qi) => (
         <fieldset key={q.id} className="rounded-2xl border border-border bg-white p-5">
           <legend className="px-1 text-sm font-semibold text-foreground">{qi + 1}. {q.text}</legend>
@@ -123,7 +138,13 @@ export function RouteQuiz() {
             {routes[top].next.map((n) => (
               <Link key={n.href} href={n.href} className="rounded-lg border border-border bg-white px-4 py-2 text-sm font-medium text-foreground hover:bg-gray-50">{n.label}</Link>
             ))}
+            <Link href="/tools/document-checklist" className="rounded-lg border border-border bg-white px-4 py-2 text-sm font-medium text-foreground hover:bg-gray-50">Build my document checklist</Link>
           </div>
+          <p className="mt-4 text-sm">
+            <a className="text-brand underline" href={COUNTRY_SOURCES[country].mission.href} target="_blank" rel="noopener noreferrer">
+              Official mission / checklist source for {COUNTRY_OPTIONS.find((o) => o.value === country)?.label}
+            </a>
+          </p>
           <div className="mt-5 border-t border-emerald-200 pt-4 text-xs text-muted">
             <p><strong>Also consider:</strong> {ranked.slice(1).map((k) => routes[k].title).join(" · ")}</p>
             <p className="mt-2">This is a general guide, not legal advice. Verify eligibility with the official German mission.</p>

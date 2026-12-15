@@ -108,6 +108,17 @@ export default async function RoutePage({ params }: Props) {
                 ))}
               </ul>
             </div>
+            <div className="rounded-2xl border border-border bg-white p-5">
+              <h2 className="text-base font-semibold text-foreground">After you arrive</h2>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/first-30-days-in-germany-checklist">First 30 days checklist</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/anmeldung-germany-step-by-step">Anmeldung</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/german-bank-account-for-newcomers">Bank account</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/switching-health-insurance-after-arrival">Health insurance switch</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/phone-and-transport-in-germany-for-newcomers">Phone &amp; transport</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/housing-in-germany-for-students-and-ausbildung">Housing</Link></li>
+              </ul>
+            </div>
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
               <h2 className="text-base font-semibold text-foreground">Free move-to-Germany checklist</h2>
               <p className="mt-2 text-sm text-muted">Get the document checklist and our best guides by email.</p>

@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools",
     "/tools/route-quiz",
     "/tools/cost-calculator",
+    "/tools/document-checklist",
     "/checklist",
     "/resources",
     "/about",
