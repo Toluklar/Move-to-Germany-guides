@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/route-quiz",
     "/tools/cost-calculator",
     "/tools/document-checklist",
+    "/tools/blocked-account-checker",
     "/tools/timeline-estimator",
     "/checklist",
     "/resources",

@@ -148,6 +148,11 @@ export default async function RoutePage({ params }: Props) {
                   </Link>
                 </li>
                 <li>
+                  <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/tools/blocked-account-checker">
+                    Blocked account checker
+                  </Link>
+                </li>
+                <li>
                   <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/tools/cost-calculator">
                     Cost of living calculator
                   </Link>

@@ -38,6 +38,7 @@ export function Footer() {
               <li><Link href="/guides" className="text-muted hover:text-foreground">All guides</Link></li>
               <li><Link href="/tools/route-quiz" className="text-muted hover:text-foreground">Route quiz</Link></li>
               <li><Link href="/tools/cost-calculator" className="text-muted hover:text-foreground">Cost calculator</Link></li>
+              <li><Link href="/tools/blocked-account-checker" className="text-muted hover:text-foreground">Blocked account checker</Link></li>
               <li><Link href="/tools/timeline-estimator" className="text-muted hover:text-foreground">Timeline estimator</Link></li>
               <li><Link href="/checklist" className="text-muted hover:text-foreground">Free checklist</Link></li>
               <li><Link href="/resources" className="text-muted hover:text-foreground">Official resources</Link></li>

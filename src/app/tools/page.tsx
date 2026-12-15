@@ -28,6 +28,12 @@ const tools = [
     tag: "Generator",
   },
   {
+    href: "/tools/blocked-account-checker",
+    title: "Blocked account checker",
+    desc: "Check what to verify for a blocked account or other proof of funds. No guessed amounts — official sources only.",
+    tag: "Checker",
+  },
+  {
     href: "/tools/timeline-estimator",
     title: "Move-to-Germany timeline estimator",
     desc: "Get a practical planning sequence for your route, from research and documents to arrival and next steps.",
