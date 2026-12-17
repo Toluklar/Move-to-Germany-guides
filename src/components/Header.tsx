@@ -9,6 +9,7 @@ const nav = [
   { href: "/routes/language-course", label: "Language Course" },
   { href: "/guides", label: "Guides" },
   { href: "/tools", label: "Tools" },
+  { href: "/glossary", label: "Glossary" },
   { href: "/about", label: "About" },
 ];
 

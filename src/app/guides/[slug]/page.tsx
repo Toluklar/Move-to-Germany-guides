@@ -63,6 +63,13 @@ const livingCostGuides = [
   { slug: "cost-of-living-in-frankfurt-for-students-and-ausbildung", label: "Frankfurt" },
   { slug: "cost-of-living-in-leipzig-for-students-and-ausbildung", label: "Leipzig" },
   { slug: "cost-of-living-in-dresden-for-students-and-ausbildung", label: "Dresden" },
+  { slug: "cost-of-living-in-stuttgart-for-students-and-ausbildung", label: "Stuttgart" },
+  { slug: "cost-of-living-in-dusseldorf-for-students-and-ausbildung", label: "Düsseldorf" },
+  { slug: "cost-of-living-in-nuremberg-for-students-and-ausbildung", label: "Nuremberg" },
+  { slug: "cost-of-living-in-dortmund-for-students-and-ausbildung", label: "Dortmund" },
+  { slug: "cost-of-living-in-hannover-for-students-and-ausbildung", label: "Hannover" },
+  { slug: "cost-of-living-in-bremen-for-students-and-ausbildung", label: "Bremen" },
+  { slug: "cost-of-living-in-essen-for-students-and-ausbildung", label: "Essen" },
 ];
 
 const fundingGuides = [
@@ -82,6 +89,13 @@ const professionGuides = [
   { slug: "ausbildung-in-mechatronics-germany", label: "Mechatronics" },
   { slug: "ausbildung-in-electrical-germany", label: "Electrical" },
   { slug: "ausbildung-in-culinary-germany", label: "Culinary" },
+  { slug: "ausbildung-in-automotive-mechatronics-germany", label: "Automotive mechatronics" },
+  { slug: "ausbildung-in-retail-sales-germany", label: "Retail sales" },
+  { slug: "ausbildung-in-warehouse-specialist-germany", label: "Warehouse specialist" },
+  { slug: "ausbildung-in-dental-medical-assistant-germany", label: "Dental/medical assistant" },
+  { slug: "ausbildung-in-hotel-specialist-germany", label: "Hotel specialist" },
+  { slug: "ausbildung-in-baker-germany", label: "Baker" },
+  { slug: "ausbildung-in-construction-germany", label: "Construction" },
 ];
 
 const decisionGuides = [
@@ -90,6 +104,15 @@ const decisionGuides = [
   { slug: "student-dorm-vs-wg-vs-private-flat-germany", label: "Dorm vs WG vs private flat" },
   { slug: "ausbildung-vs-university-in-germany", label: "Ausbildung vs university" },
   { slug: "ausbildung-vs-student-visa-vs-au-pair", label: "Ausbildung vs student vs au pair" },
+  { slug: "blocked-account-vs-other-proof-of-funds-options-by-route", label: "Proof of funds by route" },
+  { slug: "uni-assist-vs-direct-application-germany", label: "uni-assist vs direct application" },
+  { slug: "aps-certificate-germany-who-needs-it-and-how-to-verify", label: "APS certificate basics" },
+  { slug: "winter-vs-summer-intake-germany-university-planning", label: "Winter vs summer intake" },
+  { slug: "warm-miete-vs-kaltmiete-germany-rent-deposit-contract-basics", label: "Warmmiete vs Kaltmiete" },
+  { slug: "schufa-german-bank-account-sim-basics-for-newcomers", label: "SCHUFA, bank & SIM basics" },
+  { slug: "how-to-verify-a-german-employer-or-admission-and-avoid-scams", label: "Verify employers & admission" },
+  { slug: "german-embassy-appointment-and-document-checklist-mistakes", label: "Embassy appointment mistakes" },
+  { slug: "family-reunification-basics-for-german-citizens-and-residents", label: "Family reunification basics" },
 ];
 
 export default async function GuidePage({ params }: Props) {
@@ -273,6 +296,17 @@ export default async function GuidePage({ params }: Props) {
                       </Link>
                     </li>
                   ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-border bg-white p-5">
+              <h2 className="text-base font-semibold text-foreground">Trust &amp; newcomer setup</h2>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/how-to-verify-a-german-employer-or-admission-and-avoid-scams">Verify employers &amp; admission</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/german-embassy-appointment-and-document-checklist-mistakes">Embassy appointment mistakes</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/family-reunification-basics-for-german-citizens-and-residents">Family reunification basics</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/warm-miete-vs-kaltmiete-germany-rent-deposit-contract-basics">Warmmiete vs Kaltmiete</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/schufa-german-bank-account-sim-basics-for-newcomers">SCHUFA, bank &amp; SIM</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/glossary">Visa glossary</Link></li>
               </ul>
             </div>
             <div className="rounded-2xl border border-border bg-white p-5">

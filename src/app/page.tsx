@@ -140,7 +140,7 @@ export default function Home() {
               Not sure where to begin? Use a quick tool, then follow the guides for your route.
             </p>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 step: "1",
@@ -162,6 +162,13 @@ export default function Home() {
                 text: "Plan your monthly budget and common setup costs before you apply or book travel.",
                 href: "/tools/cost-calculator",
                 cta: "Estimate costs",
+              },
+              {
+                step: "4",
+                title: "Verify before you pay",
+                text: "Check employers, admission letters, agents, and housing offers using official channels and scam red flags.",
+                href: "/guides/how-to-verify-a-german-employer-or-admission-and-avoid-scams",
+                cta: "Read the verification guide",
               },
             ].map((s) => (
               <div key={s.step} className="flex flex-col rounded-2xl border border-border bg-white p-6">

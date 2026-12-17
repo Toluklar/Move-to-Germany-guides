@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy-policy",
     "/imprint",
     "/editorial-policy",
+    "/glossary",
   ].map((p) => ({
     url: `${SITE_URL}${p}`,
     lastModified: new Date(),

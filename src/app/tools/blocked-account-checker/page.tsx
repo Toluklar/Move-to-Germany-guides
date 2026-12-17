@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ToolTrustNote } from "@/components/ToolTrustNote";
+import { ToolRelatedGuides } from "@/components/ToolRelatedGuides";
 import { BlockedAccountChecker } from "@/components/BlockedAccountChecker";
 
 export const metadata: Metadata = {
@@ -22,9 +24,11 @@ export default function BlockedAccountCheckerPage() {
       <p className="mt-3 text-muted">
         Use this tool to confirm what to check before you open a blocked account or submit another proof of funds. It does not guess the current required amount. Your local German mission&apos;s checklist is the source of truth.
       </p>
+      <ToolTrustNote />
       <div className="mt-8">
         <BlockedAccountChecker />
       </div>
+      <ToolRelatedGuides slugs={["blocked-account-vs-other-proof-of-funds-options-by-route","proof-of-financial-resources-germany-visa","blocked-account-vs-sponsorship-germany","blocked-account-germany"]} title="Proof-of-funds guides" />
       <div className="mt-8 rounded-2xl border border-border bg-gray-50 p-5 text-sm text-muted">
         <p className="font-medium text-foreground">Important disclaimer</p>
         <p className="mt-2">

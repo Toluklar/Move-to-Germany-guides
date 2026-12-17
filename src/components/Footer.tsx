@@ -42,6 +42,7 @@ export function Footer() {
               <li><Link href="/tools/timeline-estimator" className="text-muted hover:text-foreground">Timeline estimator</Link></li>
               <li><Link href="/checklist" className="text-muted hover:text-foreground">Free checklist</Link></li>
               <li><Link href="/resources" className="text-muted hover:text-foreground">Official resources</Link></li>
+              <li><Link href="/glossary" className="text-muted hover:text-foreground">Visa glossary</Link></li>
               <li><Link href="/about" className="text-muted hover:text-foreground">About us</Link></li>
             </ul>
           </div>

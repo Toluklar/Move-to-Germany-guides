@@ -38,6 +38,13 @@ const PROFESSION_GUIDES = [
   { slug: "ausbildung-in-mechatronics-germany", label: "Mechatronics" },
   { slug: "ausbildung-in-electrical-germany", label: "Electrical" },
   { slug: "ausbildung-in-culinary-germany", label: "Culinary" },
+  { slug: "ausbildung-in-automotive-mechatronics-germany", label: "Automotive mechatronics" },
+  { slug: "ausbildung-in-retail-sales-germany", label: "Retail sales" },
+  { slug: "ausbildung-in-warehouse-specialist-germany", label: "Warehouse specialist" },
+  { slug: "ausbildung-in-dental-medical-assistant-germany", label: "Dental/medical assistant" },
+  { slug: "ausbildung-in-hotel-specialist-germany", label: "Hotel specialist" },
+  { slug: "ausbildung-in-baker-germany", label: "Baker" },
+  { slug: "ausbildung-in-construction-germany", label: "Construction" },
 ];
 
 const FUNDING_GUIDES = [
@@ -47,6 +54,7 @@ const FUNDING_GUIDES = [
   { slug: "scholarships-and-grants-for-international-students-in-germany", label: "Scholarships & grants" },
   { slug: "funding-options-for-ausbildung-in-germany", label: "Funding an Ausbildung" },
   { slug: "can-students-work-to-fund-living-costs-in-germany", label: "Working while studying" },
+  { slug: "blocked-account-vs-other-proof-of-funds-options-by-route", label: "Proof of funds by route" },
 ];
 
 export function generateStaticParams() {
@@ -83,6 +91,15 @@ export default async function RoutePage({ params }: Props) {
               {route.title}
             </h1>
             <p className="mt-4 text-lg leading-8 text-muted">{route.description}</p>
+
+            <div className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
+              <h2 className="text-lg font-semibold text-foreground">Start here for this route</h2>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-muted">
+                <li>Confirm eligibility and the exact visa category on the official mission checklist.</li>
+                <li>Use the <Link className="text-brand underline underline-offset-2" href="/tools/document-checklist">document checklist</Link> and <Link className="text-brand underline underline-offset-2" href="/tools/timeline-estimator">timeline estimator</Link> to plan your steps.</li>
+                <li>Read the route guides below, then verify every requirement before paying fees or signing contracts.</li>
+              </ol>
+            </div>
 
             <div className="mt-8 rounded-2xl border border-border bg-white p-6">
               <h2 className="text-lg font-semibold text-foreground">Is this route right for you?</h2>

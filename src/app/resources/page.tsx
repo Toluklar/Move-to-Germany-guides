@@ -43,6 +43,25 @@ const groups = [
     ],
   },
   {
+    title: "Decision guides & newcomer setup",
+    items: [
+      { name: "Proof of funds by route", href: "/guides/blocked-account-vs-other-proof-of-funds-options-by-route", note: "Compare blocked account, sponsorship, and other proof-of-funds options by route." },
+      { name: "uni-assist vs direct application", href: "/guides/uni-assist-vs-direct-application-germany", note: "Check whether a university uses an application service or direct applications." },
+      { name: "APS certificate basics", href: "/guides/aps-certificate-germany-who-needs-it-and-how-to-verify", note: "Who may need APS and how to verify with official sources." },
+      { name: "Warmmiete vs Kaltmiete", href: "/guides/warm-miete-vs-kaltmiete-germany-rent-deposit-contract-basics", note: "Rent, deposit, and contract basics for newcomers." },
+      { name: "SCHUFA, bank & SIM basics", href: "/guides/schufa-german-bank-account-sim-basics-for-newcomers", note: "Set up after arrival without guessing what providers require." },
+      { name: "Visa glossary", href: "/glossary", note: "Plain-English definitions of common German moving terms." },
+    ],
+  },
+  {
+    title: "Trust & verification",
+    items: [
+      { name: "Verify employers & admission", href: "/guides/how-to-verify-a-german-employer-or-admission-and-avoid-scams", note: "Scam red flags and safe verification steps." },
+      { name: "Embassy appointment mistakes", href: "/guides/german-embassy-appointment-and-document-checklist-mistakes", note: "Common document and appointment problems to avoid." },
+      { name: "Family reunification basics", href: "/guides/family-reunification-basics-for-german-citizens-and-residents", note: "Careful overview of spouse/children vs parent rules; verify locally." },
+    ],
+  },
+  {
     title: "Practical planning (compare before using)",
     items: [
       { name: "Blocked account providers (compare)", href: "/guides/best-blocked-account-for-german-visa", note: "Our comparison guide (Expatrio/Fintiba/Coracle)." },

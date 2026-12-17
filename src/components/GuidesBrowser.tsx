@@ -32,25 +32,25 @@ const TOPIC_RULES: { topic: Exclude<TopicFilter, "all">; keywords: string[] }[] 
   { topic: "visas", keywords: ["visa", "job-seeker", "residence-permit"] },
   {
     topic: "money",
-    keywords: ["cost", "blocked-account", "bank-account", "salary", "funding", "scholarship", "sponsorship", "proof-of-financial", "proof-of-funds", "finanz", "stipend", "grant", "work-to-fund"],
+    keywords: ["cost", "blocked-account", "bank-account", "salary", "funding", "scholarship", "sponsorship", "proof-of-financial", "proof-of-funds", "finanz", "stipend", "grant", "work-to-fund", "schufa", "bank-account"],
   },
-  { topic: "housing", keywords: ["housing", "accommodation", "rent", "wg", "dorm", "flat", "studentenwohnheim"] },
+  { topic: "housing", keywords: ["housing", "accommodation", "rent", "wg", "dorm", "flat", "studentenwohnheim", "warm-miete", "kaltmiete"] },
   {
     topic: "documents",
-    keywords: ["document", "checklist", "blocked-account", "health-insurance", "insurance", "recognition", "anmeldung", "ielts", "qualifications", "proof-of-financial", "sponsorship", "scholarship"],
+    keywords: ["document", "checklist", "blocked-account", "health-insurance", "insurance", "recognition", "anmeldung", "ielts", "qualifications", "proof-of-financial", "sponsorship", "scholarship", "aps-certificate", "embassy", "verify", "scams"],
   },
   { topic: "language", keywords: ["language", "german-course", "learn-german", "ielts"] },
   {
     topic: "arrival",
-    keywords: ["first-30-days", "anmeldung", "arrival", "bank-account", "phone-and-transport", "switching-health-insurance", "settle"],
+    keywords: ["first-30-days", "anmeldung", "arrival", "bank-account", "phone-and-transport", "switching-health-insurance", "settle", "schufa", "sim-basics"],
   },
   {
     topic: "next steps",
-    keywords: ["after-", "transition", "next-step", "job-seeker", "skilled-worker", "to-ausbildung", "to-skilled-worker", "to-job-seeker"],
+    keywords: ["after-", "transition", "next-step", "job-seeker", "skilled-worker", "to-ausbildung", "to-skilled-worker", "to-job-seeker", "winter-vs-summer", "intake"],
   },
   {
     topic: "professions",
-    keywords: ["ausbildung-in-nursing", "ausbildung-in-it", "ausbildung-in-hospitality", "ausbildung-in-logistics", "ausbildung-in-mechatronics", "ausbildung-in-electrical", "ausbildung-in-culinary"],
+    keywords: ["ausbildung-in-nursing", "ausbildung-in-it", "ausbildung-in-hospitality", "ausbildung-in-logistics", "ausbildung-in-mechatronics", "ausbildung-in-electrical", "ausbildung-in-culinary", "ausbildung-in-automotive", "ausbildung-in-retail", "ausbildung-in-warehouse", "ausbildung-in-dental", "ausbildung-in-hotel-specialist", "ausbildung-in-baker", "ausbildung-in-construction"],
   },
 ];
 
