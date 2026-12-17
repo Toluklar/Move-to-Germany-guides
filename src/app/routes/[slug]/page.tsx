@@ -30,6 +30,23 @@ const TRANSITION_GUIDE: Record<string, { href: string; label: string; note: stri
   },
 };
 
+const PROFESSION_GUIDES = [
+  { slug: "ausbildung-in-nursing-germany", label: "Nursing" },
+  { slug: "ausbildung-in-it-germany", label: "IT" },
+  { slug: "ausbildung-in-hospitality-germany", label: "Hospitality" },
+  { slug: "ausbildung-in-logistics-germany", label: "Logistics" },
+  { slug: "ausbildung-in-mechatronics-germany", label: "Mechatronics" },
+];
+
+const FUNDING_GUIDES = [
+  { slug: "proof-of-financial-resources-germany-visa", label: "Proof of financial resources" },
+  { slug: "blocked-account-vs-sponsorship-germany", label: "Blocked account vs. sponsorship" },
+  { slug: "daad-scholarships-for-international-students", label: "DAAD scholarships" },
+  { slug: "scholarships-and-grants-for-international-students-in-germany", label: "Scholarships & grants" },
+  { slug: "funding-options-for-ausbildung-in-germany", label: "Funding an Ausbildung" },
+  { slug: "can-students-work-to-fund-living-costs-in-germany", label: "Working while studying" },
+];
+
 export function generateStaticParams() {
   return ROUTES.map((r) => ({ slug: r.slug }));
 }
@@ -163,6 +180,11 @@ export default async function RoutePage({ params }: Props) {
                   </Link>
                 </li>
                 <li>
+                  <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/proof-of-financial-resources-germany-visa">
+                    Proof of financial resources
+                  </Link>
+                </li>
+                <li>
                   <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/cost-of-living-in-germany-for-students-and-ausbildung">
                     Cost of living guide
                   </Link>
@@ -180,6 +202,36 @@ export default async function RoutePage({ params }: Props) {
                     <p className="mt-0.5 text-xs text-muted">{transition.note}</p>
                   </li>
                 )}
+              </ul>
+            </div>
+
+            {route.slug === "ausbildung" && (
+              <div className="rounded-2xl border border-border bg-white p-5">
+                <h2 className="text-base font-semibold text-foreground">Ausbildung by profession</h2>
+                <p className="mt-2 text-sm text-muted">Practical guides for common training fields.</p>
+                <ul className="mt-3 space-y-2 text-sm">
+                  {PROFESSION_GUIDES.map((g) => (
+                    <li key={g.slug}>
+                      <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href={`/guides/${g.slug}`}>
+                        {g.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="rounded-2xl border border-border bg-white p-5">
+              <h2 className="text-base font-semibold text-foreground">Funding &amp; proof of funds</h2>
+              <p className="mt-2 text-sm text-muted">Verify amounts and options with official sources.</p>
+              <ul className="mt-3 space-y-2 text-sm">
+                {FUNDING_GUIDES.map((g) => (
+                  <li key={g.slug}>
+                    <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href={`/guides/${g.slug}`}>
+                      {g.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 

@@ -195,7 +195,7 @@ export default function Home() {
               <p className="text-sm font-semibold uppercase tracking-wide text-brand">Latest guides</p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground">Practical, no-fluff answers</h2>
             </div>
-            <Link href="/guides" className="text-sm font-semibold text-brand hover:text-brand-dark">View all guides →</Link>
+            <Link href="/guides" className="text-sm font-semibold text-brand hover:text-brand-dark">View all guides <span aria-hidden="true">&rarr;</span></Link>
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {latest.map((g) => (

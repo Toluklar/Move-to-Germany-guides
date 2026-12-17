@@ -34,11 +34,22 @@ const groups = [
     ],
   },
   {
+    title: "Money, funding & proof of funds",
+    items: [
+      { name: "DAAD ? Scholarships & funding", href: "https://www.daad.de/en/studying-in-germany/scholarships/", note: "Official scholarship and funding database for study in Germany." },
+      { name: "DAAD ? Costs of education and living", href: "https://www.daad.de/en/studying-in-germany/living-in-germany/finances/", note: "Official overview of typical student costs." },
+      { name: "Proof of financial resources (guide)", href: "/guides/proof-of-financial-resources-germany-visa", note: "Compare blocked account, sponsorship, scholarship, and contract options." },
+      { name: "Blocked account checker", href: "/tools/blocked-account-checker", note: "Verify what to check before opening a blocked account (no guessed amounts)." },
+    ],
+  },
+  {
     title: "Practical planning (compare before using)",
     items: [
       { name: "Blocked account providers (compare)", href: "/guides/best-blocked-account-for-german-visa", note: "Our comparison guide (Expatrio/Fintiba/Coracle)." },
       { name: "Health insurance for visa (guide)", href: "/guides/health-insurance-for-german-visa", note: "What kind of insurance you need and when." },
       { name: "German courses (compare)", href: "/guides/best-german-language-courses-online", note: "Lingoda/Preply and how to choose." },
+      { name: "Route quiz", href: "/tools/route-quiz", note: "Find which Germany route fits your situation." },
+      { name: "Timeline estimator", href: "/tools/timeline-estimator", note: "Plan your move sequence without guessed processing times." },
     ],
   },
 ];

@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import type { GuideFrontmatter } from "@/lib/guides";
 
 type RouteFilter = "all" | "studies" | "ausbildung" | "au-pair" | "language-course" | "general";
-type TopicFilter = "all" | "visas" | "money" | "housing" | "documents" | "language" | "arrival" | "next steps";
+type TopicFilter = "all" | "visas" | "money" | "housing" | "documents" | "language" | "arrival" | "next steps" | "professions";
 
 const ROUTE_OPTIONS: { value: RouteFilter; label: string }[] = [
   { value: "all", label: "All routes" },
@@ -19,22 +19,39 @@ const ROUTE_OPTIONS: { value: RouteFilter; label: string }[] = [
 const TOPIC_OPTIONS: { value: TopicFilter; label: string }[] = [
   { value: "all", label: "All topics" },
   { value: "visas", label: "Visas" },
-  { value: "money", label: "Money" },
+  { value: "money", label: "Money & funding" },
   { value: "housing", label: "Housing" },
   { value: "documents", label: "Documents" },
   { value: "language", label: "Language" },
   { value: "arrival", label: "Arrival" },
   { value: "next steps", label: "Next steps" },
+  { value: "professions", label: "Professions" },
 ];
 
 const TOPIC_RULES: { topic: Exclude<TopicFilter, "all">; keywords: string[] }[] = [
   { topic: "visas", keywords: ["visa", "job-seeker", "residence-permit"] },
-  { topic: "money", keywords: ["cost", "blocked-account", "bank-account", "salary", "funding"] },
+  {
+    topic: "money",
+    keywords: ["cost", "blocked-account", "bank-account", "salary", "funding", "scholarship", "sponsorship", "proof-of-financial", "proof-of-funds", "finanz", "stipend", "grant", "work-to-fund"],
+  },
   { topic: "housing", keywords: ["housing", "accommodation", "rent"] },
-  { topic: "documents", keywords: ["document", "checklist", "blocked-account", "health-insurance", "insurance", "recognition", "anmeldung", "ielts", "qualifications"] },
+  {
+    topic: "documents",
+    keywords: ["document", "checklist", "blocked-account", "health-insurance", "insurance", "recognition", "anmeldung", "ielts", "qualifications", "proof-of-financial", "sponsorship", "scholarship"],
+  },
   { topic: "language", keywords: ["language", "german-course", "learn-german", "ielts"] },
-  { topic: "arrival", keywords: ["first-30-days", "anmeldung", "arrival", "bank-account", "phone-and-transport", "switching-health-insurance", "settle"] },
-  { topic: "next steps", keywords: ["after-", "transition", "next-step", "job-seeker", "skilled-worker", "to-ausbildung", "to-skilled-worker", "to-job-seeker"] },
+  {
+    topic: "arrival",
+    keywords: ["first-30-days", "anmeldung", "arrival", "bank-account", "phone-and-transport", "switching-health-insurance", "settle"],
+  },
+  {
+    topic: "next steps",
+    keywords: ["after-", "transition", "next-step", "job-seeker", "skilled-worker", "to-ausbildung", "to-skilled-worker", "to-job-seeker"],
+  },
+  {
+    topic: "professions",
+    keywords: ["ausbildung-in-nursing", "ausbildung-in-it", "ausbildung-in-hospitality", "ausbildung-in-logistics", "ausbildung-in-mechatronics"],
+  },
 ];
 
 function topicsForGuide(guide: GuideFrontmatter): Exclude<TopicFilter, "all">[] {

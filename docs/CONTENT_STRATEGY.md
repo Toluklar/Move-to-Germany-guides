@@ -152,6 +152,7 @@ Each pillar should: explain who it’s for, requirements overview, costs, timeli
 41. **Funding Options for Ausbildung in Germany** (DONE)
 42. **Can Students Work to Fund Living Costs in Germany?** (DONE)
 43. **Blocked Account vs. Sponsorship for a German Visa** (DONE)
+49. **Proof of Financial Resources for a German Visa** (DONE)
 44. **Ausbildung in Nursing in Germany** (DONE)
 45. **Ausbildung in IT in Germany** (DONE)
 46. **Ausbildung in Hospitality in Germany** (DONE)
