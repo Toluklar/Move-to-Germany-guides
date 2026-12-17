@@ -16,6 +16,11 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="hero-surface relative overflow-hidden text-white">
+        <div className="absolute inset-x-0 top-0 z-10 flex h-1" aria-hidden="true">
+          <span className="flex-1 bg-[#111827]" />
+          <span className="flex-1 bg-[#dc2626]" />
+          <span className="flex-1 bg-[#f59e0b]" />
+        </div>
         <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="pointer-events-none absolute -top-24 right-[-6rem] h-80 w-80 rounded-full bg-emerald-400/20 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute bottom-0 left-[-4rem] h-72 w-72 rounded-full bg-amber-300/10 blur-3xl" aria-hidden="true" />
