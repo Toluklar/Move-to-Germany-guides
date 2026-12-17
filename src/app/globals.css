@@ -33,3 +33,28 @@ a { color: inherit; }
 
 .prose a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
 .prose a:hover { color: var(--brand-dark); }
+
+
+/* Premium hero */
+.hero-surface {
+  background:
+    radial-gradient(ellipse 80% 60% at 70% -10%, rgba(16, 185, 129, 0.35), transparent 60%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(245, 158, 11, 0.18), transparent 60%),
+    linear-gradient(180deg, #0b1a14 0%, #10261d 45%, #0f1f19 100%);
+}
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.glow-line {
+  background: linear-gradient(90deg, transparent, rgba(52,211,153,0.7), rgba(251,191,36,0.5), transparent);
+}
+.card-lift {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.18);
+}

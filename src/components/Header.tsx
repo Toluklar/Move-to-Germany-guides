@@ -15,10 +15,10 @@ const nav = [
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/75">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight text-foreground">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-white text-sm font-bold" aria-hidden="true">
+        <Link href="/" className="group flex items-center gap-2.5 font-semibold tracking-tight text-foreground">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0f2a22] text-white text-sm font-bold shadow-sm ring-1 ring-emerald-900/10 transition group-hover:bg-brand" aria-hidden="true">
             DE
           </span>
           <span className="text-base sm:text-lg">{SITE_NAME}</span>
@@ -37,7 +37,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/#routes"
-            className="hidden sm:inline-flex items-center rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark transition-colors"
+            className="hidden sm:inline-flex items-center rounded-xl bg-[#0f2a22] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand"
           >
             Find your route
           </Link>
