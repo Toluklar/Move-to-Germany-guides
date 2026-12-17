@@ -153,6 +153,20 @@ Each pillar should: explain who it’s for, requirements overview, costs, timeli
 42. **Can Students Work to Fund Living Costs in Germany?** (DONE)
 43. **Blocked Account vs. Sponsorship for a German Visa** (DONE)
 49. **Proof of Financial Resources for a German Visa** (DONE)
+50. **Studienkolleg vs Direct Entry in Germany** (DONE)
+51. **Public vs Private Health Insurance in Germany After Arrival** (DONE)
+52. **Student Dorm vs WG vs Private Flat in Germany** (DONE)
+53. **Ausbildung in Electrical Trades in Germany** (DONE)
+54. **Ausbildung in Culinary/Cooking in Germany** (DONE)
+55. **Cost of Living in Leipzig for Students and Ausbildung Participants** (DONE)
+56. **Cost of Living in Dresden for Students and Ausbildung Participants** (DONE)
+
+## Quality/SEO ops (current)
+
+- Internal-link checks, frontmatter checks, and volatile-number/claim spot checks before publishing.
+- Guide discovery wired for funding/proof-of-funds/professions/city topics.
+- Canonicals, sitemap, robots, metadata, and JSON-LD handled in app routes.
+- Remaining ops: Search Console submission, analytics after privacy decision, automated CI checks.
 44. **Ausbildung in Nursing in Germany** (DONE)
 45. **Ausbildung in IT in Germany** (DONE)
 46. **Ausbildung in Hospitality in Germany** (DONE)

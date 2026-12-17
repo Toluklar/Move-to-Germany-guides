@@ -36,6 +36,8 @@ const PROFESSION_GUIDES = [
   { slug: "ausbildung-in-hospitality-germany", label: "Hospitality" },
   { slug: "ausbildung-in-logistics-germany", label: "Logistics" },
   { slug: "ausbildung-in-mechatronics-germany", label: "Mechatronics" },
+  { slug: "ausbildung-in-electrical-germany", label: "Electrical" },
+  { slug: "ausbildung-in-culinary-germany", label: "Culinary" },
 ];
 
 const FUNDING_GUIDES = [

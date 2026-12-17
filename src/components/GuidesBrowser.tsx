@@ -34,7 +34,7 @@ const TOPIC_RULES: { topic: Exclude<TopicFilter, "all">; keywords: string[] }[] 
     topic: "money",
     keywords: ["cost", "blocked-account", "bank-account", "salary", "funding", "scholarship", "sponsorship", "proof-of-financial", "proof-of-funds", "finanz", "stipend", "grant", "work-to-fund"],
   },
-  { topic: "housing", keywords: ["housing", "accommodation", "rent"] },
+  { topic: "housing", keywords: ["housing", "accommodation", "rent", "wg", "dorm", "flat", "studentenwohnheim"] },
   {
     topic: "documents",
     keywords: ["document", "checklist", "blocked-account", "health-insurance", "insurance", "recognition", "anmeldung", "ielts", "qualifications", "proof-of-financial", "sponsorship", "scholarship"],
@@ -50,7 +50,7 @@ const TOPIC_RULES: { topic: Exclude<TopicFilter, "all">; keywords: string[] }[] 
   },
   {
     topic: "professions",
-    keywords: ["ausbildung-in-nursing", "ausbildung-in-it", "ausbildung-in-hospitality", "ausbildung-in-logistics", "ausbildung-in-mechatronics"],
+    keywords: ["ausbildung-in-nursing", "ausbildung-in-it", "ausbildung-in-hospitality", "ausbildung-in-logistics", "ausbildung-in-mechatronics", "ausbildung-in-electrical", "ausbildung-in-culinary"],
   },
 ];
 

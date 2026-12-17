@@ -61,6 +61,8 @@ const livingCostGuides = [
   { slug: "cost-of-living-in-hamburg-for-students-and-ausbildung", label: "Hamburg" },
   { slug: "cost-of-living-in-cologne-for-students-and-ausbildung", label: "Cologne" },
   { slug: "cost-of-living-in-frankfurt-for-students-and-ausbildung", label: "Frankfurt" },
+  { slug: "cost-of-living-in-leipzig-for-students-and-ausbildung", label: "Leipzig" },
+  { slug: "cost-of-living-in-dresden-for-students-and-ausbildung", label: "Dresden" },
 ];
 
 const fundingGuides = [
@@ -78,6 +80,16 @@ const professionGuides = [
   { slug: "ausbildung-in-hospitality-germany", label: "Hospitality" },
   { slug: "ausbildung-in-logistics-germany", label: "Logistics" },
   { slug: "ausbildung-in-mechatronics-germany", label: "Mechatronics" },
+  { slug: "ausbildung-in-electrical-germany", label: "Electrical" },
+  { slug: "ausbildung-in-culinary-germany", label: "Culinary" },
+];
+
+const decisionGuides = [
+  { slug: "studienkolleg-vs-direct-entry-germany", label: "Studienkolleg vs direct entry" },
+  { slug: "public-vs-private-health-insurance-germany-after-arrival", label: "Public vs private insurance" },
+  { slug: "student-dorm-vs-wg-vs-private-flat-germany", label: "Dorm vs WG vs private flat" },
+  { slug: "ausbildung-vs-university-in-germany", label: "Ausbildung vs university" },
+  { slug: "ausbildung-vs-student-visa-vs-au-pair", label: "Ausbildung vs student vs au pair" },
 ];
 
 export default async function GuidePage({ params }: Props) {
@@ -239,6 +251,20 @@ export default async function GuidePage({ params }: Props) {
               <h2 className="text-base font-semibold text-foreground">Living costs by city</h2>
               <ul className="mt-3 space-y-2 text-sm">
                 {livingCostGuides
+                  .filter((g) => g.slug !== meta.slug)
+                  .map((g) => (
+                    <li key={g.slug}>
+                      <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href={`/guides/${g.slug}`}>
+                        {g.label}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-border bg-white p-5">
+              <h2 className="text-base font-semibold text-foreground">Decision guides</h2>
+              <ul className="mt-3 space-y-2 text-sm">
+                {decisionGuides
                   .filter((g) => g.slug !== meta.slug)
                   .map((g) => (
                     <li key={g.slug}>
