@@ -195,7 +195,7 @@ export default function Home() {
             {[
               { step: "01", title: "Take the route quiz", text: "See which Germany pathway fits your goal and starting point.", href: "/tools/route-quiz", cta: "Start the quiz" },
               { step: "02", title: "Build your checklist", text: "Get a route-based document plan you can verify with your mission.", href: "/tools/document-checklist", cta: "Build checklist" },
-              { step: "03", title: "Estimate real costs", text: "Plan setup and monthly costs before you apply or book travel.", href: "/tools/cost-calculator", cta: "Estimate costs" },
+              { step: "03", title: "Plan money & proof of funds", text: "Estimate setup costs, then verify blocked-account/proof-of-funds rules with your mission.", href: "/tools/cost-calculator", cta: "Estimate costs" },
               { step: "04", title: "Verify before you pay", text: "Check offers, admissions, agents, and housing for red flags.", href: "/guides/how-to-verify-a-german-employer-or-admission-and-avoid-scams", cta: "Read verification guide" },
             ].map((s) => (
               <div key={s.step} className="card-lift flex flex-col rounded-2xl border border-border bg-white p-6">
