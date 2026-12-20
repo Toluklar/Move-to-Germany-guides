@@ -20,13 +20,13 @@ export function AffiliateBox({ category, title, description, limit }: Props) {
   const items = affiliatesByCategory(category).slice(0, limit ?? 3);
   if (items.length === 0) return null;
   return (
-    <aside className="not-prose my-8 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5">
+    <aside className="not-prose my-8 rounded-3xl border border-emerald-200/80 bg-emerald-50/60 p-6 shadow-sm">
       <p className="text-xs font-semibold uppercase tracking-wide text-brand">Recommended resources</p>
       <h3 className="mt-1 text-lg font-semibold text-foreground">{title || categoryTitles[category]}</h3>
       <p className="mt-1 text-sm text-muted">
         {description || "These services are commonly used by Germany visa applicants. Compare options and pick what fits your situation."}
       </p>
-      <div className="mt-4 space-y-4">
+      <div className="mt-5 space-y-4">
         {items.map((p) => (
           <div key={p.name} className="rounded-xl border border-border bg-white p-4">
             <div className="flex flex-wrap items-center gap-2">
@@ -48,9 +48,10 @@ export function AffiliateBox({ category, title, description, limit }: Props) {
           </div>
         ))}
       </div>
-      <p className="mt-4 text-xs text-muted">
-        <strong>Disclosure:</strong> Some links are affiliate links. We may earn a commission at no extra cost to you. Recommendations are based on relevance, not payment.
-      </p>
+      <div className="mt-4 rounded-lg border border-emerald-100 bg-white/70 p-3 text-xs text-muted">
+        <p><strong>Affiliate disclosure:</strong> Some links are affiliate/partner links. We may earn a commission at no extra cost to you.</p>
+        <p className="mt-1"><strong>Why we recommend:</strong> We list services that are commonly relevant for this step. Compare fees, terms, eligibility, and official requirements before you pay. No service can guarantee a visa outcome.</p>
+      </div>
     </aside>
   );
 }

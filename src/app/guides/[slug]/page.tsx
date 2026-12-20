@@ -33,52 +33,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: meta.publishedAt,
       modifiedTime: meta.updatedAt,
       authors: [meta.author],
-      siteName: SITE_NAME,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: meta.title,
-      description: meta.description,
     },
   };
 }
 
-const mdxComponents = {
-  AffiliateBox,
-};
+function pickAffiliateCategory(slug: string, route: string): "language" | "blocked-account" | "insurance" | "housing" | "money" | null {
+  if (slug.includes("blocked-account") || slug.includes("proof-of-financial") || slug.includes("sponsorship")) return "blocked-account";
+  if (slug.includes("health-insurance") || slug.includes("insurance")) return "insurance";
+  if (slug.includes("learn-german") || route === "language-course" || slug.includes("language")) return "language";
+  if (slug.includes("housing") || slug.includes("accommodation") || slug.includes("rent")) return "housing";
+  if (slug.includes("bank-account") || slug.includes("schufa")) return "money";
+  return null;
+}
 
-const transitionGuides = [
-  { slug: "after-language-course-next-step", label: "After a language course" },
-  { slug: "student-to-job-seeker-germany", label: "Student to job-seeker permit" },
-  { slug: "ausbildung-to-skilled-worker-germany", label: "Ausbildung to skilled worker" },
-  { slug: "recognition-of-qualifications-in-germany", label: "Recognition of qualifications" },
-];
-
-const livingCostGuides = [
-  { slug: "cost-of-living-in-germany-for-students-and-ausbildung", label: "Germany cost of living" },
-  { slug: "cost-of-living-in-berlin-for-students-and-ausbildung", label: "Berlin" },
-  { slug: "cost-of-living-in-munich-for-students-and-ausbildung", label: "Munich" },
-  { slug: "cost-of-living-in-hamburg-for-students-and-ausbildung", label: "Hamburg" },
-  { slug: "cost-of-living-in-cologne-for-students-and-ausbildung", label: "Cologne" },
-  { slug: "cost-of-living-in-frankfurt-for-students-and-ausbildung", label: "Frankfurt" },
-  { slug: "cost-of-living-in-leipzig-for-students-and-ausbildung", label: "Leipzig" },
-  { slug: "cost-of-living-in-dresden-for-students-and-ausbildung", label: "Dresden" },
-  { slug: "cost-of-living-in-stuttgart-for-students-and-ausbildung", label: "Stuttgart" },
-  { slug: "cost-of-living-in-dusseldorf-for-students-and-ausbildung", label: "Düsseldorf" },
-  { slug: "cost-of-living-in-nuremberg-for-students-and-ausbildung", label: "Nuremberg" },
-  { slug: "cost-of-living-in-dortmund-for-students-and-ausbildung", label: "Dortmund" },
-  { slug: "cost-of-living-in-hannover-for-students-and-ausbildung", label: "Hannover" },
-  { slug: "cost-of-living-in-bremen-for-students-and-ausbildung", label: "Bremen" },
-  { slug: "cost-of-living-in-essen-for-students-and-ausbildung", label: "Essen" },
-];
-
-const fundingGuides = [
-  { slug: "proof-of-financial-resources-germany-visa", label: "Proof of funds options" },
-  { slug: "daad-scholarships-for-international-students", label: "DAAD scholarships" },
-  { slug: "scholarships-and-grants-for-international-students-in-germany", label: "Scholarships & grants" },
-  { slug: "funding-options-for-ausbildung-in-germany", label: "Funding an Ausbildung" },
-  { slug: "can-students-work-to-fund-living-costs-in-germany", label: "Working while studying" },
-  { slug: "blocked-account-vs-sponsorship-germany", label: "Blocked account vs sponsorship" },
+const decisionGuides = [
+  { slug: "blocked-account-vs-other-proof-of-funds-options-by-route", label: "Proof of funds by route" },
+  { slug: "uni-assist-vs-direct-university-application-germany", label: "Uni-assist vs direct application" },
+  { slug: "aps-certificate-germany-who-needs-it-and-how-to-verify", label: "APS: who needs it" },
+  { slug: "winter-vs-summer-intake-germany-timeline-checklist", label: "Winter vs summer intake" },
+  { slug: "warmmiete-vs-kaltmiete-germany-rent-deposit-contract-basics", label: "Warmmiete vs Kaltmiete" },
+  { slug: "schufa-german-bank-account-sim-basics-for-newcomers", label: "SCHUFA, bank & SIM basics" },
 ];
 
 const professionGuides = [
@@ -98,21 +72,15 @@ const professionGuides = [
   { slug: "ausbildung-in-construction-germany", label: "Construction" },
 ];
 
-const decisionGuides = [
-  { slug: "studienkolleg-vs-direct-entry-germany", label: "Studienkolleg vs direct entry" },
-  { slug: "public-vs-private-health-insurance-germany-after-arrival", label: "Public vs private insurance" },
-  { slug: "student-dorm-vs-wg-vs-private-flat-germany", label: "Dorm vs WG vs private flat" },
-  { slug: "ausbildung-vs-university-in-germany", label: "Ausbildung vs university" },
-  { slug: "ausbildung-vs-student-visa-vs-au-pair", label: "Ausbildung vs student vs au pair" },
+const fundingGuides = [
+  { slug: "proof-of-financial-resources-germany-visa", label: "Proof of financial resources" },
+  { slug: "blocked-account-vs-sponsorship-germany", label: "Blocked account vs. sponsorship" },
   { slug: "blocked-account-vs-other-proof-of-funds-options-by-route", label: "Proof of funds by route" },
-  { slug: "uni-assist-vs-direct-application-germany", label: "uni-assist vs direct application" },
-  { slug: "aps-certificate-germany-who-needs-it-and-how-to-verify", label: "APS certificate basics" },
-  { slug: "winter-vs-summer-intake-germany-university-planning", label: "Winter vs summer intake" },
-  { slug: "warm-miete-vs-kaltmiete-germany-rent-deposit-contract-basics", label: "Warmmiete vs Kaltmiete" },
-  { slug: "schufa-german-bank-account-sim-basics-for-newcomers", label: "SCHUFA, bank & SIM basics" },
-  { slug: "how-to-verify-a-german-employer-or-admission-and-avoid-scams", label: "Verify employers & admission" },
-  { slug: "german-embassy-appointment-and-document-checklist-mistakes", label: "Embassy appointment mistakes" },
-  { slug: "family-reunification-basics-for-german-citizens-and-residents", label: "Family reunification basics" },
+  { slug: "daad-scholarships-for-international-students", label: "DAAD scholarships" },
+  { slug: "scholarships-and-grants-for-international-students-in-germany", label: "Scholarships & grants" },
+  { slug: "funding-options-for-ausbildung-in-germany", label: "Funding an Ausbildung" },
+  { slug: "can-students-work-to-fund-living-costs-in-germany", label: "Working while studying" },
+  { slug: "tuition-fees-in-germany-public-vs-private", label: "Tuition fees in Germany" },
 ];
 
 export default async function GuidePage({ params }: Props) {
@@ -152,75 +120,90 @@ export default async function GuidePage({ params }: Props) {
     description: meta.description,
     step: [
       { "@type": "HowToStep", name: "Confirm you meet the requirements", text: "Check the eligibility criteria for your route (age, language level, contract/admission, and funds)." },
-      { "@type": "HowToStep", name: "Prepare your documents", text: "Gather passport, application forms, contract/admission, proof of funds, insurance, and certified translations." },
-      { "@type": "HowToStep", name: "Book your visa appointment", text: "Book an appointment at your local German embassy/consulate and pay the visa fee." },
-      { "@type": "HowToStep", name: "Attend the appointment and wait for a decision", text: "Submit biometrics and documents, then track processing. Plan for several weeks." },
-      { "@type": "HowToStep", name: "Travel to Germany and register", text: "Enter Germany, register your address (Anmeldung), and convert your visa to a residence permit if required." },
+      { "@type": "HowToStep", name: "Prepare your documents", text: "Collect the documents listed in this guide and verify the exact list with your local German mission." },
+      { "@type": "HowToStep", name: "Book your appointment and apply", text: "Book a visa appointment, submit your application, and pay the fee at your local embassy/consulate or visa centre." },
+      { "@type": "HowToStep", name: "Arrive and complete registration", text: "After arrival, register your address (Anmeldung) and follow the next steps for your residence permit." },
     ],
   };
 
+  const affiliateCategory = pickAffiliateCategory(meta.slug, meta.route);
+  const mdxComponents = { AffiliateBox };
+
   return (
     <div className="bg-background">
+      <section className="hero-surface relative overflow-hidden text-white">
+        <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+          <Breadcrumbs
+            tone="dark"
+            items={[
+              { label: "Guides", href: "/guides" },
+              ...(route ? [{ label: route.shortTitle, href: route.href }] : []),
+              { label: meta.title },
+            ]}
+          />
+          <div className="mt-6 max-w-4xl">
+            <div className="flex flex-wrap items-center gap-2">
+              {route && (
+                <Link href={route.href} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-emerald-100 backdrop-blur hover:bg-white/10">
+                  <span aria-hidden="true">{route.icon}</span>{route.shortTitle}
+                </Link>
+              )}
+              <span className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200">{meta.readingTime}</span>
+              <span className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200">Last reviewed {meta.lastReviewed}</span>
+            </div>
+            <h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-5xl">{meta.title}</h1>
+            <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-200/90">{meta.description}</p>
+            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>Official sources linked</span>
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>No visa guarantees</span>
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>Verify with your local mission</span>
+            </div>
+          </div>
+        </div>
+        <div className="glow-line h-px w-full" aria-hidden="true" />
+      </section>
+
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <Breadcrumbs
-          items={[
-            { label: "Guides", href: "/guides" },
-            ...(route ? [{ label: route.shortTitle, href: route.href }] : []),
-            { label: meta.title },
-          ]}
-        />
-        <div className="mt-6 grid gap-10 lg:grid-cols-3">
+        <div className="grid gap-10 lg:grid-cols-3">
           <article className="lg:col-span-2">
-            <header className="max-w-3xl">
-              <p className="text-sm font-semibold uppercase tracking-wide text-brand">
-                {route ? route.shortTitle : "Guide"}
-              </p>
-              <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                {meta.title}
-              </h1>
-              <p className="mt-4 text-lg leading-8 text-muted">{meta.description}</p>
-              <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
-                <span>By {meta.author}</span>
-                <span aria-hidden="true">·</span>
-                <span>Last reviewed {meta.lastReviewed}</span>
-                <span aria-hidden="true">·</span>
-                <span>{meta.readingTime}</span>
+            <div className="rounded-3xl border border-border bg-white p-6 shadow-sm sm:p-8">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border pb-5 text-sm text-muted">
+                <span>By <span className="font-medium text-foreground">{meta.author}</span></span>
+                <span aria-hidden="true" className="text-border">?</span>
+                <span>Updated <time dateTime={meta.updatedAt}>{meta.updatedAt}</time></span>
+                <span aria-hidden="true" className="text-border">?</span>
+                <span>Reviewed <time dateTime={meta.lastReviewed}>{meta.lastReviewed}</time></span>
               </div>
-              <p className="mt-2 text-xs text-muted">
-                <Link href="/editorial-policy" className="underline hover:text-foreground">How we review and update guides</Link>
-              </p>
-            </header>
 
-            <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-              <strong>Accuracy note:</strong> Immigration rules change. This guide is for general information only — always verify with the{" "}
-              <a className="underline" href="https://www.auswaertiges-amt.de/en" target="_blank" rel="noopener noreferrer">German Federal Foreign Office</a> or your local German embassy. Not legal advice.
+              <div className="prose mt-8 max-w-none prose-headings:scroll-mt-24 prose-headings:font-semibold prose-a:text-brand prose-a:underline-offset-2 prose-table:text-sm">
+                <MDXRemote source={content} components={mdxComponents} />
+              </div>
             </div>
 
-            <div className="prose prose-slate mt-8 max-w-none prose-headings:scroll-mt-24 prose-h2:text-2xl prose-h3:text-xl prose-a:text-brand">
-              <MDXRemote source={content} components={mdxComponents} />
-            </div>
-
-            {meta.faq && meta.faq.length > 0 && (
-              <section className="mt-12">
-                <h2 className="text-2xl font-bold text-foreground">Frequently asked questions</h2>
-                <div className="mt-4 space-y-4">
-                  {meta.faq.map((f) => (
-                    <details key={f.question} className="rounded-xl border border-border bg-white p-4 group">
-                      <summary className="cursor-pointer font-medium text-foreground list-none flex items-center justify-between gap-4">
-                        <span>{f.question}</span>
-                        <span className="text-muted group-open:rotate-180 transition-transform" aria-hidden="true">▾</span>
-                      </summary>
-                      <p className="mt-3 text-sm leading-6 text-muted">{f.answer}</p>
-                    </details>
-                  ))}
-                </div>
-              </section>
+            {affiliateCategory && (
+              <AffiliateBox
+                category={affiliateCategory}
+                description="These services may help with this step. Compare options, read the terms, and confirm they fit your visa route before paying."
+              />
             )}
 
-            <div className="mt-10 rounded-2xl border border-border bg-white p-5 text-sm text-muted">
-              <p><strong className="text-foreground">Sources &amp; official references:</strong></p>
-              <ul className="mt-2 list-disc pl-5 space-y-1">
-                <li><a className="text-brand underline" href="https://www.auswaertiges-amt.de/en" target="_blank" rel="noopener noreferrer">German Federal Foreign Office (Auswärtiges Amt)</a></li>
+            <div className="mt-10 rounded-3xl border border-emerald-200 bg-emerald-50/70 p-6 sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">Free checklist</p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground">Get the move-to-Germany checklist</h2>
+              <p className="mt-2 max-w-2xl text-muted">A step-by-step list covering documents, housing, insurance, and arrival admin. We&apos;ll also send our most useful guides.</p>
+              <div className="mt-5 max-w-md">
+                <NewsletterForm />
+              </div>
+            </div>
+
+            <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
+              <p className="font-semibold">Accuracy &amp; sources</p>
+              <p className="mt-1">
+                This guide is for general information only. Rules, fees, processing times, and document requirements can change and may vary by country and embassy. Always verify with official sources before you apply or pay for services.
+              </p>
+              <ul className="mt-3 list-disc space-y-1 pl-5">
+                <li><a className="text-brand underline" href="https://www.auswaertiges-amt.de/en" target="_blank" rel="noopener noreferrer">German Federal Foreign Office (visa rules)</a></li>
                 <li><a className="text-brand underline" href="https://www.make-it-in-germany.com/en/" target="_blank" rel="noopener noreferrer">Make it in Germany (official portal)</a></li>
                 <li><a className="text-brand underline" href="https://digital.diplo.de/visa" target="_blank" rel="noopener noreferrer">German Consular Services Portal (digital.diplo.de)</a></li>
               </ul>
@@ -240,49 +223,10 @@ export default async function GuidePage({ params }: Props) {
             )}
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
               <h2 className="text-base font-semibold text-foreground">Free move-to-Germany checklist</h2>
-              <p className="mt-2 text-sm text-muted">Documents, insurance, blocked account, and embassy prep — in one checklist.</p>
-              <div className="mt-4">
-                <NewsletterForm />
-              </div>
-            </div>
-            <div className="rounded-2xl border border-border bg-white p-5">
-              <h2 className="text-base font-semibold text-foreground">After you arrive</h2>
-              <ul className="mt-3 space-y-2 text-sm">
-                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/first-30-days-in-germany-checklist">First 30 days checklist</Link></li>
-                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/anmeldung-germany-step-by-step">Anmeldung (address registration)</Link></li>
-                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/german-bank-account-for-newcomers">German bank account</Link></li>
-                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/switching-health-insurance-after-arrival">Switching health insurance</Link></li>
-                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/phone-and-transport-in-germany-for-newcomers">Phone &amp; transport</Link></li>
-                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/housing-in-germany-for-students-and-ausbildung">Housing guide</Link></li>
-              </ul>
-            </div>
-            <div className="rounded-2xl border border-border bg-white p-5">
-              <h2 className="text-base font-semibold text-foreground">Planning your next step?</h2>
-              <ul className="mt-3 space-y-2 text-sm">
-                {transitionGuides
-                  .filter((g) => g.slug !== meta.slug)
-                  .map((g) => (
-                    <li key={g.slug}>
-                      <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href={`/guides/${g.slug}`}>
-                        {g.label}
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
-            </div>
-            <div className="rounded-2xl border border-border bg-white p-5">
-              <h2 className="text-base font-semibold text-foreground">Living costs by city</h2>
-              <ul className="mt-3 space-y-2 text-sm">
-                {livingCostGuides
-                  .filter((g) => g.slug !== meta.slug)
-                  .map((g) => (
-                    <li key={g.slug}>
-                      <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href={`/guides/${g.slug}`}>
-                        {g.label}
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
+              <p className="mt-2 text-sm text-muted">Get a step-by-step checklist for your move.</p>
+              <Link href="/#newsletter" className="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">
+                Get the free checklist
+              </Link>
             </div>
             <div className="rounded-2xl border border-border bg-white p-5">
               <h2 className="text-base font-semibold text-foreground">Decision guides</h2>
@@ -304,8 +248,8 @@ export default async function GuidePage({ params }: Props) {
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/how-to-verify-a-german-employer-or-admission-and-avoid-scams">Verify employers &amp; admission</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/german-embassy-appointment-and-document-checklist-mistakes">Embassy appointment mistakes</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/family-reunification-basics-for-german-citizens-and-residents">Family reunification basics</Link></li>
-                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/warm-miete-vs-kaltmiete-germany-rent-deposit-contract-basics">Warmmiete vs Kaltmiete</Link></li>
-                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/schufa-german-bank-account-sim-basics-for-newcomers">SCHUFA, bank &amp; SIM</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/warmmiete-vs-kaltmiete-germany-rent-deposit-contract-basics">Warmmiete vs Kaltmiete</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/schufa-german-bank-account-sim-basics-for-newcomers">SCHUFA, bank &amp; SIM basics</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/glossary">Visa glossary</Link></li>
               </ul>
             </div>
