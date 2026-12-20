@@ -30,7 +30,7 @@ const tools = [
   {
     href: "/tools/blocked-account-checker",
     title: "Blocked account checker",
-    desc: "Check what to verify for a blocked account or other proof of funds. No guessed amounts — official sources only.",
+    desc: "Check what to verify for a blocked account or other proof of funds. No guessed amounts ? official sources only.",
     tag: "Checker",
   },
   {
@@ -49,21 +49,48 @@ const tools = [
 
 export default function ToolsPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <Breadcrumbs items={[{ label: "Tools", href: "/tools" }]} />
-      <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">Free planning tools</h1>
-      <p className="mt-3 max-w-2xl text-muted">
-        Simple tools to help you plan your move to Germany. Results are informational only — always confirm requirements with your local German mission.
-      </p>
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {tools.map((t) => (
-          <Link key={t.href} href={t.href} className="rounded-2xl border border-border bg-white p-6 hover:border-brand hover:shadow-sm transition-all">
-            <span className="inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-brand">{t.tag}</span>
-            <h2 className="mt-3 text-lg font-semibold text-foreground">{t.title}</h2>
-            <p className="mt-2 text-sm text-muted">{t.desc}</p>
-            <p className="mt-4 text-sm font-medium text-brand">Open tool →</p>
-          </Link>
-        ))}
+    <div className="bg-background">
+      <section className="hero-surface relative overflow-hidden text-white">
+        <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18">
+          <Breadcrumbs tone="dark" items={[{ label: "Tools", href: "/tools" }]} />
+          <div className="mt-6 max-w-3xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm font-medium text-emerald-100 backdrop-blur">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+              Free planning tools
+            </p>
+            <h1 className="mt-5 text-4xl font-bold tracking-tight sm:text-5xl">
+              Plan with confidence.
+              <span className="block bg-gradient-to-r from-emerald-300 via-emerald-200 to-amber-200 bg-clip-text text-transparent">Verify before you pay.</span>
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200/90">
+              Simple tools to help you plan your move to Germany. Results are informational only ? always confirm requirements with your local German mission.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300">
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>No guessed amounts</span>
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>Official-source reminders</span>
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>Built for non-EU routes</span>
+            </div>
+          </div>
+        </div>
+        <div className="glow-line h-px w-full" aria-hidden="true" />
+      </section>
+
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {tools.map((t) => (
+            <Link key={t.href} href={t.href} className="card-lift group rounded-3xl border border-border bg-white p-7">
+              <span className="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-brand ring-1 ring-emerald-100">{t.tag}</span>
+              <h2 className="mt-4 text-xl font-semibold tracking-tight text-foreground group-hover:text-brand transition-colors">{t.title}</h2>
+              <p className="mt-2 text-sm leading-7 text-muted">{t.desc}</p>
+              <p className="mt-6 inline-flex items-center text-sm font-semibold text-brand">Open tool <span className="ml-2 transition group-hover:translate-x-1" aria-hidden="true">&rarr;</span></p>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-10 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
+          <strong>Important:</strong> These tools are for planning only. Visa rules, fees, and required proof can change. Always verify with the{" "}
+          <a className="underline" href="https://www.auswaertiges-amt.de/en" target="_blank" rel="noopener noreferrer">German Federal Foreign Office</a> or your local German mission.
+        </div>
       </div>
     </div>
   );

@@ -71,6 +71,12 @@ export default function Home() {
                 <p className="mt-0.5">sources linked in every guide</p>
               </div>
             </div>
+
+            <div className="mt-6 flex flex-wrap gap-2 text-xs text-slate-300">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5"><span className="text-emerald-300" aria-hidden="true">?</span>Last-reviewed dates</span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5"><span className="text-emerald-300" aria-hidden="true">?</span>Official sources linked</span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5"><span className="text-emerald-300" aria-hidden="true">?</span>No visa guarantees</span>
+            </div>
           </div>
 
           <div className="rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-2xl shadow-black/20 backdrop-blur sm:p-8">
