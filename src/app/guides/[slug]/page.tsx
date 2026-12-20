@@ -248,6 +248,8 @@ export default async function GuidePage({ params }: Props) {
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/how-to-verify-a-german-employer-or-admission-and-avoid-scams">Verify employers &amp; admission</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/german-embassy-appointment-and-document-checklist-mistakes">Embassy appointment mistakes</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/family-reunification-basics-for-german-citizens-and-residents">Family reunification basics</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/tax-id-germany-after-anmeldung">Tax ID (IdNr) after Anmeldung</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/auslaenderbehoerde-residence-permit-appointment-basics">Ausl?nderbeh?rde appointment basics</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/warmmiete-vs-kaltmiete-germany-rent-deposit-contract-basics">Warmmiete vs Kaltmiete</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/schufa-german-bank-account-sim-basics-for-newcomers">SCHUFA, bank &amp; SIM basics</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/glossary">Visa glossary</Link></li>
