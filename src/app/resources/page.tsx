@@ -36,8 +36,8 @@ const groups = [
   {
     title: "Money, funding & proof of funds",
     items: [
-      { name: "DAAD ? Scholarships & funding", href: "https://www.daad.de/en/studying-in-germany/scholarships/", note: "Official scholarship and funding database for study in Germany." },
-      { name: "DAAD ? Costs of education and living", href: "https://www.daad.de/en/studying-in-germany/living-in-germany/finances/", note: "Official overview of typical student costs." },
+      { name: "DAAD - Scholarships & funding", href: "https://www.daad.de/en/studying-in-germany/scholarships/", note: "Official scholarship and funding database for study in Germany." },
+      { name: "DAAD - Costs of education and living", href: "https://www.daad.de/en/studying-in-germany/living-in-germany/finances/", note: "Official overview of typical student costs." },
       { name: "Proof of financial resources (guide)", href: "/guides/proof-of-financial-resources-germany-visa", note: "Compare blocked account, sponsorship, scholarship, and contract options." },
       { name: "Blocked account checker", href: "/tools/blocked-account-checker", note: "Verify what to check before opening a blocked account (no guessed amounts)." },
     ],
@@ -59,6 +59,17 @@ const groups = [
       { name: "Verify employers & admission", href: "/guides/how-to-verify-a-german-employer-or-admission-and-avoid-scams", note: "Scam red flags and safe verification steps." },
       { name: "Embassy appointment mistakes", href: "/guides/german-embassy-appointment-and-document-checklist-mistakes", note: "Common document and appointment problems to avoid." },
       { name: "Family reunification basics", href: "/guides/family-reunification-basics-for-german-citizens-and-residents", note: "Careful overview of spouse/children vs parent rules; verify locally." },
+      { name: "Tax ID (IdNr) after Anmeldung", href: "/guides/tax-id-germany-after-anmeldung", note: "What the IdNr is, how it usually arrives, and what to do if it does not." },
+      { name: "Ausl?nderbeh?rde appointment basics", href: "/guides/auslaenderbehoerde-residence-permit-appointment-basics", note: "How to prepare for a residence-permit appointment after arrival." },
+    ],
+  },
+  {
+    title: "Language course planning",
+    items: [
+      { name: "Language course visa requirements", href: "/guides/german-language-course-visa-requirements", note: "Requirements, documents, proof of funds, and switching cautions." },
+      { name: "Course types & intensity", href: "/guides/german-language-course-types-and-intensity", note: "How to choose a course that matches mission checklist expectations." },
+      { name: "Work/study rules during a language course", href: "/guides/work-and-study-rules-during-german-language-course", note: "What to verify before working, interning, or studying." },
+      { name: "After a language course: next step", href: "/guides/after-language-course-next-step", note: "Plan the move to studies, Studienkolleg, or Ausbildung." },
     ],
   },
   {

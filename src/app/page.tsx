@@ -63,7 +63,7 @@ export default function Home() {
                 <p className="mt-0.5">real routes, explained</p>
               </div>
               <div>
-                <p className="text-2xl font-semibold text-white">85+</p>
+                <p className="text-2xl font-semibold text-white">87+</p>
                 <p className="mt-0.5">practical guides</p>
               </div>
               <div>
@@ -103,13 +103,20 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-sm text-slate-300">
-              Not sure?{" "}
-              <Link href="/tools/route-quiz" className="font-medium text-emerald-200 underline decoration-emerald-200/40 underline-offset-4 hover:text-emerald-100">
-                Let the quiz narrow it down
-              </Link>
-              .
-            </p>
+            <div className="mt-5 space-y-2 text-sm text-slate-300">
+              <p>
+                Not sure?{" "}
+                <Link href="/tools/route-quiz" className="font-medium text-emerald-200 underline decoration-emerald-200/40 underline-offset-4 hover:text-emerald-100">
+                  Take the 2-minute route quiz
+                </Link>.
+              </p>
+              <p>
+                Need proof of funds?{" "}
+                <Link href="/tools/blocked-account-checker" className="font-medium text-amber-200 underline decoration-amber-200/40 underline-offset-4 hover:text-amber-100">
+                  Verify the current blocked-account amount first
+                </Link>.
+              </p>
+            </div>
           </div>
         </div>
         <div className="glow-line h-px w-full" aria-hidden="true" />
@@ -197,11 +204,16 @@ export default function Home() {
               Use a quick tool, read the right guide, then verify before you pay. That order saves time, money, and stress.
             </p>
           </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 text-sm text-emerald-950">
+            <p className="font-semibold">Not sure where to start?</p>
+            <p className="mt-1">Take the <Link href="/tools/route-quiz" className="font-medium text-brand underline underline-offset-4">route quiz</Link>, then build a <Link href="/tools/document-checklist" className="font-medium text-brand underline underline-offset-4">checklist</Link>, then verify the <Link href="/tools/blocked-account-checker" className="font-medium text-brand underline underline-offset-4">current blocked-account/proof-of-funds requirement</Link> before paying anyone.</p>
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {[
               { step: "01", title: "Take the route quiz", text: "See which Germany pathway fits your goal and starting point.", href: "/tools/route-quiz", cta: "Start the quiz" },
               { step: "02", title: "Build your checklist", text: "Get a route-based document plan you can verify with your mission.", href: "/tools/document-checklist", cta: "Build checklist" },
-              { step: "03", title: "Plan money & proof of funds", text: "Estimate setup costs, then verify blocked-account/proof-of-funds rules with your mission.", href: "/tools/cost-calculator", cta: "Estimate costs" },
+              { step: "03", title: "Verify proof of funds", text: "Before depositing money, check the current blocked-account amount and accepted proof with official sources.", href: "/tools/blocked-account-checker", cta: "Open blocked-account checker" },
               { step: "04", title: "Verify before you pay", text: "Check offers, admissions, agents, and housing for red flags.", href: "/guides/how-to-verify-a-german-employer-or-admission-and-avoid-scams", cta: "Read verification guide" },
             ].map((s) => (
               <div key={s.step} className="card-lift flex flex-col rounded-2xl border border-border bg-white p-6">
@@ -215,7 +227,7 @@ export default function Home() {
             ))}
           </div>
           <p className="mt-8 text-sm text-muted">
-            Prefer to read first? <Link href="/guides" className="font-medium text-brand underline underline-offset-4 hover:text-brand-dark">Browse all guides</Link>.
+            Prefer to read first? <Link href="/guides" className="font-medium text-brand underline underline-offset-4 hover:text-brand-dark">Browse all guides</Link>. Need a budget estimate too? <Link href="/tools/cost-calculator" className="font-medium text-brand underline underline-offset-4 hover:text-brand-dark">Use the cost calculator</Link>.
           </p>
         </div>
       </section>

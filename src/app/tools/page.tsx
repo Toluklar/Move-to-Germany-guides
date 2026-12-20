@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Free Tools for Moving to Germany",
-  description: "Free planning tools for non-EU nationals: route quiz, move-cost calculator, document checklist, timeline estimator, and printable checklist.",
+  description: "Free planning tools for non-EU nationals: route quiz, blocked account checker, document checklist, move-cost calculator, timeline estimator, and printable checklist.",
   alternates: { canonical: "/tools" },
 };
 
@@ -16,10 +16,10 @@ const tools = [
     tag: "Quiz",
   },
   {
-    href: "/tools/cost-calculator",
-    title: "Move-to-Germany cost calculator",
-    desc: "Estimate your upfront and first-month budget (travel, visa, insurance, housing, blocked account).",
-    tag: "Calculator",
+    href: "/tools/blocked-account-checker",
+    title: "Blocked account checker",
+    desc: "Before you deposit money: verify the current required amount and accepted proof of funds with official sources.",
+    tag: "Verify first",
   },
   {
     href: "/tools/document-checklist",
@@ -28,10 +28,10 @@ const tools = [
     tag: "Generator",
   },
   {
-    href: "/tools/blocked-account-checker",
-    title: "Blocked account checker",
-    desc: "Check what to verify for a blocked account or other proof of funds. No guessed amounts ? official sources only.",
-    tag: "Checker",
+    href: "/tools/cost-calculator",
+    title: "Move-to-Germany cost calculator",
+    desc: "Estimate your upfront and first-month budget (travel, visa, insurance, housing, blocked account).",
+    tag: "Calculator",
   },
   {
     href: "/tools/timeline-estimator",
@@ -64,7 +64,7 @@ export default function ToolsPage() {
               <span className="block bg-gradient-to-r from-emerald-300 via-emerald-200 to-amber-200 bg-clip-text text-transparent">Verify before you pay.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200/90">
-              Simple tools to help you plan your move to Germany. Results are informational only ? always confirm requirements with your local German mission.
+              Simple tools to help you plan your move to Germany. Results are informational only - always confirm requirements with your local German mission.
             </p>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300">
               <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>No guessed amounts</span>
