@@ -135,6 +135,36 @@ export default async function RoutePage({ params }: Props) {
               </div>
             </div>
 
+            {route.slug === "language-course" && (
+              <div className="mt-10 rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-7">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="max-w-2xl">
+                    <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">Practice German</p>
+                    <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground">Practice real-life German with DeutschPraxis</h2>
+                    <p className="mt-3 text-sm leading-7 text-muted">
+                      Learning the rules is one thing ? using German in real situations is another. <strong className="text-foreground">DeutschPraxis</strong> is a practice app for everyday German in Germany (A1?C2), with situation-based units, vocabulary, grammar, speaking/writing practice, and exam prep.
+                    </p>
+                    <ul className="mt-4 grid gap-2 text-sm text-muted sm:grid-cols-2">
+                      <li className="flex gap-2"><span className="text-emerald-600" aria-hidden="true">?</span><span>Real situations (B?rgeramt, doctor, housing, work)</span></li>
+                      <li className="flex gap-2"><span className="text-emerald-600" aria-hidden="true">?</span><span>Vocabulary, grammar, and stories</span></li>
+                      <li className="flex gap-2"><span className="text-emerald-600" aria-hidden="true">?</span><span>Speaking and writing practice</span></li>
+                      <li className="flex gap-2"><span className="text-emerald-600" aria-hidden="true">?</span><span>Useful alongside your language-course plan</span></li>
+                    </ul>
+                  </div>
+                  <span className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand ring-1 ring-emerald-200">External app</span>
+                </div>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a href="https://toluklar-deutsch-praxis.netlify.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-dark">
+                    Open DeutschPraxis <span className="ml-2" aria-hidden="true">?</span>
+                  </a>
+                  <Link href="/guides/german-language-course-types-and-intensity" className="inline-flex items-center rounded-xl border border-border bg-white px-5 py-3 text-sm font-semibold text-foreground hover:bg-gray-50">
+                    Choose the right course type
+                  </Link>
+                </div>
+                <p className="mt-4 text-xs text-muted">External resource: DeutschPraxis has its own terms and privacy policy. Review them before creating an account.</p>
+              </div>
+            )}
+
             <div className="mt-10">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">Guides</p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground">Guides for this route</h2>

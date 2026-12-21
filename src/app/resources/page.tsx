@@ -70,6 +70,7 @@ const groups = [
       { name: "Course types & intensity", href: "/guides/german-language-course-types-and-intensity", note: "How to choose a course that matches mission checklist expectations." },
       { name: "Work/study rules during a language course", href: "/guides/work-and-study-rules-during-german-language-course", note: "What to verify before working, interning, or studying." },
       { name: "After a language course: next step", href: "/guides/after-language-course-next-step", note: "Plan the move to studies, Studienkolleg, or Ausbildung." },
+      { name: "DeutschPraxis (external practice app)", href: "https://toluklar-deutsch-praxis.netlify.app", note: "Situation-based German practice (A1-C2) for life in Germany. External app with its own terms/privacy." },
     ],
   },
   {
