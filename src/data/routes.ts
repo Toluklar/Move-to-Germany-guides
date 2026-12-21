@@ -80,4 +80,21 @@ export const ROUTES: RouteInfo[] = [
     ],
     highlights: ["Intensive courses (hours vary by provider)", "Pathway to student or Ausbildung visa", "Live in Germany while you learn"],
   },
+  {
+    slug: "fsj",
+    title: "FSJ in Germany (Voluntary Social Year)",
+    shortTitle: "FSJ",
+    tagline: "Do a voluntary social year and gain real-life experience",
+    description:
+      "How non-EU applicants can explore a Freiwilliges Soziales Jahr (FSJ): find a placement, confirm the contract and insurance, check visa requirements with the German mission, and plan costs and next steps.",
+    href: "/routes/fsj",
+    icon: "🤝",
+    color: "bg-teal-50 border-teal-200",
+    forWho: [
+      "You want structured voluntary work in a social setting",
+      "You have (or can secure) a confirmed FSJ placement and agreement",
+      "You can meet the visa, language, and insurance requirements for your case",
+    ],
+    highlights: ["Real-life experience and German practice", "A possible bridge to your next step", "Requirements depend on placement and embassy"],
+  },
 ];

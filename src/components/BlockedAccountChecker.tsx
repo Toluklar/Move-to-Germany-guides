@@ -5,13 +5,14 @@ import { useMemo, useState } from "react";
 import { PrintButton } from "@/components/PrintButton";
 import { COUNTRY_OPTIONS, COUNTRY_SOURCES, type ChecklistCountry } from "@/data/checklistSources";
 
-type RouteKey = "studies" | "ausbildung" | "language-course" | "job-seeker-other";
+type RouteKey = "studies" | "ausbildung" | "language-course" | "fsj" | "job-seeker-other";
 type FundingPath = "blocked-account" | "salary-contract" | "sponsorship" | "not-sure";
 
 const ROUTE_OPTIONS: { value: RouteKey; label: string }[] = [
   { value: "studies", label: "Student visa / studies" },
   { value: "ausbildung", label: "Ausbildung / vocational training" },
   { value: "language-course", label: "Language course visa" },
+  { value: "fsj", label: "FSJ / voluntary social year" },
   { value: "job-seeker-other", label: "Job seeker / other (check mission)" },
 ];
 

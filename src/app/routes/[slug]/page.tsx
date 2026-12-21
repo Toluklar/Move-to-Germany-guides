@@ -28,6 +28,11 @@ const TRANSITION_GUIDE: Record<string, { href: string; label: string; note: stri
     label: "After a language course: next step guide",
     note: "Compare what to prepare before your course ends.",
   },
+  fsj: {
+    href: "/guides/fsj-to-ausbildung-or-study-germany",
+    label: "After FSJ: next step guide",
+    note: "Compare possible next steps after a voluntary year and verify requirements early.",
+  },
 };
 
 const PROFESSION_GUIDES = [
@@ -112,6 +117,12 @@ export default async function RoutePage({ params }: Props) {
       </section>
 
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        {route.slug === "fsj" && (
+          <div className="mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950">
+            <p className="font-semibold">Verify FSJ details with official sources</p>
+            <p className="mt-2 leading-6">FSJ/voluntary-service rules can depend on your nationality, the exact program, your placement contract, insurance, and the responsible German mission. Use this page as a planning aid, then confirm the current checklist and visa category with official sources before you apply or pay fees.</p>
+          </div>
+        )}
         <div className="grid gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <div className="rounded-3xl border border-border bg-white p-7">

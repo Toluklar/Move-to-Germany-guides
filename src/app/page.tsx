@@ -38,7 +38,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-slate-200/90">
-              Clear, source-checked guidance for studies, Ausbildung, au pair, or a language course.
+              Clear, source-checked guidance for studies, Ausbildung, au pair, a language course, or FSJ.
               Know the requirements, the documents, and the next move before you spend money.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">

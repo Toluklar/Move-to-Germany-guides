@@ -6,7 +6,7 @@ export type GuideFrontmatter = {
   title: string;
   description: string;
   slug: string;
-  route: "studies" | "ausbildung" | "au-pair" | "language-course" | "general";
+  route: "studies" | "ausbildung" | "au-pair" | "language-course" | "fsj" | "general";
   publishedAt: string;
   updatedAt: string;
   lastReviewed: string;

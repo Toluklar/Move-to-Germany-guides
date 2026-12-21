@@ -38,6 +38,12 @@ const ROUTE_ITEMS: Record<ChecklistRoute, string[]> = {
     "Proof of funds for the course period",
     "Plan for what you will do after the course",
   ],
+  fsj: [
+    "Confirmed FSJ/BFD placement and signed agreement or contract (check required format)",
+    "Placement/provider details (tasks, start date, duration, location)",
+    "Insurance proof as required for your national visa/application (coverage must match mission rules)",
+    "Proof of accommodation/funding arrangements as requested by the mission",
+  ],
 };
 
 const STAGE_ITEMS: Record<ChecklistStage, string[]> = {
@@ -71,6 +77,7 @@ const ROUTE_GUIDES: Record<ChecklistRoute, { href: string; label: string }> = {
   ausbildung: { href: "/guides/ausbildung-visa-requirements-2026", label: "Ausbildung visa requirements" },
   "au-pair": { href: "/guides/au-pair-visa-requirements-2026", label: "Au pair visa requirements" },
   "language-course": { href: "/guides/german-language-course-visa-requirements", label: "Language course visa requirements" },
+  fsj: { href: "/guides/fsj-visa-requirements-germany", label: "FSJ visa requirements" },
 };
 
 function Item({ children }: { children: React.ReactNode }) {

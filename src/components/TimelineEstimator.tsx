@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { COUNTRY_OPTIONS, COUNTRY_SOURCES, type ChecklistCountry } from "@/data/checklistSources";
 
-type RouteKey = "studies" | "ausbildung" | "au-pair" | "language-course";
+type RouteKey = "studies" | "ausbildung" | "au-pair" | "language-course" | "fsj";
 type GermanLevel = "none-a1" | "a2" | "b1" | "b2-plus" | "unsure";
 type TargetStart = "within-3-months" | "within-6-months" | "next-year";
 
@@ -15,6 +15,7 @@ const routeLabels: Record<RouteKey, string> = {
   ausbildung: "Ausbildung (vocational training)",
   "au-pair": "Au pair",
   "language-course": "German language course",
+  fsj: "FSJ (voluntary social year)",
 };
 
 const targetLabels: Record<TargetStart, string> = {
@@ -30,6 +31,14 @@ const levelLabels: Record<GermanLevel, string> = {
   "b2-plus": "B2 or higher",
   unsure: "Not sure yet",
 };
+
+const ROUTE_OPTIONS: { value: RouteKey; label: string }[] = [
+  { value: "studies", label: routeLabels.studies },
+  { value: "ausbildung", label: routeLabels.ausbildung },
+  { value: "au-pair", label: routeLabels["au-pair"] },
+  { value: "language-course", label: routeLabels["language-course"] },
+  { value: "fsj", label: routeLabels.fsj },
+];
 
 function buildPlan(route: RouteKey, level: GermanLevel, target: TargetStart, country: ChecklistCountry) {
   const mission = COUNTRY_SOURCES[country].mission;
@@ -58,7 +67,7 @@ function buildPlan(route: RouteKey, level: GermanLevel, target: TargetStart, cou
     return { label: "Choose a course level that matches your current skills and confirm the provider's placement and attendance rules.", href: "/guides/best-german-language-courses-online" };
   })();
 
-  const routeResearch: ActionItem[] = {
+  const routeResearch = ({
     studies: [
       { label: "Confirm the student-visa route and admission requirements for your program.", href: "/guides/germany-student-visa-requirements" },
       { label: "Check whether your qualification needs recognition or university-specific evaluation.", href: "/guides/recognition-of-qualifications-in-germany" },
@@ -75,9 +84,13 @@ function buildPlan(route: RouteKey, level: GermanLevel, target: TargetStart, cou
       { label: "Review the language-course visa route and the limits/conditions that apply.", href: "/guides/german-language-course-visa-requirements" },
       { label: "Plan what comes after the course so your next step is realistic.", href: "/guides/after-language-course-next-step" },
     ],
-  }[route];
+    fsj: [
+      { label: "Review the FSJ route and confirm the correct visa category for your nationality.", href: "/guides/fsj-visa-requirements-germany" },
+      { label: "Verify placement, insurance, and funding requirements with official sources before paying fees.", href: "/guides/how-to-find-fsj-placement-germany" },
+    ],
+  } as Record<RouteKey, ActionItem[]>)[route];
 
-  const routeCommitment: ActionItem[] = {
+  const routeCommitment = ({
     studies: [
       { label: "Secure an admission/offer (or conditional admission, if applicable) from a recognized institution.", href: "/guides/germany-student-visa-requirements" },
       { label: "Collect acceptance, enrollment, and program details in the format your mission requests.", href: "/tools/document-checklist" },
@@ -94,9 +107,13 @@ function buildPlan(route: RouteKey, level: GermanLevel, target: TargetStart, cou
       { label: "Book an intensive course that meets visa requirements and keep the confirmation/invoice.", href: "/guides/german-language-course-visa-requirements" },
       { label: "Check attendance, weekly hours, and payment terms directly with the provider.", href: "/guides/best-german-language-courses-online" },
     ],
-  }[route];
+    fsj: [
+      { label: "Collect your signed FSJ agreement/contract and placement details.", href: "/guides/how-to-find-fsj-placement-germany" },
+      { label: "Prepare insurance, accommodation, and funding evidence as requested by the mission.", href: "/guides/fsj-visa-requirements-germany" },
+    ],
+  } as Record<RouteKey, ActionItem[]>)[route];
 
-  const proofAction: ActionItem[] = {
+  const proofAction = ({
     studies: [
       { label: "Plan your proof of funds early. If a blocked account is used, confirm the current requirement with your mission/provider.", href: "/guides/blocked-account-germany" },
       { label: "Arrange health insurance that is valid for the visa/application stage you are in.", href: "/guides/health-insurance-for-german-visa" },
@@ -113,9 +130,13 @@ function buildPlan(route: RouteKey, level: GermanLevel, target: TargetStart, cou
       { label: "Plan proof of funds and course payment evidence. Confirm the current requirement with your mission/provider; do not rely on old figures.", href: "/guides/blocked-account-germany" },
       { label: "Arrange health insurance that covers your planned stay and visa application needs.", href: "/guides/health-insurance-for-german-visa" },
     ],
-  }[route];
+    fsj: [
+      { label: "Confirm how living costs will be covered (placement benefits, savings, or other accepted proof) and what the mission requires for your case.", href: "/guides/fsj-cost-of-living-germany" },
+      { label: "Arrange health insurance that meets the mission/provider requirements for your visa and arrival period.", href: "/guides/health-insurance-for-german-visa" },
+    ],
+  } as Record<RouteKey, ActionItem[]>)[route];
 
-  const afterArrival: ActionItem[] = {
+  const afterArrival = ({
     studies: [
       { label: "Register your address (Anmeldung) after moving into housing.", href: "/guides/anmeldung-germany-step-by-step" },
       { label: "Handle your first 30 days tasks and keep your enrollment/residence documents organized.", href: "/guides/first-30-days-in-germany-checklist" },
@@ -132,9 +153,13 @@ function buildPlan(route: RouteKey, level: GermanLevel, target: TargetStart, cou
       { label: "Register your address (Anmeldung) after moving into housing.", href: "/guides/anmeldung-germany-step-by-step" },
       { label: "Use the first-30-days checklist and prepare your next immigration/education step early.", href: "/guides/first-30-days-in-germany-checklist" },
     ],
-  }[route];
+    fsj: [
+      { label: "Register your address (Anmeldung) after moving into housing.", href: "/guides/anmeldung-germany-step-by-step" },
+      { label: "Complete first-30-days tasks and keep your FSJ agreement/insurance documents accessible.", href: "/guides/first-30-days-in-germany-checklist" },
+    ],
+  } as Record<RouteKey, ActionItem[]>)[route];
 
-  const nextSteps: ActionItem[] = {
+  const nextSteps = ({
     studies: [
       { label: "If you plan to work after graduation, learn the student-to-job-seeker pathway early.", href: "/guides/student-to-job-seeker-germany" },
       { label: "Keep copies of key documents and track official deadlines from your university and local authority.", href: "/tools/document-checklist" },
@@ -151,7 +176,11 @@ function buildPlan(route: RouteKey, level: GermanLevel, target: TargetStart, cou
       { label: "Before your course ends, confirm which next step you qualify for and what documents it requires.", href: "/guides/after-language-course-next-step" },
       { label: "If studies may be next, review student requirements early; if work/training is next, review that route's rules.", href: "/tools/route-quiz" },
     ],
-  }[route];
+    fsj: [
+      { label: "Plan your next step before the FSJ ends (Ausbildung/studies/other) and verify the legal requirements early.", href: "/guides/fsj-to-ausbildung-or-study-germany" },
+      { label: "Keep certificates, contract records, and proof of your activities for future applications.", href: "/tools/document-checklist" },
+    ],
+  } as Record<RouteKey, ActionItem[]>)[route];
 
   return [
     {
@@ -221,9 +250,9 @@ export function TimelineEstimator() {
               }}
               className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
             >
-              {(Object.keys(routeLabels) as RouteKey[]).map((key) => (
-                <option key={key} value={key}>
-                  {routeLabels[key]}
+              {ROUTE_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
                 </option>
               ))}
             </select>

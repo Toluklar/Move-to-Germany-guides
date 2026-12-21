@@ -38,7 +38,7 @@ export default function ChecklistPage() {
         <section className="rounded-2xl border border-border bg-white p-6">
           <h2 className="text-xl font-semibold text-foreground">1) Choose your route</h2>
           <ul className="mt-4 space-y-3 text-sm text-muted">
-            <Item>Pick a route: <Link className="text-brand underline" href="/routes/studies">Studies</Link>, <Link className="text-brand underline" href="/routes/ausbildung">Ausbildung</Link>, <Link className="text-brand underline" href="/routes/au-pair">Au pair</Link>, or <Link className="text-brand underline" href="/routes/language-course">Language course</Link>.</Item>
+            <Item>Pick a route: <Link className="text-brand underline" href="/routes/studies">Studies</Link>, <Link className="text-brand underline" href="/routes/ausbildung">Ausbildung</Link>, <Link className="text-brand underline" href="/routes/au-pair">Au pair</Link>, <Link className="text-brand underline" href="/routes/language-course">Language course</Link>, or <Link className="text-brand underline" href="/routes/fsj">FSJ</Link>.</Item>
             <Item>Confirm you meet the basic eligibility (qualification, age/placement rules, language, funds).</Item>
             <Item>Read the route guide and the main visa guide for your route.</Item>
           </ul>
