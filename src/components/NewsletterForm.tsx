@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 
@@ -28,8 +28,9 @@ export function NewsletterForm() {
         if (!res.ok) throw new Error("Request failed");
       } else {
         // Netlify Forms fallback (works when deployed on Netlify)
+        // Post to static form-detection file for @netlify/plugin-nextjs v5 compatibility.
         const body = new URLSearchParams({ "form-name": "newsletter", email }).toString();
-        const res = await fetch("/", {
+        const res = await fetch("/__forms.html", {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
           body,
