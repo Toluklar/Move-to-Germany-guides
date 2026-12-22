@@ -87,12 +87,6 @@ export default function EditorialPolicyPage() {
             Some pages contain affiliate links (e.g. language courses, blocked accounts, insurance). If you use them, we may earn a commission at no extra cost to you.
             This does not change our requirement to be accurate. We only recommend services that are relevant to the step you are taking and we label affiliate links as sponsored.
           </p>
-          <ul className="mt-3 list-disc space-y-2 pl-5">
-            <li><strong>Relevance:</strong> partners must map to a real relocation step (visa, language, insurance, housing, documents).</li>
-            <li><strong>No guarantees:</strong> we do not accept or publish ?guaranteed visa/admission/job? claims.</li>
-            <li><strong>Verify before paying:</strong> we direct readers to confirm current prices, terms, and official acceptance with the provider and the responsible German mission.</li>
-            <li><strong>Transparency:</strong> disclosures appear on-page and in our Disclaimer; some links may be plain fallback URLs until tracked programs are approved.</li>
-          </ul>
         </section>
 
         <section className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-900">

@@ -101,11 +101,6 @@ export function BlockedAccountChecker() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950">
-        <p className="font-semibold">Verify the current amount before you pay</p>
-        <p className="mt-1">Blocked-account amounts and accepted proof can change. This tool does <strong>not</strong> guess the current number. Use your official mission checklist and your provider&apos;s current terms before depositing money.</p>
-      </div>
-
       <div className="rounded-2xl border border-border bg-white p-6">
         <div className="grid gap-4 sm:grid-cols-3">
           <label className="block">
@@ -129,15 +124,15 @@ export function BlockedAccountChecker() {
         </div>
 
         <p className="mt-4 text-xs text-muted">
-          You&apos;ll get a personalized verification checklist and official links for your mission. No guessed amounts.
+          This checker does not show a blocked-account amount. It tells you what to verify and where to verify it.
         </p>
 
         <button
           type="button"
           onClick={() => setShow(true)}
-          className="mt-5 inline-flex items-center rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand/30"
+          className="mt-5 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand/30"
         >
-          Show what to verify now
+          Show what to verify
         </button>
       </div>
 

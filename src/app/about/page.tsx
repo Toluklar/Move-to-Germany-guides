@@ -47,14 +47,6 @@ export default function AboutPage() {
           <p>
             Some of our links are affiliate links (for example to language courses, blocked account providers, or insurance). If you sign up through them, we may earn a commission at no extra cost to you. This keeps the guides free. We only recommend services that are relevant to the visa process and we disclose affiliate relationships clearly. See our <Link href="/disclaimer">Disclaimer &amp; Affiliate Disclosure</Link>.
           </p>
-          <h2>How we choose partners and recommendations</h2>
-          <ul>
-            <li><strong>Relevance first:</strong> we only consider services that match a real step in the move-to-Germany process (visa, language, insurance, housing, documents).</li>
-            <li><strong>Official verification:</strong> for visa-critical items (like blocked accounts or insurance), we tell you to confirm current acceptance/terms with the provider and your German mission.</li>
-            <li><strong>No paid rankings:</strong> affiliate compensation does not buy a ?guaranteed? recommendation or a visa outcome. We do not promise approvals.</li>
-            <li><strong>Transparency:</strong> partner links are disclosed and marked as sponsored/affiliate where shown. Some links may be plain fallback URLs until tracking is approved.</li>
-            <li><strong>Compare before you pay:</strong> we encourage readers to compare fees, cancellation terms, support, and official requirements before choosing any provider.</li>
-          </ul>
           <h2>Important disclaimer</h2>
           <p>
             We are not a law firm or immigration authority. Nothing on this site is legal or immigration advice. Always verify requirements with the official authorities before you apply.

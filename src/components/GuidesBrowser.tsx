@@ -1,11 +1,11 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { GuideFrontmatter } from "@/lib/guides";
 
 type RouteFilter = "all" | "studies" | "ausbildung" | "au-pair" | "language-course" | "general";
-type TopicFilter = "all" | "visas" | "money" | "housing" | "documents" | "language" | "arrival" | "next steps" | "professions";
+type TopicFilter = "all" | "visas" | "money" | "housing" | "documents" | "language" | "arrival" | "next steps";
 
 const ROUTE_OPTIONS: { value: RouteFilter; label: string }[] = [
   { value: "all", label: "All routes" },
@@ -19,39 +19,22 @@ const ROUTE_OPTIONS: { value: RouteFilter; label: string }[] = [
 const TOPIC_OPTIONS: { value: TopicFilter; label: string }[] = [
   { value: "all", label: "All topics" },
   { value: "visas", label: "Visas" },
-  { value: "money", label: "Money & funding" },
+  { value: "money", label: "Money" },
   { value: "housing", label: "Housing" },
   { value: "documents", label: "Documents" },
   { value: "language", label: "Language" },
   { value: "arrival", label: "Arrival" },
   { value: "next steps", label: "Next steps" },
-  { value: "professions", label: "Professions" },
 ];
 
 const TOPIC_RULES: { topic: Exclude<TopicFilter, "all">; keywords: string[] }[] = [
   { topic: "visas", keywords: ["visa", "job-seeker", "residence-permit"] },
-  {
-    topic: "money",
-    keywords: ["cost", "blocked-account", "bank-account", "salary", "funding", "scholarship", "sponsorship", "proof-of-financial", "proof-of-funds", "finanz", "stipend", "grant", "work-to-fund", "schufa", "bank-account"],
-  },
-  { topic: "housing", keywords: ["housing", "accommodation", "rent", "wg", "dorm", "flat", "studentenwohnheim", "warm-miete", "kaltmiete"] },
-  {
-    topic: "documents",
-    keywords: ["document", "checklist", "blocked-account", "health-insurance", "insurance", "recognition", "anmeldung", "ielts", "qualifications", "proof-of-financial", "sponsorship", "scholarship", "aps-certificate", "embassy", "verify", "scams"],
-  },
+  { topic: "money", keywords: ["cost", "blocked-account", "bank-account", "salary", "funding"] },
+  { topic: "housing", keywords: ["housing", "accommodation", "rent"] },
+  { topic: "documents", keywords: ["document", "checklist", "blocked-account", "health-insurance", "insurance", "recognition", "anmeldung", "ielts", "qualifications"] },
   { topic: "language", keywords: ["language", "german-course", "learn-german", "ielts"] },
-  {
-    topic: "arrival",
-    keywords: ["first-30-days", "anmeldung", "arrival", "bank-account", "phone-and-transport", "switching-health-insurance", "settle", "schufa", "sim-basics"],
-  },
-  {
-    topic: "next steps",
-    keywords: ["after-", "transition", "next-step", "job-seeker", "skilled-worker", "to-ausbildung", "to-skilled-worker", "to-job-seeker", "winter-vs-summer", "intake"],
-  },
-  {
-    topic: "professions",
-    keywords: ["ausbildung-in-nursing", "ausbildung-in-it", "ausbildung-in-hospitality", "ausbildung-in-logistics", "ausbildung-in-mechatronics", "ausbildung-in-electrical", "ausbildung-in-culinary", "ausbildung-in-automotive", "ausbildung-in-retail", "ausbildung-in-warehouse", "ausbildung-in-dental", "ausbildung-in-hotel-specialist", "ausbildung-in-baker", "ausbildung-in-construction"],
-  },
+  { topic: "arrival", keywords: ["first-30-days", "anmeldung", "arrival", "bank-account", "phone-and-transport", "switching-health-insurance", "settle"] },
+  { topic: "next steps", keywords: ["after-", "transition", "next-step", "job-seeker", "skilled-worker", "to-ausbildung", "to-skilled-worker", "to-job-seeker"] },
 ];
 
 function topicsForGuide(guide: GuideFrontmatter): Exclude<TopicFilter, "all">[] {
@@ -112,7 +95,6 @@ function FilterGroup<T extends string>({
 export function GuidesBrowser({ guides }: { guides: GuideFrontmatter[] }) {
   const [route, setRoute] = useState<RouteFilter>("all");
   const [topic, setTopic] = useState<TopicFilter>("all");
-  const [query, setQuery] = useState("");
 
   const guidesWithTopics = useMemo(
     () => guides.map((guide) => ({ guide, topics: topicsForGuide(guide) })),
@@ -120,20 +102,14 @@ export function GuidesBrowser({ guides }: { guides: GuideFrontmatter[] }) {
   );
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
     return guidesWithTopics.filter(({ guide, topics }) => {
       const routeMatch = route === "all" || guide.route === route;
       const topicMatch = topic === "all" || topics.includes(topic);
-      const searchMatch =
-        q.length === 0 ||
-        `${guide.title} ${guide.description} ${guide.slug} ${(guide.keywords || []).join(" ")}`
-          .toLowerCase()
-          .includes(q);
-      return routeMatch && topicMatch && searchMatch;
+      return routeMatch && topicMatch;
     });
-  }, [guidesWithTopics, route, topic, query]);
+  }, [guidesWithTopics, route, topic]);
 
-  const hasFilters = route !== "all" || topic !== "all" || query.trim().length > 0;
+  const hasFilters = route !== "all" || topic !== "all";
   const resultLabel = filtered.length === 1 ? "guide" : "guides";
 
   return (
@@ -143,7 +119,7 @@ export function GuidesBrowser({ guides }: { guides: GuideFrontmatter[] }) {
           <div>
             <h2 className="text-base font-semibold text-foreground">Find a guide</h2>
             <p className="mt-1 text-sm text-muted">
-              Search by keyword or filter by route and topic.
+              Filter by route or topic to narrow the list.
             </p>
           </div>
           {hasFilters && (
@@ -152,7 +128,6 @@ export function GuidesBrowser({ guides }: { guides: GuideFrontmatter[] }) {
               onClick={() => {
                 setRoute("all");
                 setTopic("all");
-                setQuery("");
               }}
               className="text-sm font-medium text-brand underline underline-offset-2 hover:text-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 rounded"
             >
@@ -160,38 +135,13 @@ export function GuidesBrowser({ guides }: { guides: GuideFrontmatter[] }) {
             </button>
           )}
         </div>
-        <div className="mt-5">
-          <label htmlFor="guide-search" className="text-xs font-semibold uppercase tracking-wide text-muted">
-            Search guides
-          </label>
-          <div className="relative mt-2">
-            <input
-              id="guide-search"
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search e.g. blocked account, APS, Anmeldung, nursing..."
-              className="w-full rounded-xl border border-border bg-background px-4 py-3 pr-10 text-sm text-foreground placeholder:text-muted/80 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded px-1 text-muted hover:text-foreground"
-              >
-                ×
-              </button>
-            )}
-          </div>
-        </div>
         <div className="mt-5 space-y-5">
           <FilterGroup label="Route" options={ROUTE_OPTIONS} value={route} onChange={setRoute} />
           <FilterGroup label="Topic" options={TOPIC_OPTIONS} value={topic} onChange={setTopic} />
         </div>
         <p className="mt-5 text-sm text-muted" aria-live="polite">
           Showing <span className="font-medium text-foreground">{filtered.length}</span> {resultLabel}
-          {hasFilters ? " for the selected search/filters." : "."}
+          {hasFilters ? " for the selected filters." : "."}
         </p>
       </div>
 
@@ -199,14 +149,13 @@ export function GuidesBrowser({ guides }: { guides: GuideFrontmatter[] }) {
         <div className="mt-8 rounded-2xl border border-border bg-white p-8 text-center">
           <h2 className="text-lg font-semibold text-foreground">No guides match these filters</h2>
           <p className="mt-2 text-sm text-muted">
-            Try a different search term, route, or topic.
+            Try a different route or topic, or clear the filters to see all guides.
           </p>
           <button
             type="button"
             onClick={() => {
               setRoute("all");
               setTopic("all");
-              setQuery("");
             }}
             className="mt-4 inline-flex items-center rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { ToolTrustNote } from "@/components/ToolTrustNote";
-import { ToolRelatedGuides } from "@/components/ToolRelatedGuides";
 import { DocumentChecklistGenerator } from "@/components/DocumentChecklistGenerator";
 
 export const metadata: Metadata = {
@@ -18,11 +16,9 @@ export default function DocumentChecklistPage() {
       <p className="mt-3 text-muted">
         Pick your route, country, and stage to get a tailored planning checklist. Use it alongside the exact checklist published by your local German mission — not instead of it.
       </p>
-      <ToolTrustNote />
       <div className="mt-8">
         <DocumentChecklistGenerator />
       </div>
-      <ToolRelatedGuides slugs={["german-embassy-appointment-and-document-checklist-mistakes","aps-certificate-germany-who-needs-it-and-how-to-verify","how-to-verify-a-german-employer-or-admission-and-avoid-scams","uni-assist-vs-direct-application-germany"]} title="Document guides" />
     </div>
   );
 }
