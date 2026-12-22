@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
 :root {
@@ -38,18 +38,18 @@ a { color: inherit; }
 /* Premium hero */
 .hero-surface {
   background:
-    radial-gradient(ellipse 80% 60% at 70% -10%, rgba(16, 185, 129, 0.35), transparent 60%),
-    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(245, 158, 11, 0.18), transparent 60%),
+    linear-gradient(180deg, rgba(11, 26, 20, 0.82) 0%, rgba(15, 38, 29, 0.88) 45%, rgba(15, 31, 25, 0.94) 100%),
+    radial-gradient(ellipse 70% 50% at 75% 0%, rgba(16, 185, 129, 0.18), transparent 60%),
     linear-gradient(180deg, #0b1a14 0%, #10261d 45%, #0f1f19 100%);
 }
 .hero-grid {
   background-image:
-    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 .glow-line {
-  background: linear-gradient(90deg, transparent, rgba(52,211,153,0.7), rgba(251,191,36,0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(52,211,153,0.5), rgba(251,191,36,0.35), transparent);
 }
 .card-lift {
   transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;

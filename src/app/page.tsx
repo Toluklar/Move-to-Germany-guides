@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ROUTES } from "@/data/routes";
 import { getAllGuides } from "@/lib/guides";
 import { NewsletterForm } from "@/components/NewsletterForm";
@@ -15,106 +15,127 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="hero-surface relative overflow-hidden text-white">
-        <div className="absolute inset-x-0 top-0 z-10 flex h-1" aria-hidden="true">
+      <section className="border-b border-border bg-[#f3f8f5]">
+        <div className="flex h-1" aria-hidden="true">
           <span className="flex-1 bg-[#111827]" />
           <span className="flex-1 bg-[#dc2626]" />
           <span className="flex-1 bg-[#f59e0b]" />
         </div>
-        <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="pointer-events-none absolute -top-24 right-[-6rem] h-80 w-80 rounded-full bg-emerald-400/20 blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute bottom-0 left-[-4rem] h-72 w-72 rounded-full bg-amber-300/10 blur-3xl" aria-hidden="true" />
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
+          <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-4 py-1.5 text-sm font-medium text-brand shadow-sm">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+            Independent guides for non-EU nationals
+          </p>
+          <h1 className="mt-6 max-w-4xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl lg:leading-[1.05]">
+            Move to Germany
+            <span className="mt-1 block text-brand">with a plan that holds up.</span>
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">
+            Clear, source-checked guidance for studies, Ausbildung, au pair, or a language course.
+            Know the requirements, the documents, and the next move before you spend money.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a
+              href="#routes"
+              className="inline-flex items-center rounded-xl bg-brand px-7 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-brand-dark"
+            >
+              Choose your route
+              <span className="ml-2" aria-hidden="true">&rarr;</span>
+            </a>
+            <Link
+              href="/guides"
+              className="inline-flex items-center rounded-xl border border-border bg-white px-7 py-3.5 text-base font-semibold text-foreground transition hover:bg-gray-50"
+            >
+              Browse all guides
+            </Link>
+          </div>
 
-        <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-18 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:py-28">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm font-medium text-emerald-100 backdrop-blur">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-              Independent guides for non-EU nationals
-            </p>
-            <h1 className="mt-6 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl lg:leading-[1.05]">
-              Move to Germany
-              <span className="mt-1 block bg-gradient-to-r from-emerald-300 via-emerald-200 to-amber-200 bg-clip-text text-transparent">
-                with a plan that holds up.
-              </span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-200/90">
-              Clear, source-checked guidance for studies, Ausbildung, au pair, or a language course.
-              Know the requirements, the documents, and the next move before you spend money.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-4">
-              <a
-                href="#routes"
-                className="inline-flex items-center rounded-xl bg-emerald-400 px-7 py-3.5 text-base font-semibold text-emerald-950 shadow-lg shadow-emerald-950/20 transition hover:bg-emerald-300"
-              >
-                Choose your route
-                <span className="ml-2" aria-hidden="true">&rarr;</span>
-              </a>
-              <Link
-                href="/guides"
-                className="inline-flex items-center rounded-xl border border-white/20 bg-white/5 px-7 py-3.5 text-base font-semibold text-white backdrop-blur transition hover:bg-white/10"
-              >
-                Browse all guides
-              </Link>
+          <div className="mt-10 grid gap-6 border-t border-emerald-100 pt-6 sm:grid-cols-3 max-w-2xl">
+            <div>
+              <p className="text-2xl font-semibold text-foreground">4</p>
+              <p className="mt-0.5 text-sm text-muted">real routes, explained</p>
             </div>
-
-            <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/10 pt-6 text-sm text-slate-300">
-              <div>
-                <p className="text-2xl font-semibold text-white">4</p>
-                <p className="mt-0.5">real routes, explained</p>
-              </div>
-              <div>
-                <p className="text-2xl font-semibold text-white">87+</p>
-                <p className="mt-0.5">practical guides</p>
-              </div>
-              <div>
-                <p className="text-2xl font-semibold text-white">Official</p>
-                <p className="mt-0.5">sources linked in every guide</p>
-              </div>
+            <div>
+              <p className="text-2xl font-semibold text-foreground">87+</p>
+              <p className="mt-0.5 text-sm text-muted">practical guides</p>
             </div>
-
-            <div className="mt-6 flex flex-wrap gap-2 text-xs text-slate-300">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5"><span className="text-emerald-300" aria-hidden="true">?</span>Last-reviewed dates</span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5"><span className="text-emerald-300" aria-hidden="true">?</span>Official sources linked</span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5"><span className="text-emerald-300" aria-hidden="true">?</span>No visa guarantees</span>
+            <div>
+              <p className="text-2xl font-semibold text-foreground">Official</p>
+              <p className="mt-0.5 text-sm text-muted">sources linked in every guide</p>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-2xl shadow-black/20 backdrop-blur sm:p-8">
-            <div className="flex items-center justify-between gap-4">
-              <h2 className="text-lg font-semibold text-white">Pick a route</h2>
-              <span className="rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-semibold text-emerald-200">Start here</span>
-            </div>
-            <ul className="mt-5 space-y-3">
-              {ROUTES.map((r) => (
-                <li key={r.slug}>
-                  <Link
-                    href={r.href}
-                    className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-emerald-300/40 hover:bg-white/[0.08]"
-                  >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-xl" aria-hidden="true">
-                      {r.icon}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="font-semibold text-white group-hover:text-emerald-200 transition-colors">{r.shortTitle}</p>
-                      <p className="mt-0.5 text-sm text-slate-300">{r.tagline}</p>
-                    </div>
-                    <span className="text-slate-400 transition group-hover:translate-x-1 group-hover:text-emerald-200" aria-hidden="true">&rarr;</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-5 space-y-2 text-sm text-slate-300">
-
-              <p>
-                Need proof of funds?{" "}
-                <Link href="/tools/blocked-account-checker" className="font-medium text-amber-200 underline decoration-amber-200/40 underline-offset-4 hover:text-amber-100">
-                  Verify the current blocked-account amount first
-                </Link>.
-              </p>
-            </div>
+          <div className="mt-6 flex flex-wrap gap-2 text-xs text-muted">
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3 py-1.5"><span className="text-brand" aria-hidden="true">?</span>Last-reviewed dates</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3 py-1.5"><span className="text-brand" aria-hidden="true">?</span>Official sources linked</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3 py-1.5"><span className="text-brand" aria-hidden="true">?</span>No visa guarantees</span>
           </div>
         </div>
-        <div className="glow-line h-px w-full" aria-hidden="true" />
+      </section>
+
+      {/* Category: 4 focus points */}
+      <section className="border-b border-border bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">Category</p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Choose your route</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-7 text-muted">Four clear pathways for non-EU nationals. Pick the one that matches your goal, then follow the guide and checklist.</p>
+            </div>
+            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-brand">4 focus points</span>
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {ROUTES.map((r, i) => (
+              <Link
+                key={r.slug}
+                href={r.href}
+                className="card-lift group flex h-full flex-col rounded-2xl border border-border bg-[#fbfcfa] p-6 hover:border-emerald-200"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-xl ring-1 ring-emerald-100" aria-hidden="true">
+                    {r.icon}
+                  </span>
+                  <span className="text-xs font-semibold tracking-[0.16em] text-muted">0{i + 1}</span>
+                </div>
+                <p className="mt-4 text-lg font-semibold text-foreground group-hover:text-brand transition-colors">{r.shortTitle}</p>
+                <p className="mt-2 flex-1 text-sm leading-6 text-muted">{r.tagline}</p>
+                <span className="mt-4 inline-flex items-center text-sm font-semibold text-brand">
+                  Explore route <span className="ml-2 transition group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-950">
+            <p>
+              <span className="font-semibold">Before you pay:</span>{" "}
+              Verify the current blocked-account / proof-of-funds requirement with official sources.{" "}
+              <Link href="/tools/blocked-account-checker" className="font-medium text-brand underline decoration-emerald-300 underline-offset-4 hover:text-brand-dark">
+                Open the blocked-account checker
+              </Link>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Category nav */}
+      <section className="border-b border-border bg-[#f7f8f6]">
+        <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mr-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted">On this page:</span>
+            {[
+              { href: "#routes", label: "Route details" },
+              { href: "#how-it-works", label: "Start here" },
+              { href: "#latest-guides", label: "Latest guides" },
+              { href: "#checklist", label: "Free checklist" },
+            ].map((c) => (
+              <a key={c.href} href={c.href} className="inline-flex items-center rounded-full border border-border bg-white px-4 py-2 text-sm font-medium text-foreground hover:border-emerald-200 hover:bg-emerald-50 hover:text-brand transition-colors">
+                {c.label}
+              </a>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Trust strip */}
@@ -138,7 +159,7 @@ export default function Home() {
       <section id="routes" className="scroll-mt-20 border-b border-border bg-white">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">The 4 main routes</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">Category · Routes</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Pick the path that matches your goal
             </h2>
@@ -192,7 +213,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">Start here</p>
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">Category · Start here</p>
               <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">A smart first move beats a rushed one.</h2>
             </div>
             <p className="max-w-2xl text-lg leading-8 text-muted">
@@ -228,11 +249,11 @@ export default function Home() {
       </section>
 
       {/* Latest guides */}
-      <section className="border-b border-border bg-white">
+      <section id="latest-guides" className="scroll-mt-20 border-b border-border bg-white">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">Latest guides</p>
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">Category · Latest guides</p>
               <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Practical answers, built for real decisions.</h2>
             </div>
             <Link href="/guides" className="inline-flex items-center rounded-xl border border-border px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-gray-50 transition-colors">
@@ -261,12 +282,12 @@ export default function Home() {
       </section>
 
       {/* Newsletter / lead magnet */}
-      <section className="relative overflow-hidden bg-[#0f1f19] text-white">
+      <section id="checklist" className="scroll-mt-20 relative overflow-hidden bg-[#0f1f19] text-white">
         <div className="pointer-events-none absolute inset-0 hero-grid opacity-60" aria-hidden="true" />
         <div className="pointer-events-none absolute right-0 top-0 h-72 w-72 rounded-full bg-emerald-400/15 blur-3xl" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:items-center">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-200">Free checklist</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-200">Category · Free checklist</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Get the Germany move checklist</h2>
             <p className="mt-5 max-w-xl text-lg leading-8 text-slate-200/90">
               A simple checklist covering documents, blocked account, insurance, and embassy prep — plus our best new guides. No spam, unsubscribe anytime.
