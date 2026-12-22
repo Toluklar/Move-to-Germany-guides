@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { SITE_NAME, CONTACT_EMAIL } from "@/lib/site";
 import { ROUTES } from "@/data/routes";
 
@@ -36,7 +36,6 @@ export function Footer() {
             <h3 className="text-sm font-semibold text-white">Resources</h3>
             <ul className="mt-3 space-y-2 text-sm">
               <li><Link href="/guides" className="text-slate-300 hover:text-white transition-colors">All guides</Link></li>
-              <li><Link href="/tools/route-quiz" className="text-slate-300 hover:text-white transition-colors">Route quiz</Link></li>
               <li><Link href="/tools/cost-calculator" className="text-slate-300 hover:text-white transition-colors">Cost calculator</Link></li>
               <li><Link href="/tools/blocked-account-checker" className="text-slate-300 hover:text-white transition-colors">Blocked account checker</Link></li>
               <li><Link href="/tools/timeline-estimator" className="text-slate-300 hover:text-white transition-colors">Timeline estimator</Link></li>

@@ -286,7 +286,6 @@ export default async function GuidePage({ params }: Props) {
             <div className="rounded-2xl border border-border bg-white p-5">
               <h2 className="text-base font-semibold text-foreground">Planning tools</h2>
               <ul className="mt-3 space-y-2 text-sm">
-                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/tools/route-quiz">Which route fits you?</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/tools/document-checklist">Document checklist generator</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/tools/blocked-account-checker">Blocked account checker</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/tools/timeline-estimator">Timeline estimator</Link></li>

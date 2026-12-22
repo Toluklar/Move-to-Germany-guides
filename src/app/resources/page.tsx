@@ -79,7 +79,6 @@ const groups = [
       { name: "Blocked account providers (compare)", href: "/guides/best-blocked-account-for-german-visa", note: "Our comparison guide (Expatrio/Fintiba/Coracle)." },
       { name: "Health insurance for visa (guide)", href: "/guides/health-insurance-for-german-visa", note: "What kind of insurance you need and when." },
       { name: "German courses (compare)", href: "/guides/best-german-language-courses-online", note: "Lingoda/Preply and how to choose." },
-      { name: "Route quiz", href: "/tools/route-quiz", note: "Find which Germany route fits your situation." },
       { name: "Timeline estimator", href: "/tools/timeline-estimator", note: "Plan your move sequence without guessed processing times." },
     ],
   },

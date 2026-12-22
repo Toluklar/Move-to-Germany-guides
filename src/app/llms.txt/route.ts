@@ -26,7 +26,6 @@ export function GET() {
   lines.push("## Start here");
   lines.push("");
   lines.push(`- [Home](${absoluteUrl("/")}): Overview of the four routes to Germany.`);
-  lines.push(`- [Route quiz](${absoluteUrl("/tools/route-quiz")}): Find which route fits your situation.`);
   lines.push(`- [Guides](${absoluteUrl("/guides")}): Browse all guides by topic.`);
   lines.push(`- [Glossary](${absoluteUrl("/glossary")}): Plain-English visa and arrival terms.`);
   lines.push(`- [Official resources](${absoluteUrl("/resources")}): Verified government and official portals.`);

@@ -32,7 +32,7 @@ export default function GuidesPage() {
               Clear, honest answers on visas, requirements, costs, and paperwork ? written for non-EU applicants. Every guide links to official sources.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/tools/route-quiz" className="inline-flex items-center rounded-xl bg-emerald-400 px-5 py-3 text-sm font-semibold text-emerald-950 shadow-lg shadow-emerald-950/20 transition hover:bg-emerald-300">Not sure? Take the route quiz</Link>
+              <Link href="/guides" className="inline-flex items-center rounded-xl bg-emerald-400 px-5 py-3 text-sm font-semibold text-emerald-950 shadow-lg shadow-emerald-950/20 transition hover:bg-emerald-300">Browse all guides</Link>
               <Link href="/tools/document-checklist" className="inline-flex items-center rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10">Build a document checklist</Link>
               <Link href="/glossary" className="inline-flex items-center rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10">Visa glossary</Link>
             </div>
