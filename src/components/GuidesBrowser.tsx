@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { GuideFrontmatter } from "@/lib/guides";
 
-type RouteFilter = "all" | "studies" | "ausbildung" | "au-pair" | "language-course" | "fsj" | "general";
+type RouteFilter = "all" | "studies" | "ausbildung" | "au-pair" | "language-course" | "general";
 type TopicFilter = "all" | "visas" | "money" | "housing" | "documents" | "language" | "arrival" | "next steps" | "professions";
 
 const ROUTE_OPTIONS: { value: RouteFilter; label: string }[] = [
@@ -13,7 +13,6 @@ const ROUTE_OPTIONS: { value: RouteFilter; label: string }[] = [
   { value: "ausbildung", label: "Ausbildung" },
   { value: "au-pair", label: "Au pair" },
   { value: "language-course", label: "Language course" },
-  { value: "fsj", label: "FSJ" },
   { value: "general", label: "General" },
 ];
 
@@ -68,7 +67,6 @@ const routeLabels: Record<string, string> = {
   ausbildung: "Ausbildung",
   "au-pair": "Au pair",
   "language-course": "Language course",
-  fsj: "FSJ",
   general: "General",
 };
 

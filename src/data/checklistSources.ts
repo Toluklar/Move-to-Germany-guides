@@ -1,4 +1,4 @@
-export type ChecklistRoute = "studies" | "ausbildung" | "au-pair" | "language-course" | "fsj";
+export type ChecklistRoute = "studies" | "ausbildung" | "au-pair" | "language-course";
 export type ChecklistCountry =
   | "india"
   | "nigeria"
@@ -18,7 +18,6 @@ export const ROUTE_OPTIONS: { value: ChecklistRoute; label: string }[] = [
   { value: "ausbildung", label: "Ausbildung (vocational training)" },
   { value: "au-pair", label: "Au pair" },
   { value: "language-course", label: "Language course" },
-  { value: "fsj", label: "FSJ (voluntary social year)" },
 ];
 
 export const COUNTRY_OPTIONS: { value: ChecklistCountry; label: string }[] = [

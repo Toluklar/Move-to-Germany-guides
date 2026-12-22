@@ -8,7 +8,7 @@ const errors = [];
 const warns = [];
 
 const required = ['title','description','slug','route','publishedAt','updatedAt','lastReviewed','author','readingTime','keywords','faq'];
-const allowedRoutes = new Set(['studies','ausbildung','au-pair','language-course','fsj','general']);
+const allowedRoutes = new Set(['studies','ausbildung','au-pair','language-course','general']);
 
 function fmVal(text, key){
   const m = text.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'));
@@ -43,7 +43,7 @@ for (const file of files) {
     if (p.includes('//')) errors.push(`${file}: malformed internal link ${p} (double slash)`);
     if (!/^\/(?:tools|routes|guides|checklist|resources|about|contact|disclaimer|privacy-policy|imprint|editorial-policy|glossary)(?:\/|$)/.test(p)) continue;
     if (p.startsWith('/guides/')) continue;
-    if (/^\/routes\/(studies|ausbildung|au-pair|language-course|fsj)$/.test(p)) continue; // dynamic route pages
+    if (/^\/routes\/(studies|ausbildung|au-pair|language-course)$/.test(p)) continue; // dynamic route pages
     const candidates = [
       path.join(root, 'src', 'app', p.replace(/^\//,''), 'page.tsx'),
       path.join(root, 'src', 'app', p.replace(/^\//,''), 'page.mdx'),

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { COUNTRY_OPTIONS, COUNTRY_SOURCES, type ChecklistCountry } from "@/data/checklistSources";
 
-type RouteKey = "studies" | "ausbildung" | "au-pair" | "language-course" | "fsj";
+type RouteKey = "studies" | "ausbildung" | "au-pair" | "language-course";
 
 const routes: Record<RouteKey, { title: string; href: string; why: string; next: { label: string; href: string }[] }> = {
   studies: {
@@ -45,16 +45,6 @@ const routes: Record<RouteKey, { title: string; href: string; why: string; next:
       { label: "Best German courses", href: "/guides/best-german-language-courses-online" },
     ],
   },
-  fsj: {
-    title: "FSJ (Freiwilliges Soziales Jahr)",
-    href: "/routes/fsj",
-    why: "You want structured voluntary social work in Germany with a confirmed placement and a realistic plan for costs and next steps.",
-    next: [
-      { label: "FSJ visa requirements", href: "/guides/fsj-visa-requirements-germany" },
-      { label: "How to find an FSJ placement", href: "/guides/how-to-find-fsj-placement-germany" },
-      { label: "After FSJ: next steps", href: "/guides/fsj-to-ausbildung-or-study-germany" },
-    ],
-  },
 };
 
 type Q = { id: string; text: string; options: { label: string; scores: Partial<Record<RouteKey, number>> }[] };
@@ -64,11 +54,10 @@ const questions: Q[] = [
     { label: "Learn a skilled trade and earn a salary", scores: { ausbildung: 3 } },
     { label: "Live with a host family and improve German", scores: { "au-pair": 3 } },
     { label: "Focus on learning German first", scores: { "language-course": 3 } },
-    { label: "Do structured voluntary work (FSJ/BFD)", scores: { fsj: 3, "au-pair": 1 } },
   ]},
   { id: "german", text: "Your current German level?", options: [
     { label: "A0–A1 (beginner)", scores: { "language-course": 2, "au-pair": 1 } },
-    { label: "A2–B1", scores: { ausbildung: 2, "language-course": 1, "au-pair": 1, fsj: 1 } },
+    { label: "A2–B1", scores: { ausbildung: 2, "language-course": 1, "au-pair": 1 } },
     { label: "B2 or higher", scores: { ausbildung: 2, studies: 2 } },
     { label: "I prefer an English-taught program", scores: { studies: 3 } },
   ]},
@@ -76,14 +65,12 @@ const questions: Q[] = [
     { label: "I need to earn a salary while training", scores: { ausbildung: 3 } },
     { label: "I can show savings/blocked account or sponsor", scores: { studies: 2, "language-course": 2 } },
     { label: "Host family support (au pair) fits me", scores: { "au-pair": 3 } },
-    { label: "I can cover basic costs (voluntary service terms vary)", scores: { fsj: 2 } },
-    { label: "Not sure yet", scores: { "language-course": 1, ausbildung: 1, fsj: 1 } },
+    { label: "Not sure yet", scores: { "language-course": 1, ausbildung: 1 } },
   ]},
   { id: "age", text: "Which describes you best?", options: [
     { label: "I have/plan a school or bachelor degree for university", scores: { studies: 2 } },
     { label: "I want practical work experience, degree not required", scores: { ausbildung: 2 } },
-    { label: "I’m 18–26 and want cultural exchange / childcare experience", scores: { "au-pair": 2 } },
-    { label: "I want a social voluntary year with a confirmed placement", scores: { fsj: 3 } },
+    { label: "I’m young and want cultural exchange/childcare experience", scores: { "au-pair": 2 } },
     { label: "I need time to decide my long-term path", scores: { "language-course": 2 } },
   ]},
 ];
@@ -94,7 +81,7 @@ export function RouteQuiz() {
   const [show, setShow] = useState(false);
 
   const score = useMemo(() => {
-    const s: Record<RouteKey, number> = { studies: 0, ausbildung: 0, "au-pair": 0, "language-course": 0, fsj: 0 };
+    const s: Record<RouteKey, number> = { studies: 0, ausbildung: 0, "au-pair": 0, "language-course": 0 };
     questions.forEach((q) => {
       const idx = answers[q.id];
       if (idx === undefined) return;

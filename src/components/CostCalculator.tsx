@@ -45,7 +45,6 @@ export function CostCalculator() {
               <option value="ausbildung">Ausbildung</option>
               <option value="studies">Studies</option>
               <option value="language-course">Language course</option>
-              <option value="fsj">FSJ (voluntary social year)</option>
               <option value="au-pair">Au pair</option>
             </select>
           </label>
@@ -81,7 +80,6 @@ export function CostCalculator() {
             {route === "ausbildung" && <li>You may receive a training salary. Compare it against local rent instead of assuming a fixed budget.</li>}
             {route === "studies" && <li>Confirm tuition, semester fees, and proof-of-funds rules for your university and mission.</li>}
             {route === "language-course" && <li>Course fees plus living costs are usually the biggest upfront items. Confirm what the provider includes.</li>}
-            {route === "fsj" && <li>FSJ terms vary by provider. Confirm in writing whether accommodation, meals, or pocket money are included and budget for the gap.</li>}
             {route === "au-pair" && <li>Room and board may be provided; check pocket money, insurance, and travel costs separately.</li>}
             <li>
               <Link className="text-brand underline" href="/guides/blocked-account-amount-germany-2026">Blocked-amount guide</Link>

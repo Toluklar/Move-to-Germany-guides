@@ -74,15 +74,6 @@ const groups = [
     ],
   },
   {
-    title: "FSJ (voluntary social year) planning",
-    items: [
-      { name: "FSJ visa requirements (guide)", href: "/guides/fsj-visa-requirements-germany", note: "Planning checklist for non-EU applicants (verify with official sources)." },
-      { name: "How to find an FSJ placement", href: "/guides/how-to-find-fsj-placement-germany", note: "How to evaluate providers/placements and avoid scams." },
-      { name: "BAFzA: FSJ/FÖJ official information", href: "https://www.bafza.de/engagement-und-aktionen/freiwilligendienste/freiwilliges-soziales-und-freiwilliges-oekologisches-jahr", note: "Official German program information (FSJ/FÖJ)." },
-      { name: "BMBFSFJ: Jugendfreiwilligendienste", href: "https://www.bmbfsfj.bund.de/bmbfsfj/themen/engagement-und-gesellschaft/freiwilligendienste/jugendfreiwilligendienste", note: "Official ministry overview of youth voluntary services." },
-    ],
-  },
-  {
     title: "Practical planning (compare before using)",
     items: [
       { name: "Blocked account providers (compare)", href: "/guides/best-blocked-account-for-german-visa", note: "Our comparison guide (Expatrio/Fintiba/Coracle)." },

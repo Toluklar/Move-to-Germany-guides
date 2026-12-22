@@ -7,7 +7,6 @@ const topicLabels: Record<string, string> = {
   ausbildung: "Ausbildung & vocational training",
   "au-pair": "Au pair",
   "language-course": "German language course",
-  fsj: "FSJ (voluntary social year)",
   general: "General moving, money, housing & arrival",
 };
 
@@ -26,7 +25,7 @@ export function GET() {
 
   lines.push("## Start here");
   lines.push("");
-  lines.push(`- [Home](${absoluteUrl("/")}): Overview of routes to Germany (studies, Ausbildung, au pair, language course, FSJ).`);
+  lines.push(`- [Home](${absoluteUrl("/")}): Overview of the four routes to Germany.`);
   lines.push(`- [Route quiz](${absoluteUrl("/tools/route-quiz")}): Find which route fits your situation.`);
   lines.push(`- [Guides](${absoluteUrl("/guides")}): Browse all guides by topic.`);
   lines.push(`- [Glossary](${absoluteUrl("/glossary")}): Plain-English visa and arrival terms.`);

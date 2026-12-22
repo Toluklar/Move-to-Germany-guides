@@ -40,7 +40,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function pickAffiliateCategory(slug: string, route: string): "language" | "blocked-account" | "insurance" | "housing" | "money" | null {
   if (slug.includes("blocked-account") || slug.includes("proof-of-financial") || slug.includes("sponsorship")) return "blocked-account";
   if (slug.includes("health-insurance") || slug.includes("insurance")) return "insurance";
-  // FSJ has no dedicated affiliate category; avoid irrelevant product boxes.
   if (slug.includes("learn-german") || route === "language-course" || slug.includes("language")) return "language";
   if (slug.includes("housing") || slug.includes("accommodation") || slug.includes("rent")) return "housing";
   if (slug.includes("bank-account") || slug.includes("schufa")) return "money";
