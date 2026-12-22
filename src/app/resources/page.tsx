@@ -34,11 +34,52 @@ const groups = [
     ],
   },
   {
+    title: "Money, funding & proof of funds",
+    items: [
+      { name: "DAAD - Scholarships & funding", href: "https://www.daad.de/en/studying-in-germany/scholarships/", note: "Official scholarship and funding database for study in Germany." },
+      { name: "DAAD - Costs of education and living", href: "https://www.daad.de/en/studying-in-germany/living-in-germany/finances/", note: "Official overview of typical student costs." },
+      { name: "Proof of financial resources (guide)", href: "/guides/proof-of-financial-resources-germany-visa", note: "Compare blocked account, sponsorship, scholarship, and contract options." },
+      { name: "Blocked account checker", href: "/tools/blocked-account-checker", note: "Verify what to check before opening a blocked account (no guessed amounts)." },
+    ],
+  },
+  {
+    title: "Decision guides & newcomer setup",
+    items: [
+      { name: "Proof of funds by route", href: "/guides/blocked-account-vs-other-proof-of-funds-options-by-route", note: "Compare blocked account, sponsorship, and other proof-of-funds options by route." },
+      { name: "uni-assist vs direct application", href: "/guides/uni-assist-vs-direct-application-germany", note: "Check whether a university uses an application service or direct applications." },
+      { name: "APS certificate basics", href: "/guides/aps-certificate-germany-who-needs-it-and-how-to-verify", note: "Who may need APS and how to verify with official sources." },
+      { name: "Warmmiete vs Kaltmiete", href: "/guides/warm-miete-vs-kaltmiete-germany-rent-deposit-contract-basics", note: "Rent, deposit, and contract basics for newcomers." },
+      { name: "SCHUFA, bank & SIM basics", href: "/guides/schufa-german-bank-account-sim-basics-for-newcomers", note: "Set up after arrival without guessing what providers require." },
+      { name: "Visa glossary", href: "/glossary", note: "Plain-English definitions of common German moving terms." },
+    ],
+  },
+  {
+    title: "Trust & verification",
+    items: [
+      { name: "Verify employers & admission", href: "/guides/how-to-verify-a-german-employer-or-admission-and-avoid-scams", note: "Scam red flags and safe verification steps." },
+      { name: "Embassy appointment mistakes", href: "/guides/german-embassy-appointment-and-document-checklist-mistakes", note: "Common document and appointment problems to avoid." },
+      { name: "Family reunification basics", href: "/guides/family-reunification-basics-for-german-citizens-and-residents", note: "Careful overview of spouse/children vs parent rules; verify locally." },
+      { name: "Tax ID (IdNr) after Anmeldung", href: "/guides/tax-id-germany-after-anmeldung", note: "What the IdNr is, how it usually arrives, and what to do if it does not." },
+      { name: "Ausl?nderbeh?rde appointment basics", href: "/guides/auslaenderbehoerde-residence-permit-appointment-basics", note: "How to prepare for a residence-permit appointment after arrival." },
+    ],
+  },
+  {
+    title: "Language course planning",
+    items: [
+      { name: "Language course visa requirements", href: "/guides/german-language-course-visa-requirements", note: "Requirements, documents, proof of funds, and switching cautions." },
+      { name: "Course types & intensity", href: "/guides/german-language-course-types-and-intensity", note: "How to choose a course that matches mission checklist expectations." },
+      { name: "Work/study rules during a language course", href: "/guides/work-and-study-rules-during-german-language-course", note: "What to verify before working, interning, or studying." },
+      { name: "After a language course: next step", href: "/guides/after-language-course-next-step", note: "Plan the move to studies, Studienkolleg, or Ausbildung." },
+      { name: "DeutschPraxis (external practice app)", href: "https://toluklar-deutsch-praxis.netlify.app", note: "Situation-based German practice (A1-C2) for life in Germany. External app with its own terms/privacy." },
+    ],
+  },
+  {
     title: "Practical planning (compare before using)",
     items: [
       { name: "Blocked account providers (compare)", href: "/guides/best-blocked-account-for-german-visa", note: "Our comparison guide (Expatrio/Fintiba/Coracle)." },
       { name: "Health insurance for visa (guide)", href: "/guides/health-insurance-for-german-visa", note: "What kind of insurance you need and when." },
       { name: "German courses (compare)", href: "/guides/best-german-language-courses-online", note: "Lingoda/Preply and how to choose." },
+      { name: "Timeline estimator", href: "/tools/timeline-estimator", note: "Plan your move sequence without guessed processing times." },
     ],
   },
 ];

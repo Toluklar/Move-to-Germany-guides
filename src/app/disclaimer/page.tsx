@@ -37,6 +37,12 @@ export default function DisclaimerPage() {
           <p>
             Affiliate relationships help support the site and keep our guides free. We aim to recommend only services that are relevant and useful for people moving to Germany, but you should always compare options and make your own decision. Affiliate compensation does not change our commitment to accurate, honest information.
           </p>
+          <h2>How we choose partner links</h2>
+          <ul>
+            <li>We prioritize relevance to a real visa/relocation step and clear, verifiable provider information.</li>
+            <li>We do not accept payment for guaranteed outcomes, visa approvals, or misleading claims.</li>
+            <li>We encourage you to verify current prices, terms, and official acceptance before paying any provider.</li>
+          </ul>
           <h2>External links</h2>
           <p>
             This site links to external websites we do not control. We are not responsible for their content, availability, or practices.

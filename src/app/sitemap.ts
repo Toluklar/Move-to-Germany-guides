@@ -1,4 +1,4 @@
-﻿import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { getAllGuides } from "@/lib/guides";
 import { ROUTES } from "@/data/routes";
@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/guides",
     "/tools",
-    "/tools/route-quiz",
     "/tools/cost-calculator",
     "/tools/document-checklist",
     "/tools/blocked-account-checker",
@@ -21,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy-policy",
     "/imprint",
     "/editorial-policy",
+    "/glossary",
   ].map((p) => ({
     url: `${SITE_URL}${p}`,
     lastModified: new Date(),

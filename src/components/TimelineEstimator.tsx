@@ -149,7 +149,7 @@ function buildPlan(route: RouteKey, level: GermanLevel, target: TargetStart, cou
     ],
     "language-course": [
       { label: "Before your course ends, confirm which next step you qualify for and what documents it requires.", href: "/guides/after-language-course-next-step" },
-      { label: "If studies may be next, review student requirements early; if work/training is next, review that route's rules.", href: "/tools/route-quiz" },
+      { label: "If studies may be next, review student requirements early; if work/training is next, review that route's rules.", href: "/guides" },
     ],
   }[route];
 
