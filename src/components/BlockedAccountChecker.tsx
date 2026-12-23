@@ -5,13 +5,14 @@ import { useMemo, useState } from "react";
 import { PrintButton } from "@/components/PrintButton";
 import { COUNTRY_OPTIONS, COUNTRY_SOURCES, type ChecklistCountry } from "@/data/checklistSources";
 
-type RouteKey = "studies" | "ausbildung" | "language-course" | "job-seeker-other";
+type RouteKey = "studies" | "ausbildung" | "language-course" | "fsj-bfd" | "job-seeker-other";
 type FundingPath = "blocked-account" | "salary-contract" | "sponsorship" | "not-sure";
 
 const ROUTE_OPTIONS: { value: RouteKey; label: string }[] = [
   { value: "studies", label: "Student visa / studies" },
   { value: "ausbildung", label: "Ausbildung / vocational training" },
   { value: "language-course", label: "Language course visa" },
+  { value: "fsj-bfd", label: "FSJ / BFD (voluntary service)" },
   { value: "job-seeker-other", label: "Job seeker / other (check mission)" },
 ];
 
@@ -69,6 +70,18 @@ export function BlockedAccountChecker() {
       routeSpecific.push("Confirm the proof-of-funds amount for your course duration, not a generic student figure.");
       routeSpecific.push("Check whether course fees already paid reduce or change the proof you need to show.");
       routeSpecific.push("Confirm that your course booking and financial proof cover the same period.");
+    }
+
+    if (route === "fsj-bfd") {
+      routeSpecific.push("Confirm the exact proof-of-funds requirement on your local mission checklist for voluntary service (FSJ/BFD). Requirements can vary by case and mission.");
+      routeSpecific.push("Do not assume a blocked account is required or accepted. Use only the evidence type your mission instructions specify.");
+      routeSpecific.push("Keep your signed FSJ/BFD agreement and written details of pocket money/benefits, because they may affect what you need to show.");
+    }
+
+    if (route === "fsj-bfd") {
+      routeSpecific.push("Confirm the exact proof-of-funds requirement on your local mission checklist for voluntary service (FSJ/BFD). Requirements can vary by case and mission.");
+      routeSpecific.push("Do not assume a blocked account is required or accepted. Use only the evidence type your mission instructions specify.");
+      routeSpecific.push("Keep your signed FSJ/BFD agreement and written details of pocket money/benefits, because they may affect what you need to show.");
     }
     if (route === "job-seeker-other") {
       routeSpecific.push("Use the exact visa category name from your mission checklist; proof-of-funds rules can differ by category.");

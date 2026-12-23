@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { COUNTRY_OPTIONS, COUNTRY_SOURCES, type ChecklistCountry } from "@/data/checklistSources";
 
-type RouteKey = "studies" | "ausbildung" | "au-pair" | "language-course";
+type RouteKey = "studies" | "ausbildung" | "au-pair" | "language-course" | "fsj-bfd";
 type GermanLevel = "none-a1" | "a2" | "b1" | "b2-plus" | "unsure";
 type TargetStart = "within-3-months" | "within-6-months" | "next-year";
 
@@ -15,6 +15,7 @@ const routeLabels: Record<RouteKey, string> = {
   ausbildung: "Ausbildung (vocational training)",
   "au-pair": "Au pair",
   "language-course": "German language course",
+  "fsj-bfd": "FSJ / BFD voluntary service",
 };
 
 const targetLabels: Record<TargetStart, string> = {
@@ -54,8 +55,11 @@ function buildPlan(route: RouteKey, level: GermanLevel, target: TargetStart, cou
     if (route === "au-pair") {
       return { label: "Build basic German (commonly at least A1) and confirm the level your host family and mission expect.", href: "/guides/au-pair-visa-requirements-2026" };
     }
-    // language-course
-    return { label: "Choose a course level that matches your current skills and confirm the provider's placement and attendance rules.", href: "/guides/best-german-language-courses-online" };
+    if (route === "language-course") {
+      return { label: "Choose a course level that matches your current skills and confirm the provider's placement and attendance rules.", href: "/guides/best-german-language-courses-online" };
+    }
+    // fsj-bfd
+    return { label: "Confirm the German level expected by your FSJ/BFD placement and mission. Many roles need practical basic German; improve it early and get expectations in writing.", href: "/guides/fsj-bfd-voluntary-service-germany-guide" };
   })();
 
   const routeResearch: ActionItem[] = {
@@ -74,6 +78,10 @@ function buildPlan(route: RouteKey, level: GermanLevel, target: TargetStart, cou
     "language-course": [
       { label: "Review the language-course visa route and the limits/conditions that apply.", href: "/guides/german-language-course-visa-requirements" },
       { label: "Plan what comes after the course so your next step is realistic.", href: "/guides/after-language-course-next-step" },
+    ],
+    "fsj-bfd": [
+      { label: "Understand FSJ/BFD basics and confirm it is a voluntary service (not regular employment).", href: "/guides/fsj-bfd-voluntary-service-germany-guide" },
+      { label: "Check your local mission's voluntary-service checklist and the provider's eligibility rules before applying.", href: mission.href, external: true },
     ],
   }[route];
 
@@ -94,6 +102,10 @@ function buildPlan(route: RouteKey, level: GermanLevel, target: TargetStart, cou
       { label: "Book an intensive course that meets visa requirements and keep the confirmation/invoice.", href: "/guides/german-language-course-visa-requirements" },
       { label: "Check attendance, weekly hours, and payment terms directly with the provider.", href: "/guides/best-german-language-courses-online" },
     ],
+    "fsj-bfd": [
+      { label: "Secure a written FSJ/BFD placement agreement with role, dates, supervision, and benefit details.", href: "/guides/fsj-bfd-voluntary-service-germany-guide" },
+      { label: "Keep provider contact details and contract copies ready for the visa application.", href: "/tools/document-checklist" },
+    ],
   }[route];
 
   const proofAction: ActionItem[] = {
@@ -112,6 +124,10 @@ function buildPlan(route: RouteKey, level: GermanLevel, target: TargetStart, cou
     "language-course": [
       { label: "Plan proof of funds and course payment evidence. Confirm the current requirement with your mission/provider; do not rely on old figures.", href: "/guides/blocked-account-germany" },
       { label: "Arrange health insurance that covers your planned stay and visa application needs.", href: "/guides/health-insurance-for-german-visa" },
+    ],
+    "fsj-bfd": [
+      { label: "Confirm insurance, pocket money/benefits, and any costs you must cover yourself (travel, housing gap, first month).", href: "/guides/fsj-bfd-voluntary-service-germany-guide" },
+      { label: "If the mission requires proof of funds, use the mission checklist as the source of truth.", href: "/tools/blocked-account-checker" },
     ],
   }[route];
 
@@ -132,6 +148,10 @@ function buildPlan(route: RouteKey, level: GermanLevel, target: TargetStart, cou
       { label: "Register your address (Anmeldung) after moving into housing.", href: "/guides/anmeldung-germany-step-by-step" },
       { label: "Use the first-30-days checklist and prepare your next immigration/education step early.", href: "/guides/first-30-days-in-germany-checklist" },
     ],
+    "fsj-bfd": [
+      { label: "Register your address (Anmeldung) and complete local onboarding/insurance steps.", href: "/guides/anmeldung-germany-step-by-step" },
+      { label: "Keep your service agreement and residence documents organized for any next-step application.", href: "/guides/first-30-days-in-germany-checklist" },
+    ],
   }[route];
 
   const nextSteps: ActionItem[] = {
@@ -150,6 +170,10 @@ function buildPlan(route: RouteKey, level: GermanLevel, target: TargetStart, cou
     "language-course": [
       { label: "Before your course ends, confirm which next step you qualify for and what documents it requires.", href: "/guides/after-language-course-next-step" },
       { label: "If studies may be next, review student requirements early; if work/training is next, review that route's rules.", href: "/guides" },
+    ],
+    "fsj-bfd": [
+      { label: "If you want to move to Ausbildung, start applications early and confirm the legal switch process.", href: "/guides/fsj-bfd-to-ausbildung-germany" },
+      { label: "Do not assume an automatic status change; verify options with the local Ausl?nderbeh?rde.", href: "/guides/auslaenderbehoerde-residence-permit-appointment-basics" },
     ],
   }[route];
 
