@@ -1,280 +1,216 @@
 import Link from "next/link";
 import { ROUTES } from "@/data/routes";
-import { getAllGuides } from "@/lib/guides";
-import { NewsletterForm } from "@/components/NewsletterForm";
 
-const trustPoints = [
+const routeCards = [
   {
-    label: "Source-checked",
-    text: "Every guide links to official German authorities and shows when it was last reviewed.",
+    slug: "studies",
+    title: "Studies",
+    description: "Get a degree at a German university",
+    cta: "Explore Studies",
+    accent: "bg-[#2f7d6d]",
+    iconBg: "bg-[#edf7f4] text-[#2f7d6d]",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M7 10.7V14c0 1.7 2.2 3 5 3s5-1.3 5-3v-3.3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M21 9v4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+    ),
   },
   {
-    label: "Built for non-EU applicants",
-    text: "Focused on the visas, documents, and real decisions that apply to your route.",
+    slug: "ausbildung",
+    title: "Ausbildung",
+    description: "Earn while you learn a skilled trade",
+    cta: "Explore Ausbildung",
+    accent: "bg-[#d89a2b]",
+    iconBg: "bg-[#fbf5e8] text-[#c48712]",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M14.5 6.5 17.5 9.5 8.8 18.2 5.3 18.7 5.8 15.2 14.5 6.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M12.8 8.2 15.8 11.2" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M4 20h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+    ),
   },
   {
-    label: "Practical, not generic",
-    text: "Checklists, comparisons, timelines, and clear next steps you can actually use.",
+    slug: "au-pair",
+    title: "Au Pair",
+    description: "Live with a host family and learn German",
+    cta: "Explore Au Pair",
+    accent: "bg-[#4f86c6]",
+    iconBg: "bg-[#eef5fc] text-[#4f86c6]",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M16.5 10.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M3.5 19c0-2.8 2.2-5 5.5-5s5.5 2.2 5.5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M14.5 19c0-2 1.4-3.6 3.5-4.2 1.6.4 2.8 1.4 3.5 2.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    slug: "language-course",
+    title: "Language Course",
+    description: "Come to Germany to learn German intensively",
+    cta: "Explore Language Course",
+    accent: "bg-[#2f9c99]",
+    iconBg: "bg-[#eef9f8] text-[#2f9c99]",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 6.5h8A2.5 2.5 0 0 1 15.5 9v8.5H7.5A2.5 2.5 0 0 1 5 15V6.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M15.5 8H17A2 2 0 0 1 19 10v7.5h-8" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M8 10h4M8 13h3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+    ),
   },
 ];
 
-const planSteps = [
-  { step: "01", title: "Choose your route", text: "Pick the Germany pathway that fits your goal and starting point.", href: "#routes", cta: "See routes" },
-  { step: "02", title: "Build your checklist", text: "Get a route-based document plan you can verify with your mission.", href: "/tools/document-checklist", cta: "Build checklist" },
-  { step: "03", title: "Verify proof of funds", text: "Check the current blocked-account/proof-of-funds requirement before paying.", href: "/tools/blocked-account-checker", cta: "Check requirements" },
-  { step: "04", title: "Verify before you pay", text: "Check offers, admissions, agents, and housing for red flags.", href: "/guides/how-to-verify-a-german-employer-or-admission-and-avoid-scams", cta: "Read guide" },
-];
-
-const sectionCategories = [
-  { href: "#plan", label: "Plan your move", note: "Step-by-step" },
-  { href: "#guides", label: "Guides", note: "Latest answers" },
-  { href: "#checklist", label: "Free checklist", note: "Email checklist" },
+const steps = [
+  { num: "01", title: "Choose your route", text: "Pick the path that fits your goal." },
+  { num: "02", title: "Build your checklist", text: "Know the documents before you apply." },
+  { num: "03", title: "Verify proof of funds", text: "Check the current official requirement." },
+  { num: "04", title: "Verify before you pay", text: "Confirm offers, providers, and next steps." },
 ];
 
 export default function Home() {
-  const latest = getAllGuides().slice(0, 3);
+  const routeBySlug = Object.fromEntries(ROUTES.map((r) => [r.slug, r]));
 
   return (
-    <>
-      {/* Hero / homepage focus section */}
-      <section className="border-b border-border bg-[#f3f8f5]">
-        <div className="flex h-1" aria-hidden="true">
-          <span className="flex-1 bg-[#111827]" />
-          <span className="flex-1 bg-[#dc2626]" />
-          <span className="flex-1 bg-[#f59e0b]" />
-        </div>
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-18">
-          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-            <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-4 py-1.5 text-sm font-medium text-brand shadow-sm">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-                Independent guides for non-EU nationals
-              </p>
-              <h1 className="mt-6 max-w-3xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl lg:leading-[1.05]">
-                Move to Germany
-                <span className="mt-1 block text-brand">with a plan that holds up.</span>
-              </h1>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
-                Clear, source-checked guidance for studies, Ausbildung, au pair, or a language course.
-                Know the requirements, the documents, and the next move before you spend money.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <a
-                  href="#routes"
-                  className="inline-flex items-center rounded-xl bg-brand px-7 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-brand-dark"
-                >
-                  Choose your route
-                  <span className="ml-2" aria-hidden="true">&rarr;</span>
-                </a>
-                <Link
-                  href="/guides"
-                  className="inline-flex items-center rounded-xl border border-border bg-white px-7 py-3.5 text-base font-semibold text-foreground transition hover:bg-gray-50"
-                >
-                  Browse all guides
-                </Link>
-              </div>
-
-              <div className="mt-10 grid gap-6 border-t border-emerald-100 pt-6 sm:grid-cols-3 max-w-xl">
-                <div>
-                  <p className="text-2xl font-semibold text-foreground">4</p>
-                  <p className="mt-0.5 text-sm text-muted">real routes, explained</p>
-                </div>
-                <div>
-                  <p className="text-2xl font-semibold text-foreground">87+</p>
-                  <p className="mt-0.5 text-sm text-muted">practical guides</p>
-                </div>
-                <div>
-                  <p className="text-2xl font-semibold text-foreground">Official</p>
-                  <p className="mt-0.5 text-sm text-muted">sources linked in every guide</p>
-                </div>
-              </div>
-
-              <div className="mt-6 flex flex-wrap gap-2 text-xs text-muted">
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3 py-1.5"><span className="text-brand" aria-hidden="true">?</span>Last-reviewed dates</span>
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3 py-1.5"><span className="text-brand" aria-hidden="true">?</span>Official sources linked</span>
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3 py-1.5"><span className="text-brand" aria-hidden="true">?</span>No visa guarantees</span>
-              </div>
+    <main className="bg-[#f8fafc] text-[#172033]">
+      {/* Hero */}
+      <section className="border-b border-[#dbe4ee] bg-[linear-gradient(180deg,#fbfdff_0%,#f3f7fb_100%)]">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+          <div className="max-w-3xl">
+            <p className="inline-flex items-center rounded-full border border-[#d7e2ef] bg-white px-4 py-1.5 text-sm font-medium text-[#51657a] shadow-sm">
+              For non-EU nationals planning a move to Germany
+            </p>
+            <h1 className="mt-6 max-w-4xl text-4xl font-bold tracking-tight text-[#183153] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+              Move to Germany with a plan that holds up.
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-[#5f6f82] sm:text-xl">
+              Clear, source-checked guidance for non-EU nationals — studies, Ausbildung, au pair, or language course.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <a
+                href="#routes"
+                className="inline-flex items-center rounded-lg bg-[#1f3f66] px-6 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-[#163252]"
+              >
+                Choose your route
+              </a>
+              <Link
+                href="/tools/document-checklist"
+                className="inline-flex items-center rounded-lg border border-[#9fb2c8] bg-white px-6 py-3.5 text-base font-semibold text-[#1f3f66] transition hover:border-[#7f98b5] hover:bg-[#f8fbff]"
+              >
+                Free document checklist
+              </Link>
             </div>
 
-            {/* 4 focus points category */}
-            <div id="routes" className="scroll-mt-24 rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm sm:p-7">
-              <div className="flex flex-wrap items-end justify-between gap-3">
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">Category ? Routes</p>
-                  <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground">4 focus points</h2>
-                  <p className="mt-2 text-sm leading-6 text-muted">Pick the path that matches your goal.</p>
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#5f6f82]">
+              {[
+                "Official sources linked",
+                "Last-reviewed dates",
+                "No visa guarantees",
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-2.5">
+                  <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#eaf3f1] text-[#2f7d6d]" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  </span>
+                  <span>{item}</span>
                 </div>
-                <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-brand ring-1 ring-emerald-100">Start here</span>
-              </div>
-
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                {ROUTES.map((r, i) => (
-                  <Link
-                    key={r.slug}
-                    href={r.href}
-                    className="group flex items-start gap-4 rounded-2xl border border-border bg-[#fbfcfa] p-4 transition hover:border-emerald-200 hover:bg-emerald-50/40"
-                  >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-xl ring-1 ring-emerald-100" aria-hidden="true">
-                      {r.icon}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="font-semibold text-foreground group-hover:text-brand transition-colors">{r.shortTitle}</p>
-                        <span className="text-[11px] font-semibold tracking-[0.14em] text-muted">0{i + 1}</span>
-                      </div>
-                      <p className="mt-1 text-sm leading-5 text-muted">{r.tagline}</p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-
-              <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
-                <span className="font-semibold">Before you pay:</span>{" "}
-                verify the current blocked-account / proof-of-funds requirement.{" "}
-                <Link href="/tools/blocked-account-checker" className="font-medium text-brand underline decoration-emerald-300 underline-offset-4 hover:text-brand-dark">
-                  Open checker
-                </Link>.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Category nav */}
-      <section className="border-b border-border bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">More categories</p>
-              <p className="mt-1 text-sm text-muted">Jump to the section you need.</p>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-3">
-              {sectionCategories.map((c) => (
-                <a
-                  key={c.href}
-                  href={c.href}
-                  className="group rounded-xl border border-border bg-[#fbfcfa] px-4 py-3 transition hover:border-emerald-200 hover:bg-emerald-50/40"
-                >
-                  <p className="text-sm font-semibold text-foreground group-hover:text-brand transition-colors">{c.label}</p>
-                  <p className="mt-0.5 text-xs text-muted">{c.note}</p>
-                </a>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Trust strip */}
-      <section className="border-b border-border bg-[#fbfcfa]">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
-          {trustPoints.map((p) => (
-            <div key={p.label} className="flex gap-4">
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-brand">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-              </span>
-              <div>
-                <p className="font-semibold text-foreground">{p.label}</p>
-                <p className="mt-1 text-sm leading-6 text-muted">{p.text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Category: Plan your move */}
-      <section id="plan" className="scroll-mt-20 border-b border-border bg-[#f6f8f6]">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">Category ? Plan your move</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">A smart first move beats a rushed one.</h2>
-            <p className="mt-4 text-lg leading-8 text-muted">
-              Use a quick tool, read the right guide, then verify before you pay. That order saves time, money, and stress.
+      {/* Focus points / routes */}
+      <section id="routes" className="scroll-mt-24">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+          <div className="max-w-3xl">
+            <h2 className="text-3xl font-bold tracking-tight text-[#183153] sm:text-4xl">
+              <span className="text-[#2f6f9c]">4 focus points</span>
+              <span className="text-[#9aabbc]"> – </span>
+              Pick the path that matches your goal.
+            </h2>
+            <p className="mt-4 text-lg leading-8 text-[#5f6f82]">
+              Each route has different requirements, costs, and timelines. Start with the one that fits you best.
             </p>
           </div>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {planSteps.map((s) => (
-              <div key={s.step} className="card-lift flex flex-col rounded-2xl border border-border bg-white p-6">
-                <p className="text-sm font-semibold tracking-[0.2em] text-emerald-700/70">{s.step}</p>
-                <h3 className="mt-4 text-xl font-semibold tracking-tight text-foreground">{s.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-7 text-muted">{s.text}</p>
-                <Link href={s.href} className="mt-6 inline-flex items-center text-sm font-semibold text-brand hover:text-brand-dark">
-                  {s.cta} <span className="ml-2" aria-hidden="true">&rarr;</span>
-                </Link>
-              </div>
-            ))}
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {routeCards.map((card) => {
+              const route = routeBySlug[card.slug];
+              const href = route?.href ?? `/routes/${card.slug}`;
+              return (
+                <article
+                  key={card.slug}
+                  className="card-lift group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#dbe4ee] bg-white p-7 shadow-[0_8px_24px_-18px_rgba(23,32,51,0.35)]"
+                >
+                  <div className={`absolute inset-y-0 left-0 w-1.5 ${card.accent}`} aria-hidden="true" />
+                  <div className="flex items-start gap-5">
+                    <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${card.iconBg}`}>
+                      {card.icon}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#6a7c90]">Route</p>
+                      <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#183153]">{card.title}</h3>
+                      <p className="mt-3 text-base leading-7 text-[#5f6f82]">{card.description}</p>
+                    </div>
+                  </div>
+
+                  <div className="mt-8 flex items-center justify-between gap-4 border-t border-[#e7edf4] pt-5">
+                    <Link
+                      href={href}
+                      className="inline-flex items-center gap-2 text-base font-semibold text-[#1f3f66] transition group-hover:text-[#163252]"
+                    >
+                      {card.cta}
+                      <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                    </Link>
+                    <span className="text-sm text-[#7a8a9d]">Guide + checklist</span>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Category: Guides */}
-      <section id="guides" className="scroll-mt-20 border-b border-border bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">Category ? Guides</p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Practical answers, built for real decisions.</h2>
-              <p className="mt-4 text-lg leading-8 text-muted">Start with the latest guides, or browse the full library by route.</p>
+      {/* Smart first moves */}
+      <section className="border-y border-[#dbe4ee] bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#2f6f9c]">Smart first moves</p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#183153]">A simple order that saves time and stress.</h2>
             </div>
-            <Link href="/guides" className="inline-flex items-center rounded-xl border border-border px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-gray-50 transition-colors">
-              View all guides <span className="ml-2" aria-hidden="true">&rarr;</span>
+            <Link href="/tools/blocked-account-checker" className="text-sm font-semibold text-[#1f3f66] hover:text-[#163252]">
+              Verify proof of funds →
             </Link>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {latest.map((g, i) => (
-              <article key={g.slug} className="card-lift group flex flex-col rounded-3xl border border-border bg-[#fbfcfa] p-7">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">{g.route.replace("-", " ")}</p>
-                  <span className="text-xs font-medium text-muted">0{i + 1}</span>
-                </div>
-                <h3 className="mt-4 text-xl font-semibold leading-7 tracking-tight text-foreground">
-                  <Link href={`/guides/${g.slug}`} className="group-hover:text-brand transition-colors">{g.title}</Link>
-                </h3>
-                <p className="mt-3 flex-1 text-sm leading-7 text-muted">{g.description}</p>
-                <div className="mt-6 flex items-center justify-between gap-4 border-t border-border/70 pt-4 text-xs text-muted">
-                  <span>Reviewed {g.lastReviewed}</span>
-                  <Link href={`/guides/${g.slug}`} className="font-semibold text-brand">Read <span aria-hidden="true">&rarr;</span></Link>
-                </div>
-              </article>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {steps.map((step) => (
+              <div key={step.num} className="rounded-2xl border border-[#dbe4ee] bg-[#fbfcfe] p-5">
+                <p className="text-sm font-bold tracking-[0.14em] text-[#2f7d8f]">{step.num}</p>
+                <h3 className="mt-3 text-lg font-semibold text-[#183153]">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#5f6f82]">{step.text}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Category: Free checklist */}
-      <section id="checklist" className="scroll-mt-20 relative overflow-hidden bg-[#0f1f19] text-white">
-        <div className="pointer-events-none absolute inset-0 hero-grid opacity-60" aria-hidden="true" />
-        <div className="pointer-events-none absolute right-0 top-0 h-72 w-72 rounded-full bg-emerald-400/15 blur-3xl" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-200">Category ? Free checklist</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Get the Germany move checklist</h2>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-slate-200/90">
-              A simple checklist covering documents, blocked account, insurance, and embassy prep - plus our best new guides. No spam, unsubscribe anytime.
-            </p>
-            <ul className="mt-7 space-y-3 text-sm text-slate-200">
-              {["Route-specific document checklist", "Blocked account & insurance basics", "Timeline from application to arrival"].map((t) => (
-                <li key={t} className="flex gap-3">
-                  <span className="mt-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-200" aria-hidden="true">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  </span>
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-3xl border border-white/10 bg-white p-7 text-foreground shadow-2xl shadow-black/20">
-            <h3 className="text-lg font-semibold text-foreground">Send me the checklist</h3>
-            <p className="mt-1 text-sm text-muted">One useful email at a time. Built for real planning.</p>
-            <div className="mt-5">
-              <NewsletterForm />
-            </div>
-            <p className="mt-4 text-xs leading-5 text-muted">
-              By subscribing you agree to our <Link href="/privacy-policy" className="underline hover:text-foreground">Privacy Policy</Link>. We&apos;ll never sell your data.
+      {/* Trust / note */}
+      <section className="bg-[#f8fafc]">
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+          <div className="rounded-2xl border border-[#dbe4ee] bg-white px-6 py-5 shadow-[0_6px_18px_-16px_rgba(23,32,51,0.35)]">
+            <p className="text-sm leading-7 text-[#5f6f82]">
+              <span className="font-semibold text-[#183153]">Before you pay or apply:</span>{" "}
+              visa rules and proof-of-funds amounts can change. Always confirm details with official German embassy/consulate and authority sources linked in our guides.
             </p>
           </div>
         </div>
       </section>
-    </>
+    </main>
   );
 }
