@@ -32,7 +32,7 @@ const TOPIC_RULES: { topic: Exclude<TopicFilter, "all">; keywords: string[] }[] 
   { topic: "visas", keywords: ["visa", "job-seeker", "residence-permit"] },
   {
     topic: "money",
-    keywords: ["cost", "blocked-account", "bank-account", "salary", "funding", "scholarship", "sponsorship", "proof-of-financial", "proof-of-funds", "finanz", "stipend", "grant", "work-to-fund", "schufa", "bank-account"],
+    keywords: ["cost", "blocked-account", "bank-account", "salary", "funding", "scholarship", "sponsorship", "proof-of-financial", "proof-of-funds", "finanz", "stipend", "grant", "work-to-fund", "schufa"],
   },
   { topic: "housing", keywords: ["housing", "accommodation", "rent", "wg", "dorm", "flat", "studentenwohnheim", "warm-miete", "kaltmiete"] },
   {
@@ -94,7 +94,7 @@ function FilterGroup<T extends string>({
               aria-pressed={active}
               onClick={() => onChange(option.value)}
               className={[
-                "rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2",
+                "inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:min-h-0 sm:px-3 sm:py-1.5",
                 active
                   ? "border-brand bg-brand text-white"
                   : "border-border bg-white text-muted hover:border-brand/40 hover:text-foreground",
@@ -178,7 +178,7 @@ export function GuidesBrowser({ guides }: { guides: GuideFrontmatter[] }) {
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded px-1 text-muted hover:text-foreground"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-2 text-lg leading-none text-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 ×
               </button>

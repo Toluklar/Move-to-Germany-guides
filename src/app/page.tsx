@@ -93,13 +93,13 @@ export default function Home() {
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
                 href="#routes"
-                className="inline-flex items-center rounded-lg bg-brand px-6 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-brand-dark"
+                className="inline-flex w-full items-center justify-center rounded-lg bg-brand px-6 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-brand-dark sm:w-auto"
               >
                 Choose your route
               </a>
               <Link
                 href="/tools/document-checklist"
-                className="inline-flex items-center rounded-lg border border-[#9fb2c8] bg-surface px-6 py-3.5 text-base font-semibold text-brand transition hover:border-[#7f98b5] hover:bg-[#f8fbff]"
+                className="inline-flex w-full items-center justify-center rounded-lg border border-[#9fb2c8] bg-surface px-6 py-3.5 text-base font-semibold text-brand transition hover:border-[#7f98b5] hover:bg-[#f8fbff] sm:w-auto"
               >
                 Free document checklist
               </Link>

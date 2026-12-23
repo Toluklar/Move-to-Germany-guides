@@ -62,9 +62,9 @@ export default function ToolsPage() {
               Simple tools to help you plan your move to Germany. Results are informational only - always confirm requirements with your local German mission.
             </p>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300">
-              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>No guessed amounts</span>
-              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>Official-source reminders</span>
-              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>Built for non-EU routes</span>
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">✓</span>No guessed amounts</span>
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">✓</span>Official-source reminders</span>
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">✓</span>Built for non-EU routes</span>
             </div>
           </div>
         </div>

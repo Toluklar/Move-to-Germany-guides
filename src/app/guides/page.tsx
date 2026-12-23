@@ -29,7 +29,7 @@ export default function GuidesPage() {
               <span className="block bg-gradient-to-r from-emerald-300 via-emerald-200 to-amber-200 bg-clip-text text-transparent">move to Germany</span>
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200/90">
-              Clear, honest answers on visas, requirements, costs, and paperwork ? written for non-EU applicants. Every guide links to official sources.
+              Clear, honest answers on visas, requirements, costs, and paperwork — written for non-EU applicants. Every guide links to official sources.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/guides" className="inline-flex items-center rounded-xl bg-emerald-400 px-5 py-3 text-sm font-semibold text-emerald-950 shadow-lg shadow-emerald-950/20 transition hover:bg-emerald-300">Browse all guides</Link>
@@ -37,9 +37,9 @@ export default function GuidesPage() {
               <Link href="/glossary" className="inline-flex items-center rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10">Visa glossary</Link>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300">
-              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>Last-reviewed dates</span>
-              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>Official sources linked</span>
-              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>No visa guarantees</span>
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">✓</span>Last-reviewed dates</span>
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">✓</span>Official sources linked</span>
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">✓</span>No visa guarantees</span>
             </div>
           </div>
         </div>

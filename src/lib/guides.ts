@@ -32,7 +32,12 @@ export function getGuideBySlug(slug: string): { meta: GuideFrontmatter; content:
   const raw = fs.readFileSync(full, "utf8");
   const { data, content } = matter(raw);
   const meta = data as GuideFrontmatter;
-  return { meta: { ...meta, slug: meta.slug || slug }, content };
+  // Wrap raw HTML tables so they scroll horizontally instead of overflowing on mobile.
+  const scrollableContent = content.replace(
+    /<table\b[\s\S]*?<\/table>/g,
+    (table) => `<div className="my-6 w-full overflow-x-auto">${table}</div>`
+  );
+  return { meta: { ...meta, slug: meta.slug || slug }, content: scrollableContent };
 }
 
 export function getAllGuides(): GuideFrontmatter[] {

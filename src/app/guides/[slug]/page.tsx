@@ -51,7 +51,7 @@ const decisionGuides = [
   { slug: "uni-assist-vs-direct-university-application-germany", label: "Uni-assist vs direct application" },
   { slug: "aps-certificate-germany-who-needs-it-and-how-to-verify", label: "APS: who needs it" },
   { slug: "winter-vs-summer-intake-germany-timeline-checklist", label: "Winter vs summer intake" },
-  { slug: "warmmiete-vs-kaltmiete-germany-rent-deposit-contract-basics", label: "Warmmiete vs Kaltmiete" },
+  { slug: "warm-miete-vs-kaltmiete-germany-rent-deposit-contract-basics", label: "Warmmiete vs Kaltmiete" },
   { slug: "schufa-german-bank-account-sim-basics-for-newcomers", label: "SCHUFA, bank & SIM basics" },
 ];
 
@@ -70,6 +70,16 @@ const professionGuides = [
   { slug: "ausbildung-in-hotel-specialist-germany", label: "Hotel specialist" },
   { slug: "ausbildung-in-baker-germany", label: "Baker" },
   { slug: "ausbildung-in-construction-germany", label: "Construction" },
+];
+
+const trustGuides = [
+  { slug: "how-to-verify-a-german-employer-or-admission-and-avoid-scams", label: "Verify employers & admission" },
+  { slug: "german-embassy-appointment-and-document-checklist-mistakes", label: "Embassy appointment mistakes" },
+  { slug: "family-reunification-basics-for-german-citizens-and-residents", label: "Family reunification basics" },
+  { slug: "tax-id-germany-after-anmeldung", label: "Tax ID (IdNr) after Anmeldung" },
+  { slug: "auslaenderbehoerde-residence-permit-appointment-basics", label: "Ausländerbehörde appointment basics" },
+  { slug: "warm-miete-vs-kaltmiete-germany-rent-deposit-contract-basics", label: "Warmmiete vs Kaltmiete" },
+  { slug: "schufa-german-bank-account-sim-basics-for-newcomers", label: "SCHUFA, bank & SIM basics" },
 ];
 
 const fundingGuides = [
@@ -127,6 +137,13 @@ export default async function GuidePage({ params }: Props) {
   };
 
   const affiliateCategory = pickAffiliateCategory(meta.slug, meta.route);
+  const seenSidebarGuides = new Set<string>([meta.slug]);
+  const uniqueSidebarGuides = (items: { slug: string; label: string }[]) =>
+    items.filter((item) => {
+      if (seenSidebarGuides.has(item.slug)) return false;
+      seenSidebarGuides.add(item.slug);
+      return true;
+    });
   const mdxComponents = { AffiliateBox };
 
   return (
@@ -155,9 +172,9 @@ export default async function GuidePage({ params }: Props) {
             <h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-5xl">{meta.title}</h1>
             <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-200/90">{meta.description}</p>
             <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
-              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>Official sources linked</span>
-              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>No visa guarantees</span>
-              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>Verify with your local mission</span>
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">✓</span>Official sources linked</span>
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">✓</span>No visa guarantees</span>
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">✓</span>Verify with your local mission</span>
             </div>
           </div>
         </div>
@@ -170,9 +187,9 @@ export default async function GuidePage({ params }: Props) {
             <div className="rounded-3xl border border-border bg-white p-6 shadow-sm sm:p-8">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border pb-5 text-sm text-muted">
                 <span>By <span className="font-medium text-foreground">{meta.author}</span></span>
-                <span aria-hidden="true" className="text-border">?</span>
+                <span aria-hidden="true" className="text-border">·</span>
                 <span>Updated <time dateTime={meta.updatedAt}>{meta.updatedAt}</time></span>
-                <span aria-hidden="true" className="text-border">?</span>
+                <span aria-hidden="true" className="text-border">·</span>
                 <span>Reviewed <time dateTime={meta.lastReviewed}>{meta.lastReviewed}</time></span>
               </div>
 
@@ -231,9 +248,7 @@ export default async function GuidePage({ params }: Props) {
             <div className="rounded-2xl border border-border bg-white p-5">
               <h2 className="text-base font-semibold text-foreground">Decision guides</h2>
               <ul className="mt-3 space-y-2 text-sm">
-                {decisionGuides
-                  .filter((g) => g.slug !== meta.slug)
-                  .map((g) => (
+                {uniqueSidebarGuides(decisionGuides).map((g) => (
                     <li key={g.slug}>
                       <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href={`/guides/${g.slug}`}>
                         {g.label}
@@ -245,22 +260,20 @@ export default async function GuidePage({ params }: Props) {
             <div className="rounded-2xl border border-border bg-white p-5">
               <h2 className="text-base font-semibold text-foreground">Trust &amp; newcomer setup</h2>
               <ul className="mt-3 space-y-2 text-sm">
-                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/how-to-verify-a-german-employer-or-admission-and-avoid-scams">Verify employers &amp; admission</Link></li>
-                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/german-embassy-appointment-and-document-checklist-mistakes">Embassy appointment mistakes</Link></li>
-                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/family-reunification-basics-for-german-citizens-and-residents">Family reunification basics</Link></li>
-                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/tax-id-germany-after-anmeldung">Tax ID (IdNr) after Anmeldung</Link></li>
-                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/auslaenderbehoerde-residence-permit-appointment-basics">Ausl?nderbeh?rde appointment basics</Link></li>
-                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/warmmiete-vs-kaltmiete-germany-rent-deposit-contract-basics">Warmmiete vs Kaltmiete</Link></li>
-                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/schufa-german-bank-account-sim-basics-for-newcomers">SCHUFA, bank &amp; SIM basics</Link></li>
+                {uniqueSidebarGuides(trustGuides).map((g) => (
+                  <li key={g.slug}>
+                    <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href={`/guides/${g.slug}`}>
+                      {g.label}
+                    </Link>
+                  </li>
+                ))}
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/glossary">Visa glossary</Link></li>
               </ul>
             </div>
             <div className="rounded-2xl border border-border bg-white p-5">
               <h2 className="text-base font-semibold text-foreground">Funding &amp; support</h2>
               <ul className="mt-3 space-y-2 text-sm">
-                {fundingGuides
-                  .filter((g) => g.slug !== meta.slug)
-                  .map((g) => (
+                {uniqueSidebarGuides(fundingGuides).map((g) => (
                     <li key={g.slug}>
                       <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href={`/guides/${g.slug}`}>
                         {g.label}
@@ -272,9 +285,7 @@ export default async function GuidePage({ params }: Props) {
             <div className="rounded-2xl border border-border bg-white p-5">
               <h2 className="text-base font-semibold text-foreground">Ausbildung by profession</h2>
               <ul className="mt-3 space-y-2 text-sm">
-                {professionGuides
-                  .filter((g) => g.slug !== meta.slug)
-                  .map((g) => (
+                {uniqueSidebarGuides(professionGuides).map((g) => (
                     <li key={g.slug}>
                       <Link className="text-muted hover:text-brand hover:underline underline-offset-2" href={`/guides/${g.slug}`}>
                         {g.label}

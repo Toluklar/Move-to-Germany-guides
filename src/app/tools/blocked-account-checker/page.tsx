@@ -8,7 +8,7 @@ import { BlockedAccountChecker } from "@/components/BlockedAccountChecker";
 export const metadata: Metadata = {
   title: "Blocked Account Checker for German Visa",
   description:
-    "A planning checker that tells you what to verify for a German blocked account or other proof of funds. No guessed amounts ? official sources only.",
+    "A planning checker that tells you what to verify for a German blocked account or other proof of funds. No guessed amounts — official sources only.",
   alternates: { canonical: "/tools/blocked-account-checker" },
 };
 
@@ -39,9 +39,9 @@ export default function BlockedAccountCheckerPage() {
               <Link href="/guides/blocked-account-vs-other-proof-of-funds-options-by-route" className="inline-flex items-center rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10">Compare proof-of-funds options</Link>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300">
-              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>Official mission links</span>
-              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>Route-specific checks</span>
-              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">?</span>Not legal/financial advice</span>
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">✓</span>Official mission links</span>
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">✓</span>Route-specific checks</span>
+              <span className="flex items-center gap-2"><span className="text-emerald-300" aria-hidden="true">✓</span>Not legal/financial advice</span>
             </div>
           </div>
         </div>

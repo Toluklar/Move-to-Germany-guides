@@ -64,7 +64,12 @@ export function Footer() {
           <p className="mt-2">
             <strong className="text-foreground">Affiliate disclosure:</strong> Some links on this site are affiliate links. If you use them, we may earn a commission at no extra cost to you. This helps keep our guides free.
           </p>
-          <p className="mt-4 text-muted">© {year} {SITE_NAME}. All rights reserved.</p>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-muted">
+            <p>© {year} {SITE_NAME}. All rights reserved.</p>
+            <a href="#top" className="inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-2 hover:text-brand-dark">
+              Back to top ↑
+            </a>
+          </div>
         </div>
       </div>
     </footer>

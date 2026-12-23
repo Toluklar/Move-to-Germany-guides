@@ -51,7 +51,7 @@ export default function AboutPage() {
           <ul>
             <li><strong>Relevance first:</strong> we only consider services that match a real step in the move-to-Germany process (visa, language, insurance, housing, documents).</li>
             <li><strong>Official verification:</strong> for visa-critical items (like blocked accounts or insurance), we tell you to confirm current acceptance/terms with the provider and your German mission.</li>
-            <li><strong>No paid rankings:</strong> affiliate compensation does not buy a ?guaranteed? recommendation or a visa outcome. We do not promise approvals.</li>
+            <li><strong>No paid rankings:</strong> affiliate compensation does not buy a &quot;guaranteed&quot; recommendation or a visa outcome. We do not promise approvals.</li>
             <li><strong>Transparency:</strong> partner links are disclosed and marked as sponsored/affiliate where shown. Some links may be plain fallback URLs until tracking is approved.</li>
             <li><strong>Compare before you pay:</strong> we encourage readers to compare fees, cancellation terms, support, and official requirements before choosing any provider.</li>
           </ul>
