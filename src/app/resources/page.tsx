@@ -52,6 +52,18 @@ const groups = [
     ],
   },
   {
+    title: "City cost of living (compare before you choose)",
+    items: [
+      { name: "Berlin", href: "/guides/cost-of-living-in-berlin-for-students-and-ausbildung", note: "Budget ranges and housing pressure notes." },
+      { name: "Munich", href: "/guides/cost-of-living-in-munich-for-students-and-ausbildung", note: "Often higher rent ? verify local listings." },
+      { name: "Hamburg", href: "/guides/cost-of-living-in-hamburg-for-students-and-ausbildung", note: "Plan housing and deposit early." },
+      { name: "Frankfurt", href: "/guides/cost-of-living-in-frankfurt-for-students-and-ausbildung", note: "Finance hub with higher living costs." },
+      { name: "Cologne", href: "/guides/cost-of-living-in-cologne-for-students-and-ausbildung", note: "Compare rent by neighborhood." },
+      { name: "Stuttgart", href: "/guides/cost-of-living-in-stuttgart-for-students-and-ausbildung", note: "Industrial region; housing varies." },
+      { name: "D?sseldorf / Dortmund / Leipzig / more", href: "/guides", note: "Use the Guides search/filter to compare all city guides." },
+    ],
+  },
+  {
     title: "Decision guides & newcomer setup",
     items: [
       { name: "Proof of funds by route", href: "/guides/blocked-account-vs-other-proof-of-funds-options-by-route", note: "Compare blocked account, sponsorship, and other proof-of-funds options by route." },
