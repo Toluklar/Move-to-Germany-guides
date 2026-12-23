@@ -1,4 +1,4 @@
-﻿export type RouteInfo = {
+export type RouteInfo = {
   slug: string;
   title: string;
   shortTitle: string;
@@ -20,10 +20,10 @@ export const ROUTES: RouteInfo[] = [
     description:
       "Step-by-step guidance for non-EU students: choosing a program, admission, blocked account, student visa, health insurance, and settling in.",
     href: "/routes/studies",
-    icon: "🎓",
+    icon: "??",
     color: "bg-emerald-50 border-emerald-200",
     forWho: [
-      "You want a bachelor’s or master’s degree",
+      "You want a bachelor's or master's degree",
       "You can fund living costs (blocked account)",
       "You meet academic & language requirements",
     ],
@@ -37,12 +37,12 @@ export const ROUTES: RouteInfo[] = [
     description:
       "How to find an Ausbildung contract, meet German language requirements, apply for the vocational training visa, and start your career in Germany.",
     href: "/routes/ausbildung",
-    icon: "🛠️",
+    icon: "??",
     color: "bg-amber-50 border-amber-200",
     forWho: [
       "You prefer hands-on training over university",
       "You want a monthly training salary",
-      "You’re ready to learn German (usually B1/B2)",
+      "You're ready to learn German (usually B1/B2)",
     ],
     highlights: ["Training salary under your contract", "Many recognized occupations", "Possible step toward long-term residence"],
   },
@@ -54,7 +54,7 @@ export const ROUTES: RouteInfo[] = [
     description:
       "Everything non-EU au pairs need: eligibility, finding a host family, the au pair visa, pocket money, insurance, and your rights.",
     href: "/routes/au-pair",
-    icon: "🤝",
+    icon: "????????",
     color: "bg-sky-50 border-sky-200",
     forWho: [
       "You meet the current au pair age rules and enjoy working with children",
@@ -71,7 +71,7 @@ export const ROUTES: RouteInfo[] = [
     description:
       "How to get a German language course visa: course requirements, proof of funds, health insurance, and how to transition to study or work after.",
     href: "/routes/language-course",
-    icon: "🗣️",
+    icon: "??",
     color: "bg-rose-50 border-rose-200",
     forWho: [
       "You need to reach B1/B2/C1 in Germany",
@@ -79,5 +79,22 @@ export const ROUTES: RouteInfo[] = [
       "You can show funds for the course & living costs",
     ],
     highlights: ["Intensive courses (hours vary by provider)", "Pathway to student or Ausbildung visa", "Live in Germany while you learn"],
+  },
+  {
+    slug: "fsj-bfd",
+    title: "Voluntary Service in Germany (FSJ / BFD)",
+    shortTitle: "FSJ / BFD",
+    tagline: "Do voluntary social, cultural, or civic service",
+    description:
+      "A practical guide for non-EU applicants considering Freiwilliges Soziales Jahr (FSJ) or Bundesfreiwilligendienst (BFD): eligibility, visa basics, documents, timelines, and realistic next steps.",
+    href: "/routes/fsj-bfd",
+    icon: "??",
+    color: "bg-orange-50 border-orange-200",
+    forWho: [
+      "You have a confirmed volunteer placement/contract with a recognized organization",
+      "You can meet the age, language, and document requirements for the specific program",
+      "You want practical experience in Germany and understand it is not a regular work visa",
+    ],
+    highlights: ["Structured voluntary service with a host organization", "Usually includes supervision, seminars, and social-insurance coverage (confirm details)", "Can build experience and German skills for a next step"],
   },
 ];

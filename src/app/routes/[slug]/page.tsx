@@ -28,6 +28,11 @@ const TRANSITION_GUIDE: Record<string, { href: string; label: string; note: stri
     label: "After a language course: next step guide",
     note: "Compare what to prepare before your course ends.",
   },
+  "fsj-bfd": {
+    href: "/guides/fsj-bfd-to-ausbildung-germany",
+    label: "FSJ/BFD to Ausbildung guide",
+    note: "See how voluntary service can support a realistic next step (no guarantee).",
+  },
 };
 
 const PROFESSION_GUIDES = [

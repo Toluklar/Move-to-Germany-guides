@@ -63,6 +63,20 @@ const routeCards = [
       </svg>
     ),
   },
+  {
+    slug: "fsj-bfd",
+    title: "FSJ / BFD",
+    description: "Do voluntary social or civic service in Germany",
+    cta: "Explore FSJ / BFD",
+    accent: "bg-[#c86b5a]",
+    iconBg: "bg-[#fcf3f1] text-[#c86b5a]",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 20s-7-4.4-7-9.5A4.5 4.5 0 0 1 12 8a4.5 4.5 0 0 1 7 2.5C19 15.6 12 20 12 20Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M12 8v4l2.5 1.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+    ),
+  },
 ];
 
 const steps = [
@@ -128,7 +142,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
           <div className="max-w-3xl">
             <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              <span className="text-[#2f6f9c]">4 focus points</span>
+              <span className="text-[#2f6f9c]">5 focus points</span>
               <span className="text-[#9aabbc]"> – </span>
               Pick the path that matches your goal.
             </h2>
@@ -137,7 +151,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {routeCards.map((card) => {
               const route = routeBySlug[card.slug];
               const href = route?.href ?? `/routes/${card.slug}`;
