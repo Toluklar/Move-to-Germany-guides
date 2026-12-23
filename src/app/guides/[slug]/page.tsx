@@ -193,7 +193,7 @@ export default async function GuidePage({ params }: Props) {
                 <span>Reviewed <time dateTime={meta.lastReviewed}>{meta.lastReviewed}</time></span>
               </div>
 
-              <div className="prose mt-8 max-w-none prose-headings:scroll-mt-24 prose-headings:font-semibold prose-a:text-brand prose-a:underline-offset-2 prose-table:text-sm">
+              <div className="prose prose-slate mt-8 max-w-[68ch] prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-ink prose-p:leading-7 prose-li:leading-7 prose-a:text-brand prose-a:underline-offset-2 prose-strong:text-foreground prose-table:text-sm">
                 <MDXRemote source={content} components={mdxComponents} />
               </div>
             </div>
@@ -205,26 +205,26 @@ export default async function GuidePage({ params }: Props) {
               />
             )}
 
-            <div className="mt-10 rounded-3xl border border-emerald-200 bg-emerald-50/70 p-6 sm:p-8">
+            <div className="mt-10 rounded-2xl border border-border bg-[#f7f9fc] p-6 sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">Free checklist</p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground">Get the move-to-Germany checklist</h2>
-              <p className="mt-2 max-w-2xl text-muted">A step-by-step list covering documents, housing, insurance, and arrival admin. We&apos;ll also send our most useful guides.</p>
-              <div className="mt-5 max-w-md">
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink">Get the move-to-Germany checklist</h2>
+              <p className="mt-3 max-w-2xl leading-7 text-muted">A step-by-step list covering documents, housing, insurance, and arrival admin. We&apos;ll also send our most useful guides.</p>
+              <div className="mt-6 max-w-md">
                 <NewsletterForm />
               </div>
             </div>
 
-            <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
+            <div className="mt-8 rounded-2xl border border-amber-200/80 bg-amber-50/70 p-5 text-sm leading-6 text-amber-950">
               <p className="font-semibold">Accuracy &amp; sources</p>
-              <p className="mt-1">
+              <p className="mt-2">
                 This guide is for general information only. Rules, fees, processing times, and document requirements can change and may vary by country and embassy. Always verify with official sources before you apply or pay for services.
               </p>
-              <ul className="mt-3 list-disc space-y-1 pl-5">
-                <li><a className="text-brand underline" href="https://www.auswaertiges-amt.de/en" target="_blank" rel="noopener noreferrer">German Federal Foreign Office (visa rules)</a></li>
-                <li><a className="text-brand underline" href="https://www.make-it-in-germany.com/en/" target="_blank" rel="noopener noreferrer">Make it in Germany (official portal)</a></li>
-                <li><a className="text-brand underline" href="https://digital.diplo.de/visa" target="_blank" rel="noopener noreferrer">German Consular Services Portal (digital.diplo.de)</a></li>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5">
+                <li><a className="font-medium text-brand underline underline-offset-2" href="https://www.auswaertiges-amt.de/en" target="_blank" rel="noopener noreferrer">German Federal Foreign Office (visa rules)</a></li>
+                <li><a className="font-medium text-brand underline underline-offset-2" href="https://www.make-it-in-germany.com/en/" target="_blank" rel="noopener noreferrer">Make it in Germany (official portal)</a></li>
+                <li><a className="font-medium text-brand underline underline-offset-2" href="https://digital.diplo.de/visa" target="_blank" rel="noopener noreferrer">German Consular Services Portal (digital.diplo.de)</a></li>
               </ul>
-              <p className="mt-3">Last reviewed: {meta.lastReviewed}. Found an error? <Link href="/contact" className="text-brand underline">Let us know</Link>.</p>
+              <p className="mt-3">Last reviewed: {meta.lastReviewed}. Found an error? <Link href="/contact" className="font-medium text-brand underline underline-offset-2">Let us know</Link>.</p>
             </div>
           </article>
 

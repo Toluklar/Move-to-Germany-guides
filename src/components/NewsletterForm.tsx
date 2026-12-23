@@ -72,7 +72,7 @@ export function NewsletterForm() {
           placeholder="you@example.com"
           value={email}
           onChange={(e) => { setEmail(e.target.value); if (status === "error") setStatus("idle"); }}
-          className="mt-1 w-full rounded-lg border border-border px-3 py-2.5 text-foreground placeholder:text-gray-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+          className="mt-1 w-full rounded-lg border border-[#c9d7e6] bg-white px-3 py-3 text-foreground placeholder:text-gray-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           required
         />
         {status === "error" && <p className="mt-1 text-sm text-red-600">{msg}</p>}
@@ -80,7 +80,7 @@ export function NewsletterForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark transition-colors disabled:opacity-60"
+        className="w-full rounded-lg bg-brand px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
       >
         {status === "loading" ? "Sending..." : "Send me the free checklist"}
       </button>

@@ -20,10 +20,10 @@ export function AffiliateBox({ category, title, description, limit }: Props) {
   const items = affiliatesByCategory(category).slice(0, limit ?? 3);
   if (items.length === 0) return null;
   return (
-    <aside className="not-prose my-8 rounded-3xl border border-emerald-200/80 bg-emerald-50/60 p-6 shadow-sm">
+    <aside className="not-prose my-8 rounded-2xl border border-border bg-[#f7f9fc] p-6">
       <p className="text-xs font-semibold uppercase tracking-wide text-brand">Recommended resources</p>
-      <h3 className="mt-1 text-lg font-semibold text-foreground">{title || categoryTitles[category]}</h3>
-      <p className="mt-1 text-sm text-muted">
+      <h3 className="mt-2 text-lg font-semibold text-ink">{title || categoryTitles[category]}</h3>
+      <p className="mt-2 text-sm leading-6 text-muted">
         {description || "These services are commonly used by Germany visa applicants. Compare options and pick what fits your situation."}
       </p>
       <div className="mt-5 space-y-4">
@@ -42,13 +42,13 @@ export function AffiliateBox({ category, title, description, limit }: Props) {
               rel="nofollow sponsored noopener noreferrer"
               className="mt-3 inline-flex items-center rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark transition-colors"
             >
-              {p.cta} <span className="ml-1" aria-hidden="true">â†—</span>
+              {p.cta} <span className="ml-1.5" aria-hidden="true">?</span>
             </a>
             {p.note && <p className="mt-2 text-xs text-muted">{p.note}</p>}
           </div>
         ))}
       </div>
-      <div className="mt-4 rounded-lg border border-emerald-100 bg-white/70 p-3 text-xs text-muted">
+      <div className="mt-5 rounded-lg border border-border bg-white p-4 text-xs leading-5 text-muted">
         <p><strong>Affiliate disclosure:</strong> Some links are affiliate/partner links. We may earn a commission at no extra cost to you.</p>
         <p className="mt-1"><strong>Why we recommend:</strong> We list services that are commonly relevant for this step. Compare fees, terms, eligibility, and official requirements before you pay. No service can guarantee a visa outcome.</p>
       </div>
