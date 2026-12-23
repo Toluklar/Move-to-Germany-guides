@@ -142,20 +142,20 @@ export default async function RoutePage({ params }: Props) {
                     <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">Practice German</p>
                     <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground">Practice real-life German with DeutschPraxis</h2>
                     <p className="mt-3 text-sm leading-7 text-muted">
-                      Learning the rules is one thing ? using German in real situations is another. <strong className="text-foreground">DeutschPraxis</strong> is a practice app for everyday German in Germany (A1?C2), with situation-based units, vocabulary, grammar, speaking/writing practice, and exam prep.
+                      Learning the rules is one thing — using German in real situations is another. <strong className="text-foreground">DeutschPraxis</strong> is a practice app for everyday German in Germany (A1–C2), with situation-based units, vocabulary, grammar, speaking/writing practice, and exam prep.
                     </p>
                     <ul className="mt-4 grid gap-2 text-sm text-muted sm:grid-cols-2">
-                      <li className="flex gap-2"><span className="text-emerald-600" aria-hidden="true">?</span><span>Real situations (B?rgeramt, doctor, housing, work)</span></li>
-                      <li className="flex gap-2"><span className="text-emerald-600" aria-hidden="true">?</span><span>Vocabulary, grammar, and stories</span></li>
-                      <li className="flex gap-2"><span className="text-emerald-600" aria-hidden="true">?</span><span>Speaking and writing practice</span></li>
-                      <li className="flex gap-2"><span className="text-emerald-600" aria-hidden="true">?</span><span>Useful alongside your language-course plan</span></li>
+                      <li className="flex gap-2"><span className="text-emerald-600" aria-hidden="true">✓</span><span>Real situations (Bürgeramt, doctor, housing, work)</span></li>
+                      <li className="flex gap-2"><span className="text-emerald-600" aria-hidden="true">✓</span><span>Vocabulary, grammar, and stories</span></li>
+                      <li className="flex gap-2"><span className="text-emerald-600" aria-hidden="true">✓</span><span>Speaking and writing practice</span></li>
+                      <li className="flex gap-2"><span className="text-emerald-600" aria-hidden="true">✓</span><span>Useful alongside your language-course plan</span></li>
                     </ul>
                   </div>
                   <span className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand ring-1 ring-emerald-200">External app</span>
                 </div>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <a href="https://toluklar-deutsch-praxis.netlify.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-dark">
-                    Open DeutschPraxis <span className="ml-2" aria-hidden="true">?</span>
+                    Open DeutschPraxis <span className="ml-2" aria-hidden="true">↗</span>
                   </a>
                   <Link href="/guides/german-language-course-types-and-intensity" className="inline-flex items-center rounded-xl border border-border bg-white px-5 py-3 text-sm font-semibold text-foreground hover:bg-gray-50">
                     Choose the right course type
@@ -184,7 +184,7 @@ export default async function RoutePage({ params }: Props) {
                       </Link>
                     </h3>
                     <p className="mt-2 text-sm leading-7 text-muted">{g.description}</p>
-                    <p className="mt-3 text-xs text-muted">Updated {g.lastReviewed} ? {g.readingTime}</p>
+                    <p className="mt-3 text-xs text-muted">Updated {g.lastReviewed} · {g.readingTime}</p>
                   </article>
                 ))}
               </div>
@@ -272,7 +272,7 @@ export default async function RoutePage({ params }: Props) {
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/first-30-days-in-germany-checklist">First 30 days checklist</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/anmeldung-germany-step-by-step">Anmeldung</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/tax-id-germany-after-anmeldung">Tax ID (IdNr) after Anmeldung</Link></li>
-                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/auslaenderbehoerde-residence-permit-appointment-basics">Ausl?nderbeh?rde appointment</Link></li>
+                <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/auslaenderbehoerde-residence-permit-appointment-basics">Ausländerbehörde appointment</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/german-bank-account-for-newcomers">Bank account</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/switching-health-insurance-after-arrival">Health insurance switch</Link></li>
                 <li><Link className="text-muted hover:text-brand hover:underline underline-offset-2" href="/guides/phone-and-transport-in-germany-for-newcomers">Phone &amp; transport</Link></li>

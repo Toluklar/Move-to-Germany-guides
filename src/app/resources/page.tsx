@@ -60,7 +60,7 @@ const groups = [
       { name: "Embassy appointment mistakes", href: "/guides/german-embassy-appointment-and-document-checklist-mistakes", note: "Common document and appointment problems to avoid." },
       { name: "Family reunification basics", href: "/guides/family-reunification-basics-for-german-citizens-and-residents", note: "Careful overview of spouse/children vs parent rules; verify locally." },
       { name: "Tax ID (IdNr) after Anmeldung", href: "/guides/tax-id-germany-after-anmeldung", note: "What the IdNr is, how it usually arrives, and what to do if it does not." },
-      { name: "Ausl?nderbeh?rde appointment basics", href: "/guides/auslaenderbehoerde-residence-permit-appointment-basics", note: "How to prepare for a residence-permit appointment after arrival." },
+      { name: "Ausländerbehörde appointment basics", href: "/guides/auslaenderbehoerde-residence-permit-appointment-basics", note: "How to prepare for a residence-permit appointment after arrival." },
     ],
   },
   {
