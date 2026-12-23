@@ -29,8 +29,17 @@ const groups = [
   {
     title: "Work & vocational training",
     items: [
-      { name: "Make it in Germany – Training", href: "https://www.make-it-in-germany.com/en/study-training/training-in-germany", note: "Official Ausbildung info." },
-      { name: "Bundesagentur für Arbeit (Jobbörse)", href: "https://www.arbeitsagentur.de/en", note: "Federal Employment Agency job portal." },
+      { name: "Make it in Germany ? Training", href: "https://www.make-it-in-germany.com/en/study-training/training-in-germany", note: "Official Ausbildung info." },
+      { name: "Bundesagentur f?r Arbeit (Jobb?rse)", href: "https://www.arbeitsagentur.de/en", note: "Federal Employment Agency job portal." },
+    ],
+  },
+  {
+    title: "Voluntary service (FSJ / BFD)",
+    items: [
+      { name: "BAFzA - Voluntary services", href: "https://www.bafza.de/", note: "Official federal information about voluntary services in Germany (verify the current program page)." },
+      { name: "Bundesfreiwilligendienst (official portal)", href: "https://www.bundes-freiwilligendienst.de/", note: "Official BFD portal. Check eligibility and placement details directly." },
+      { name: "FSJ/BFD guide (non-EU)", href: "/guides/fsj-bfd-voluntary-service-germany-guide", note: "Cautious planning guide for non-EU applicants." },
+      { name: "FSJ/BFD to Ausbildung", href: "/guides/fsj-bfd-to-ausbildung-germany", note: "Realistic next-step guide (no automatic switch)." },
     ],
   },
   {
