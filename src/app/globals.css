@@ -1,11 +1,14 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@source "../../src/**/*.{js,ts,jsx,tsx,mdx}";
+@source "../../content/**/*.{md,mdx}";
 
 :root {
   --background: #f8fafc;
   --foreground: #172033;
   --brand: #1f3f66;
   --brand-dark: #163252;
+  --ink: #183153;
   --muted: #5f6f82;
   --surface: #ffffff;
   --border: #dbe4ee;
@@ -17,6 +20,7 @@
   --color-foreground: var(--foreground);
   --color-brand: var(--brand);
   --color-brand-dark: var(--brand-dark);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-surface: var(--surface);
   --color-border: var(--border);

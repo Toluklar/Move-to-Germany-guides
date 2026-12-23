@@ -76,36 +76,36 @@ export default function Home() {
   const routeBySlug = Object.fromEntries(ROUTES.map((r) => [r.slug, r]));
 
   return (
-    <main className="bg-[#f8fafc] text-[#172033]">
+    <main className="bg-background text-foreground">
       {/* Hero */}
-      <section className="border-b border-[#dbe4ee] bg-[linear-gradient(180deg,#fbfdff_0%,#f3f7fb_100%)]">
+      <section className="border-b border-border bg-[linear-gradient(180deg,#fbfdff_0%,#f3f7fb_100%)]">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center rounded-full border border-[#d7e2ef] bg-white px-4 py-1.5 text-sm font-medium text-[#51657a] shadow-sm">
+            <p className="inline-flex items-center rounded-full border border-border bg-surface px-4 py-1.5 text-sm font-medium text-muted shadow-sm">
               For non-EU nationals planning a move to Germany
             </p>
-            <h1 className="mt-6 max-w-4xl text-4xl font-bold tracking-tight text-[#183153] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+            <h1 className="mt-6 max-w-4xl text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
               Move to Germany with a plan that holds up.
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-[#5f6f82] sm:text-xl">
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-muted sm:text-xl">
               Clear, source-checked guidance for non-EU nationals — studies, Ausbildung, au pair, or language course.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
                 href="#routes"
-                className="inline-flex items-center rounded-lg bg-[#1f3f66] px-6 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-[#163252]"
+                className="inline-flex items-center rounded-lg bg-brand px-6 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-brand-dark"
               >
                 Choose your route
               </a>
               <Link
                 href="/tools/document-checklist"
-                className="inline-flex items-center rounded-lg border border-[#9fb2c8] bg-white px-6 py-3.5 text-base font-semibold text-[#1f3f66] transition hover:border-[#7f98b5] hover:bg-[#f8fbff]"
+                className="inline-flex items-center rounded-lg border border-[#9fb2c8] bg-surface px-6 py-3.5 text-base font-semibold text-brand transition hover:border-[#7f98b5] hover:bg-[#f8fbff]"
               >
                 Free document checklist
               </Link>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#5f6f82]">
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
               {[
                 "Official sources linked",
                 "Last-reviewed dates",
@@ -127,12 +127,12 @@ export default function Home() {
       <section id="routes" className="scroll-mt-24">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
           <div className="max-w-3xl">
-            <h2 className="text-3xl font-bold tracking-tight text-[#183153] sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
               <span className="text-[#2f6f9c]">4 focus points</span>
               <span className="text-[#9aabbc]"> – </span>
               Pick the path that matches your goal.
             </h2>
-            <p className="mt-4 text-lg leading-8 text-[#5f6f82]">
+            <p className="mt-4 text-lg leading-8 text-muted">
               Each route has different requirements, costs, and timelines. Start with the one that fits you best.
             </p>
           </div>
@@ -144,7 +144,7 @@ export default function Home() {
               return (
                 <article
                   key={card.slug}
-                  className="card-lift group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#dbe4ee] bg-white p-7 shadow-[0_8px_24px_-18px_rgba(23,32,51,0.35)]"
+                  className="card-lift group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface p-7 shadow-[0_8px_24px_-18px_rgba(23,32,51,0.35)]"
                 >
                   <div className={`absolute inset-y-0 left-0 w-1.5 ${card.accent}`} aria-hidden="true" />
                   <div className="flex items-start gap-5">
@@ -152,21 +152,21 @@ export default function Home() {
                       {card.icon}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#6a7c90]">Route</p>
-                      <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#183153]">{card.title}</h3>
-                      <p className="mt-3 text-base leading-7 text-[#5f6f82]">{card.description}</p>
+                      <p className="text-sm font-semibold uppercase tracking-[0.12em] text-muted">Route</p>
+                      <h3 className="mt-2 text-2xl font-bold tracking-tight text-ink">{card.title}</h3>
+                      <p className="mt-3 text-base leading-7 text-muted">{card.description}</p>
                     </div>
                   </div>
 
-                  <div className="mt-8 flex items-center justify-between gap-4 border-t border-[#e7edf4] pt-5">
+                  <div className="mt-8 flex items-center justify-between gap-4 border-t border-border pt-5">
                     <Link
                       href={href}
-                      className="inline-flex items-center gap-2 text-base font-semibold text-[#1f3f66] transition group-hover:text-[#163252]"
+                      className="inline-flex items-center gap-2 text-base font-semibold text-brand transition group-hover:text-brand-dark"
                     >
                       {card.cta}
                       <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
                     </Link>
-                    <span className="text-sm text-[#7a8a9d]">Guide + checklist</span>
+                    <span className="text-sm text-muted">Guide + checklist</span>
                   </div>
                 </article>
               );
@@ -176,24 +176,24 @@ export default function Home() {
       </section>
 
       {/* Smart first moves */}
-      <section className="border-y border-[#dbe4ee] bg-white">
+      <section className="border-y border-border bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#2f6f9c]">Smart first moves</p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#183153]">A simple order that saves time and stress.</h2>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink">A simple order that saves time and stress.</h2>
             </div>
-            <Link href="/tools/blocked-account-checker" className="text-sm font-semibold text-[#1f3f66] hover:text-[#163252]">
+            <Link href="/tools/blocked-account-checker" className="text-sm font-semibold text-brand hover:text-[#163252]">
               Verify proof of funds →
             </Link>
           </div>
 
           <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {steps.map((step) => (
-              <div key={step.num} className="rounded-2xl border border-[#dbe4ee] bg-[#fbfcfe] p-5">
+              <div key={step.num} className="rounded-2xl border border-border bg-[#fbfcfe] p-5">
                 <p className="text-sm font-bold tracking-[0.14em] text-[#2f7d8f]">{step.num}</p>
-                <h3 className="mt-3 text-lg font-semibold text-[#183153]">{step.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#5f6f82]">{step.text}</p>
+                <h3 className="mt-3 text-lg font-semibold text-ink">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{step.text}</p>
               </div>
             ))}
           </div>
@@ -201,11 +201,11 @@ export default function Home() {
       </section>
 
       {/* Trust / note */}
-      <section className="bg-[#f8fafc]">
+      <section className="bg-background">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-          <div className="rounded-2xl border border-[#dbe4ee] bg-white px-6 py-5 shadow-[0_6px_18px_-16px_rgba(23,32,51,0.35)]">
-            <p className="text-sm leading-7 text-[#5f6f82]">
-              <span className="font-semibold text-[#183153]">Before you pay or apply:</span>{" "}
+          <div className="rounded-2xl border border-border bg-surface px-6 py-5 shadow-[0_6px_18px_-16px_rgba(23,32,51,0.35)]">
+            <p className="text-sm leading-7 text-muted">
+              <span className="font-semibold text-ink">Before you pay or apply:</span>{" "}
               visa rules and proof-of-funds amounts can change. Always confirm details with official German embassy/consulate and authority sources linked in our guides.
             </p>
           </div>
