@@ -85,10 +85,10 @@ export default function ChecklistPage() {
         </section>
       </div>
 
-      <div className="mt-10 rounded-2xl border border-brand/15 bg-emerald-50/40 p-6">
-        <h2 className="text-lg font-semibold text-foreground">Get the checklist + updates</h2>
-        <p className="mt-1 text-sm text-muted">We’ll send the checklist and notify you when important visa rules change. No spam.</p>
-        <div className="mt-4 max-w-md">
+      <div className="mt-10 rounded-2xl border border-border bg-[#f7f9fc] p-6 sm:p-8">
+        <h2 className="text-lg font-semibold tracking-tight text-ink">Get the checklist + updates</h2>
+        <p className="mt-2 text-sm leading-7 text-muted">We?ll send the checklist and notify you when important visa rules change. No spam.</p>
+        <div className="mt-5 max-w-md">
           <NewsletterForm />
         </div>
       </div>
