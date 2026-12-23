@@ -152,6 +152,46 @@ Each pillar should: explain who it’s for, requirements overview, costs, timeli
 41. **Funding Options for Ausbildung in Germany** (DONE)
 42. **Can Students Work to Fund Living Costs in Germany?** (DONE)
 43. **Blocked Account vs. Sponsorship for a German Visa** (DONE)
+49. **Proof of Financial Resources for a German Visa** (DONE)
+50. **Studienkolleg vs Direct Entry in Germany** (DONE)
+51. **Public vs Private Health Insurance in Germany After Arrival** (DONE)
+52. **Student Dorm vs WG vs Private Flat in Germany** (DONE)
+53. **Ausbildung in Electrical Trades in Germany** (DONE)
+54. **Ausbildung in Culinary/Cooking in Germany** (DONE)
+55. **Cost of Living in Leipzig for Students and Ausbildung Participants** (DONE)
+56. **Cost of Living in Dresden for Students and Ausbildung Participants** (DONE)
+57. **Blocked Account vs Other Proof-of-Funds Options (By Route)** (DONE)
+58. **uni-assist vs Direct University Application** (DONE)
+59. **APS Certificate: Who Needs It and How to Verify** (DONE)
+60. **Winter vs Summer Intake in Germany** (DONE)
+61. **Warmmiete vs Kaltmiete: Rent, Deposit & Contract Basics** (DONE)
+62. **SCHUFA, Bank Account & SIM Basics for Newcomers** (DONE)
+63. **How to Verify a German Employer or Admission / Avoid Scams** (DONE)
+64. **German Embassy Appointment & Document Checklist Mistakes** (DONE)
+65. **Family Reunification Basics for German Citizens and Residents** (DONE)
+66. **Cost of Living in Stuttgart for Students and Ausbildung Participants** (DONE)
+67. **Cost of Living in Düsseldorf for Students and Ausbildung Participants** (DONE)
+68. **Cost of Living in Nuremberg for Students and Ausbildung Participants** (DONE)
+69. **Cost of Living in Dortmund for Students and Ausbildung Participants** (DONE)
+70. **Cost of Living in Hannover for Students and Ausbildung Participants** (DONE)
+71. **Cost of Living in Bremen for Students and Ausbildung Participants** (DONE)
+72. **Cost of Living in Essen for Students and Ausbildung Participants** (DONE)
+73. **Ausbildung in Automotive Mechatronics in Germany** (DONE)
+74. **Ausbildung in Retail Sales in Germany** (DONE)
+75. **Ausbildung in Warehouse & Logistics in Germany** (DONE)
+76. **Ausbildung in Dental/Medical Assistant in Germany** (DONE)
+77. **Ausbildung in Hotel Specialist in Germany** (DONE)
+78. **Ausbildung in Baker in Germany** (DONE)
+79. **Ausbildung in Construction Trades in Germany** (DONE)
+
+
+## Quality/SEO ops (current)
+
+- Internal-link checks, frontmatter checks, and volatile-number/claim spot checks before publishing.
+- Guide discovery wired for funding/proof-of-funds/professions/city topics.
+- Canonicals, sitemap, robots, metadata, and JSON-LD handled in app routes.
+- Automated QA: `npm run content:check` (frontmatter, internal guide links, HTML tables, mojibake, risky claims; warns on hardcoded amounts). CI optional.
+- Remaining ops: Search Console submission, analytics after privacy decision, real domain/legal/newsletter/affiliate owner inputs.
 44. **Ausbildung in Nursing in Germany** (DONE)
 45. **Ausbildung in IT in Germany** (DONE)
 46. **Ausbildung in Hospitality in Germany** (DONE)
