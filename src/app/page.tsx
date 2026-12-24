@@ -158,7 +158,7 @@ export default function Home() {
               return (
                 <article
                   key={card.slug}
-                  className="card-lift group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface p-7 shadow-[0_8px_24px_-18px_rgba(23,32,51,0.35)]"
+                  className="card-lift group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface p-5 shadow-[0_8px_24px_-18px_rgba(23,32,51,0.35)] sm:p-7"
                 >
                   <div className={`absolute inset-y-0 left-0 w-1.5 ${card.accent}`} aria-hidden="true" />
                   <div className="flex items-start gap-5">
@@ -172,7 +172,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="mt-8 flex items-center justify-between gap-4 border-t border-border pt-5">
+                  <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
                     <Link
                       href={href}
                       className="inline-flex items-center gap-2 text-base font-semibold text-brand transition group-hover:text-brand-dark"

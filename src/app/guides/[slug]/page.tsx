@@ -184,7 +184,7 @@ export default async function GuidePage({ params }: Props) {
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-3">
           <article className="lg:col-span-2">
-            <div className="rounded-3xl border border-border bg-white p-6 shadow-sm sm:p-8">
+            <div className="rounded-3xl border border-border bg-white p-5 shadow-sm sm:p-8">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border pb-5 text-sm text-muted">
                 <span>By <span className="font-medium text-foreground">{meta.author}</span></span>
                 <span aria-hidden="true" className="text-border">·</span>
