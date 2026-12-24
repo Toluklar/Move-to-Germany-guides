@@ -82,7 +82,19 @@ export default function ToolsPage() {
             </Link>
           ))}
         </div>
-        <div className="mt-10 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
+
+        <div className="mt-10 rounded-2xl border border-border bg-white p-6">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">Helpful independent tool</p>
+          <h2 className="mt-2 text-xl font-semibold tracking-tight text-foreground">DeutschPraxis (German practice)</h2>
+          <p className="mt-2 text-sm leading-7 text-muted">
+            Free, independent practice app for everyday German situations in Germany (A1-C2), including appointments, housing, work, and exam-style practice. Useful while you prepare, but not a substitute for an official language course or certificate required by a mission, school, or employer.
+          </p>
+          <a href="https://toluklar-deutsch-praxis.netlify.app" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center text-sm font-semibold text-brand hover:underline">
+            Open DeutschPraxis <span className="ml-2" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
           <strong>Important:</strong> These tools are for planning only. Visa rules, fees, and required proof can change. Always verify with the{" "}
           <a className="underline" href="https://www.auswaertiges-amt.de/en" target="_blank" rel="noopener noreferrer">German Federal Foreign Office</a> or your local German mission.
         </div>

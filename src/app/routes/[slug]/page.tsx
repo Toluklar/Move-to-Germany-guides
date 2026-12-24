@@ -147,7 +147,7 @@ export default async function RoutePage({ params }: Props) {
                     <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">Practice German</p>
                     <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground">Practice real-life German with DeutschPraxis</h2>
                     <p className="mt-3 text-sm leading-7 text-muted">
-                      Learning the rules is one thing — using German in real situations is another. <strong className="text-foreground">DeutschPraxis</strong> is a practice app for everyday German in Germany (A1–C2), with situation-based units, vocabulary, grammar, speaking/writing practice, and exam prep.
+                      Learning the rules is one thing — using German in real situations is another. <strong className="text-foreground">DeutschPraxis</strong> is a free, independent practice app for everyday German in Germany (A1–C2), with situation-based units, vocabulary, grammar, speaking/writing practice, and exam prep. It can support your preparation, but it does not replace an intensive course or official language proof required for a visa, admission, or employer.
                     </p>
                     <ul className="mt-4 grid gap-2 text-sm text-muted sm:grid-cols-2">
                       <li className="flex gap-2"><span className="text-emerald-600" aria-hidden="true">✓</span><span>Real situations (Bürgeramt, doctor, housing, work)</span></li>
@@ -166,7 +166,7 @@ export default async function RoutePage({ params }: Props) {
                     Choose the right course type
                   </Link>
                 </div>
-                <p className="mt-4 text-xs text-muted">External resource: DeutschPraxis has its own terms and privacy policy. Review them before creating an account.</p>
+                <p className="mt-4 text-xs text-muted">Independent external resource: DeutschPraxis has its own terms and privacy policy. Review them before creating an account.</p>
               </div>
             )}
 
@@ -252,6 +252,24 @@ export default async function RoutePage({ params }: Props) {
                     </li>
                   ))}
                 </ul>
+              </div>
+            )}
+
+            {route.slug !== "language-course" && (
+              <div className="rounded-2xl border border-border bg-white p-5">
+                <h2 className="text-base font-semibold text-foreground">German practice (independent)</h2>
+                <p className="mt-2 text-sm text-muted">
+                  Practising everyday German (appointments, housing, work) can make the first months easier.
+                </p>
+                <a
+                  href="https://toluklar-deutsch-praxis.netlify.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex text-sm font-medium text-brand hover:underline underline-offset-2"
+                >
+                  DeutschPraxis (free practice app)
+                </a>
+                <p className="mt-2 text-xs text-muted">Supplement only — not a substitute for official requirements or certified courses.</p>
               </div>
             )}
 

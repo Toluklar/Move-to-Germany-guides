@@ -214,9 +214,23 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Trust / note */}
+      {/* Helpful free tool */}
       <section className="bg-background">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-6 sm:p-7">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">While you prepare</p>
+            <h2 className="mt-2 text-xl font-bold tracking-tight text-ink">Practise everyday German before you arrive</h2>
+            <p className="mt-3 max-w-3xl text-sm leading-7 text-muted">
+              <a href="https://toluklar-deutsch-praxis.netlify.app" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand underline underline-offset-2">DeutschPraxis</a>{" "}
+              is a free, independent practice app for real-life German situations in Germany (appointments, housing, doctor, work). It can support your daily practice alongside a course, but it is not a substitute for official language requirements or certified courses.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust / note */}
+      <section className="bg-background">
+        <div className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
           <div className="rounded-2xl border border-border bg-surface px-6 py-5 shadow-[0_6px_18px_-16px_rgba(23,32,51,0.35)]">
             <p className="text-sm leading-7 text-muted">
               <span className="font-semibold text-ink">Before you pay or apply:</span>{" "}

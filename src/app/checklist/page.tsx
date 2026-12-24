@@ -48,6 +48,7 @@ export default function ChecklistPage() {
           <h2 className="text-xl font-semibold text-foreground">2) Language &amp; documents</h2>
           <ul className="mt-4 space-y-3 text-sm text-muted">
             <Item>Check the required German/English level for your route and book the exam if needed.</Item>
+            <Item>Start practising everyday German for appointments, housing, and work/study situations. A free independent tool like <a className="text-brand underline" href="https://toluklar-deutsch-praxis.netlify.app" target="_blank" rel="noopener noreferrer">DeutschPraxis</a> can help with daily practice, but it does not replace an official course or certificate required by a mission, school, or employer.</Item>
             <Item>Collect passport, photos, CV, motivation letter (if needed), and route-specific confirmations (admission/contract/course/placement).</Item>
             <Item>Check recognition requirements (school/university) and get certified translations/copies as required.</Item>
             <Item>Download the exact checklist from your local German mission.</Item>
@@ -81,6 +82,7 @@ export default function ChecklistPage() {
             <Item>Register your address: <Link className="text-brand underline" href="/guides/anmeldung-germany-step-by-step">Anmeldung guide</Link>.</Item>
             <Item>Set up money and insurance: <Link className="text-brand underline" href="/guides/german-bank-account-for-newcomers">bank account</Link> and <Link className="text-brand underline" href="/guides/switching-health-insurance-after-arrival">insurance switch</Link>.</Item>
             <Item>Get connected: <Link className="text-brand underline" href="/guides/phone-and-transport-in-germany-for-newcomers">phone &amp; transport</Link> and <Link className="text-brand underline" href="/guides/housing-in-germany-for-students-and-ausbildung">housing</Link>.</Item>
+            <Item>Keep practising German for real appointments and daily life. <a className="text-brand underline" href="https://toluklar-deutsch-praxis.netlify.app" target="_blank" rel="noopener noreferrer">DeutschPraxis</a> is an independent free practice app (useful supplement, not an official certificate).</Item>
           </ul>
         </section>
       </div>

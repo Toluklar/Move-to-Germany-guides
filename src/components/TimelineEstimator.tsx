@@ -190,6 +190,7 @@ function buildPlan(route: RouteKey, level: GermanLevel, target: TargetStart, cou
       title: "2. Language and documents",
       items: [
         languageAction,
+        { label: "Practise everyday German for real situations (appointments, housing, work/study). DeutschPraxis is a free independent practice app; use it as a supplement, not as proof of language level or a substitute for an official course/certificate.", href: "https://toluklar-deutsch-praxis.netlify.app", external: true },
         { label: "Gather core documents (passport, photos, CV/letters, certificates) and check translations/certifications required by your mission.", href: "/tools/document-checklist" },
         { label: "Use the cost calculator to plan your budget categories. Confirm current fees and required amounts with official sources.", href: "/tools/cost-calculator" },
       ],
