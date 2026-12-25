@@ -42,7 +42,7 @@ export function AffiliateBox({ category, title, description, limit }: Props) {
               rel="nofollow sponsored noopener noreferrer"
               className="mt-3 inline-flex items-center rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark transition-colors"
             >
-              {p.cta} <span className="ml-1.5" aria-hidden="true">?</span>
+              {p.cta} <span className="ml-1.5" aria-hidden="true">&rarr;</span>
             </a>
             {p.note && <p className="mt-2 text-xs text-muted">{p.note}</p>}
           </div>

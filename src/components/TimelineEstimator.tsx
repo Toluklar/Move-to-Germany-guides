@@ -173,7 +173,7 @@ function buildPlan(route: RouteKey, level: GermanLevel, target: TargetStart, cou
     ],
     "fsj-bfd": [
       { label: "If you want to move to Ausbildung, start applications early and confirm the legal switch process.", href: "/guides/fsj-bfd-to-ausbildung-germany" },
-      { label: "Do not assume an automatic status change; verify options with the local Ausl?nderbeh?rde.", href: "/guides/auslaenderbehoerde-residence-permit-appointment-basics" },
+      { label: "Do not assume an automatic status change; verify options with the local Ausländerbehörde.", href: "/guides/auslaenderbehoerde-residence-permit-appointment-basics" },
     ],
   }[route];
 
