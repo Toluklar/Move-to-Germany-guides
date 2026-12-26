@@ -89,7 +89,7 @@ export default function EditorialPolicyPage() {
           </p>
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li><strong>Relevance:</strong> partners must map to a real relocation step (visa, language, insurance, housing, documents).</li>
-            <li><strong>No guarantees:</strong> we do not accept or publish "guaranteed visa/admission/job" claims.</li>
+            <li><strong>No guarantees:</strong> we do not accept or publish &quot;guaranteed visa/admission/job&quot; claims.</li>
             <li><strong>Verify before paying:</strong> we direct readers to confirm current prices, terms, and official acceptance with the provider and the responsible German mission.</li>
             <li><strong>Transparency:</strong> disclosures appear on-page and in our Disclaimer; some links may be plain fallback URLs until tracked programs are approved.</li>
           </ul>
